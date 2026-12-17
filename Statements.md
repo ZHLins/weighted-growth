@@ -232,3 +232,9 @@ The following entries identify the formal steps. Some rows combine several state
 | WG.Power.stricter | T | [WeightedGrowth.lean line 17947](lean/WeightedGrowth.lean#L17947) |
 | WG.Power.commuteStep | T | [WeightedGrowth.lean line 18004](lean/WeightedGrowth.lean#L18004) |
 | WG.Power.coordinateSwaps | T | [WeightedGrowth.lean line 18075](lean/WeightedGrowth.lean#L18075) |
+
+## Supplemental statements in Section 4
+
+[LocalEquivalence.matrix413](audit/LocalEquivalence.lean) quantifies over a subsemigroup of GL in universe zero with no generation condition on the subsemigroup. The field hypothesis is WG.Passage.GeneratedField. The forward implication uses the finite result and WG.Passage.localToGlobal. The converse uses a positive law. See the [printed types](audit/extra/LocalEquivalence.txt).
+
+[FieldBoundary.test](audit/FieldBoundary.lean) shows that every finitely generated subgroup of GL over the algebraic closure of the field of two elements in dimension two is virtually nilpotent, while the whole group is not. FieldBoundary.finiteWords gives finiteness, FieldBoundary.noPair rules out a free pair, and FieldBoundary.field_not_fg verifies the failed field hypothesis. See the [printed types](audit/extra/FieldBoundary.txt).

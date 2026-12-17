@@ -1,0 +1,11 @@
+{
+  "compiler": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "match": true,
+  "total": 8257,
+  "replayed": 8099,
+  "skipped": 158,
+  "theorems": 5120,
+  "supplementary": 27,
+  "supplementary_theorems": 22,
+  "references": 62711
+}

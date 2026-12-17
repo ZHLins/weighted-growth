@@ -1,0 +1,10 @@
+FieldBoundary.test :
+  (∀ (l : List (G L)), Group.IsVirtuallyNilpotent ↥(WG.Hull.words l)) ∧ ¬Group.IsVirtuallyNilpotent (G L)
+FieldBoundary.finiteWords (l : List (G L)) : Finite ↥(WG.Hull.words l)
+FieldBoundary.noPair : ¬WG.Journal.FreeInside ⊤
+'FieldBoundary.finiteWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldBoundary.nonvirtual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldBoundary.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldBoundary.noPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldBoundary.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldBoundary.field_not_fg' depends on axioms: [propext, Classical.choice, Quot.sound]

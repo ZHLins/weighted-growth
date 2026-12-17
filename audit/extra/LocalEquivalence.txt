@@ -1,0 +1,29 @@
+def WG.Passage.GeneratedField : (K : Type) → [Field K] → Prop :=
+fun K [Field K] => ∀ (k : Type) [inst_1 : Field k] [inst_2 : Algebra k K], ⊤.FG
+def WG.Journal.FreeInside.{u} : {M : Type u} → [inst : Monoid M] → Subsemigroup M → Prop :=
+fun {M} [Monoid M] S =>
+  ∃ p,
+    (∀ (i : Bool), p i ∈ S) ∧ ∀ (v w : List Bool), v ≠ [] → w ≠ [] → (List.map p v).prod = (List.map p w).prod → v = w
+WG.Passage.powerControl {K V G : Type} [Field K] [AddCommGroup V] [Module K V] [Group G] [IsAlgClosed K]
+  [FiniteDimensional K V] (ρ : G →* Module.End K V)
+  (loc : ∀ (l : List G), Group.IsVirtuallyNilpotent ↥(WG.Hull.words l)) :
+  ∃ H,
+    H.FiniteIndex ∧
+      ∀ (x : G), ∃ m, 0 < m ∧ ∀ v ∈ WG.Hull.hull K (⇑ρ) H, ∃ k, (((WG.Hull.conjugation ρ) (x ^ m) - 1) ^ k) v = 0
+WG.Passage.locallyVirtual {K : Type} [Field K] (bound : WG.Spectrum.Bounds K) {G : Type} [Group G] {d : ℕ}
+  (ρ : G →* Matrix (Fin d) (Fin d) K) (faith : Function.Injective ⇑ρ)
+  (loc : ∀ (l : List G), Group.IsVirtuallyNilpotent ↥(WG.Hull.words l)) : Group.IsVirtuallyNilpotent G
+WG.Passage.localToGlobal : LocalCase
+LocalEquivalence.proposition413 {K : Type} [Field K] (fg : GeneratedField K) {d : ℕ} (hd : 0 < d) {G : Type} [Group G]
+  (ρ : G →* Matrix (Fin d) (Fin d) K) (faith : Function.Injective ⇑ρ) (Y : Subsemigroup G)
+  (generate : Subgroup.closure ↑Y = ⊤) : ¬WG.Journal.FreeInside Y ↔ Group.IsVirtuallyNilpotent G
+LocalEquivalence.matrix413 {K : Type} [Field K] (fg : GeneratedField K) {d : ℕ} (hd : 0 < d)
+  (Y : Subsemigroup (GL (Fin d) K)) : ¬WG.Journal.FreeInside Y ↔ Group.IsVirtuallyNilpotent ↥(Subgroup.closure ↑Y)
+'LocalEquivalence.matrix413' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Step.external' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Passage.powerControl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Passage.localToGlobal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Forward.finiteCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalEquivalence.proposition413' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Public.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Journal.conjecture44' depends on axioms: [propext, Classical.choice, Quot.sound]
