@@ -1,0 +1,77 @@
+[
+  {
+    "module": "WeightedGrowth",
+    "kinds": {
+      "P": 129,
+      "U": 22,
+      "D": 2869,
+      "T": 4851
+    },
+    "total": 7871,
+    "replayed": 7720,
+    "axiom_queries": 2981,
+    "axiom_free": 660,
+    "roots": 35,
+    "references": 40549,
+    "edges_to_skipped": 0,
+    "matching_axiom_reports": true,
+    "all_output_text_matches": true,
+    "same_declarations": true,
+    "same_references": true,
+    "same_dependencies": true,
+    "additional_names": 0,
+    "lost_names": 0,
+    "additional_edges": 0,
+    "lost_edges": 0
+  },
+  {
+    "module": "joint",
+    "kinds": {
+      "P": 136,
+      "U": 22,
+      "D": 2974,
+      "T": 5098
+    },
+    "total": 8230,
+    "replayed": 8072,
+    "axiom_queries": 3024,
+    "axiom_free": 660,
+    "roots": 78,
+    "references": 41911,
+    "edges_to_skipped": 0,
+    "matching_axiom_reports": true,
+    "all_output_text_matches": true,
+    "same_declarations": true,
+    "same_references": true,
+    "same_dependencies": true,
+    "additional_names": 0,
+    "lost_names": 0,
+    "additional_edges": 0,
+    "lost_edges": 0
+  },
+  {
+    "module": "History",
+    "kinds": {
+      "P": 28,
+      "U": 1,
+      "T": 1068,
+      "D": 718
+    },
+    "total": 1815,
+    "replayed": 1786,
+    "axiom_queries": 46,
+    "axiom_free": 2,
+    "roots": 2,
+    "references": 7217,
+    "edges_to_skipped": 0,
+    "matching_axiom_reports": true,
+    "all_output_text_matches": true,
+    "same_declarations": true,
+    "same_references": true,
+    "same_dependencies": true,
+    "additional_names": 0,
+    "lost_names": 0,
+    "additional_edges": 0,
+    "lost_edges": 0
+  }
+]

@@ -1,0 +1,146 @@
+def WG.Rate.letters.{u} : {X : Type u} → (X → ℕ) → ℕ → Set X :=
+fun {X} wt n => {x | wt x ≤ n}
+def WG.Rate.products.{u, v} : {X : Type u} → {G : Type v} → [Group G] → (X → G) → (X → ℕ) → ℕ → Set G :=
+fun {X} {G} [Group G] f wt n => {x | ∃ w, w ≠ [] ∧ (List.map wt w).sum ≤ n ∧ (List.map f w).prod = x}
+def WG.Rate.omegaRate : (ℕ → ℕ) → ENNReal :=
+fun u => Filter.limsup (fun n => ENNReal.ofReal (Real.log (↑(u n) + 1) / ↑n)) Filter.atTop
+WG.Rate.rateEquality.{u, v} {X : Type u} {G : Type v} [Group G] (vg : Group.IsVirtuallyNilpotent G) (f : X → G)
+  (wt : X → ℕ) (pos : ∀ (x : X), 1 ≤ wt x) (fin : ∀ (n : ℕ), (WG.Rate.letters wt n).Finite) :
+  (∀ (n : ℕ), (WG.Rate.products f wt n).Finite) ∧
+    ((WG.Rate.omegaRate fun n => (WG.Rate.products f wt n).ncard) =
+        WG.Rate.omegaRate fun n => (f '' WG.Rate.letters wt n).ncard) ∧
+      (WG.Rate.omegaRate fun n => (f '' WG.Rate.letters wt n).ncard) ≤
+        WG.Rate.omegaRate fun n => (WG.Rate.letters wt n).ncard
+'WG.Rate.rateEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+WG.Large.theoremA.{w} {G : Type w} [Group G] (vg : Group.IsVirtuallyNilpotent G) (b : ℕ → ℕ) (f : WG.Count.Label b → G)
+  (growth : WG.Journal.Roots fun n => ∑ i ∈ Finset.range n, b (i + 1)) :
+  (∀ (n : ℕ), (WG.Large.wordBall b f n).Finite) ∧ WG.Journal.Roots fun n => (WG.Large.wordBall b f n).ncard
+'WG.Large.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+def WG.Public.ball.{u} : {s : ℕ} → {M : Type u} → [Monoid M] → (Fin s → M) → ℕ → Set M :=
+fun {s} {M} [Monoid M] A n => {x | ∃ w, w ≠ [] ∧ w.length ≤ n ∧ (List.map A w).prod = x}
+def WG.Public.Free.{u} : {s : ℕ} → {M : Type u} → [Monoid M] → (Fin s → M) → Prop :=
+fun {s} {M} [Monoid M] A =>
+  ∃ p,
+    (∀ (i : Bool), p i ∈ Subsemigroup.closure (Set.range A)) ∧
+      ∀ (u v : List Bool), u ≠ [] → v ≠ [] → (List.map p u).prod = (List.map p v).prod → u = v
+def WG.Public.Law.{u} : {s : ℕ} → {M : Type u} → [Monoid M] → (Fin s → M) → Prop :=
+fun {s} {M} [Monoid M] A =>
+  ∃ u v,
+    u ≠ [] ∧
+      v ≠ [] ∧
+        u ≠ v ∧
+          ∀ (p : Bool → M),
+            (∀ (i : Bool), p i ∈ Subsemigroup.closure (Set.range A)) → (List.map p u).prod = (List.map p v).prod
+WG.Public.matrix.{u} {K : Type u} [Field K] {s d : ℕ} (A : Fin s → Matrix (Fin d) (Fin d) K) (hd : 0 < d) (hs : 0 < s) :
+  (Filter.limsup (fun n => ↑(WG.Public.ball A n).ncard ^ (↑n)⁻¹) Filter.atTop ≤ 1 ↔ ¬WG.Public.Free A) ∧
+    (¬WG.Public.Free A ↔ WG.Public.Law A)
+'WG.Public.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+def WG.Journal.Weak : (ℕ → ℕ) → Prop :=
+fun u => ¬∃ c, 1 < c ∧ ∀ᶠ (n : ℕ) in Filter.atTop, c ^ n ≤ ↑(u n)
+def WG.Journal.Roots : (ℕ → ℕ) → Prop :=
+fun u => Filter.limsup (fun n => ↑(u n) ^ (↑n)⁻¹) Filter.atTop ≤ 1
+def WG.Journal.Subexp.{u} : {K : Type u} → [Field K] → {s d : ℕ} → (Fin s → Matrix (Fin d) (Fin d) K) → Prop :=
+fun {K} [Field K] {s d} A => WG.Journal.Weak fun n => (WG.Public.ball A n).ncard
+def WG.Journal.FreeInside.{u} : {M : Type u} → [inst : Monoid M] → Subsemigroup M → Prop :=
+fun {M} [Monoid M] S =>
+  ∃ p,
+    (∀ (i : Bool), p i ∈ S) ∧ ∀ (v w : List Bool), v ≠ [] → w ≠ [] → (List.map p v).prod = (List.map p w).prod → v = w
+def WG.Journal.LinearClaim.{u} : Prop :=
+∀ {K : Type u} [inst : Field K] {d s : ℕ},
+  0 < d →
+    0 < s →
+      ∀ (S : Subsemigroup (Matrix (Fin d) (Fin d) K)) (A : Fin s → Matrix (Fin d) (Fin d) K),
+        Subsemigroup.closure (Set.range A) = S → (WG.Journal.Subexp A ↔ ¬WG.Journal.FreeInside S)
+WG.Journal.real_ball_iff.{u} {K : Type u} [Field K] {s d : ℕ} (A : Fin s → Matrix (Fin d) (Fin d) K) :
+  WG.Journal.Subexp A ↔ WG.Journal.Roots fun n => (WG.Public.ball A n).ncard
+WG.Journal.conjecture44.{u} : WG.Journal.LinearClaim
+'WG.Journal.conjecture44' depends on axioms: [propext, Classical.choice, Quot.sound]
+WG.Journal.independent_generators.{u} {K : Type u} [Field K] {s d r : ℕ} (hd : 0 < d) (hs : 0 < s) (hr : 0 < r)
+  (A : Fin s → Matrix (Fin d) (Fin d) K) (B : Fin r → Matrix (Fin d) (Fin d) K)
+  (same : Subsemigroup.closure (Set.range A) = Subsemigroup.closure (Set.range B)) :
+  WG.Journal.Subexp A ↔ WG.Journal.Subexp B
+'WG.Journal.independent_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+def WG.Uniform.TheoremC : Prop :=
+∀ (d : ℕ),
+  0 < d →
+    ∃ u v,
+      u ≠ [] ∧
+        v ≠ [] ∧
+          u ≠ v ∧
+            u.length = WG.Uniform.L d ∧
+              v.length = WG.Uniform.L d ∧
+                ∀ (s : ℕ),
+                  0 < s →
+                    ∀ (A : Fin s → Matrix (Fin d) (Fin d) ℚ),
+                      (WG.Uniform.Holds A u v ↔ WG.Uniform.Slow A) ∧
+                        (WG.Uniform.Holds A u v ↔ ¬WG.Public.Free A) ∧
+                          (WG.Uniform.verdict A = true ↔ WG.Uniform.Holds A u v) ∧
+                            (WG.Uniform.verdict A = false ↔ WG.Public.Free A) ∧
+                              (WG.Uniform.basisList A).length ≤ WG.Uniform.N d
+WG.Uniform.theoremC : WG.Uniform.TheoremC
+'WG.Uniform.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+def WG.EndToEnd.FullTime : Prop :=
+∃ p q f,
+  WG.EndToEnd.ComputesFactor q f ∧
+    Finite (WG.Single.Control (WG.Multi.size p) (WG.Multi.width p)) ∧
+      Finite (Option (WG.Single.Cell (WG.Multi.width p))) ∧
+        Function.Injective (WG.Single.letter (WG.Multi.width p)) ∧
+          ∀ (d : ℕ),
+            0 < d →
+              ∀ (s : ℕ),
+                0 < s →
+                  ∀ (A : Fin s → Matrix (Fin d) (Fin d) ℚ),
+                    have u := WG.EndToEnd.inputBits d (WG.MachineC.input A);
+                    ∃ b,
+                      (∃ t ≤ 2 * f d * u.length ^ 6,
+                          WG.Multi.run (WG.Multi.machine p) t (WG.Multi.boot p (WG.Tape.init u)) =
+                            WG.Multi.stopped p (WG.Tape.init [b])) ∧
+                        (∃ t ≤ (8 * f d ^ 2 + 12 * f d + 2) * u.length ^ 12,
+                            (WG.Single.run (WG.Multi.machine p) t (WG.Single.start p u)).q = WG.Single.Control.done b) ∧
+                          (b = true ↔ WG.Uniform.Slow A) ∧
+                            (b = false ↔ WG.Public.Free A) ∧
+                              (b = true ↔ WG.Uniform.Holds A (WG.Uniform.pair d).1 (WG.Uniform.pair d).2)
+WG.EndToEnd.full_time : WG.EndToEnd.FullTime
+'WG.EndToEnd.full_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+def WG.Valid.AllStrings : Prop :=
+∃ p,
+  ∃ (hw : 1 < WG.Multi.width p),
+    ∃ F G u v,
+      WG.EndToEnd.ComputesFactor u F ∧
+        WG.EndToEnd.ComputesFactor v G ∧
+          Finite (WG.Single.Control (WG.Valid.cap p) (WG.Multi.width p)) ∧
+            Finite (Option (WG.Single.Cell (WG.Multi.width p))) ∧
+              Function.Injective (WG.Single.letter (WG.Multi.width p)) ∧
+                (∀ (z : WG.Tape.Bits), ¬WG.Valid.Legal z → WG.Valid.Answers p hw F G z false) ∧
+                  (∀ (d : ℕ),
+                      0 < d →
+                        ∀ (s : ℕ),
+                          0 < s →
+                            ∀ (A : Fin s → WG.Valid.Mat d),
+                              WG.Valid.Answers p hw F G (WG.EndToEnd.inputBits d (WG.MachineC.input A))
+                                (WG.Uniform.verdict A)) ∧
+                    ∀ (z : WG.Tape.Bits),
+                      ∃ b,
+                        WG.Valid.Answers p hw F G z b ∧
+                          (b = true ↔
+                            ∃ d,
+                              ∃ (_ : 0 < d),
+                                ∃ s,
+                                  ∃ (_ : 0 < s),
+                                    ∃ A, z = WG.EndToEnd.inputBits d (WG.MachineC.input A) ∧ WG.Journal.Subexp A)
+WG.Valid.allStrings : WG.Valid.AllStrings
+'WG.Valid.allStrings' depends on axioms: [propext, Classical.choice, Quot.sound]
+def WG.Eight.lhs : List Bool :=
+[false, true, false, false, true, true, true, false]
+def WG.Eight.rhs : List Bool :=
+[false, true, true, true, false, false, true, false]
+WG.Eight.optimal.{u, v} {K : Type u} [Field K] (f : K →+* ℝ) :
+  (∀ (s : ℕ), 0 < s → ∀ (A : Fin s → WG.Eight.M K), WG.Journal.Subexp A ↔ WG.Eight.Holds A WG.Eight.lhs WG.Eight.rhs) ∧
+    IsLeast (WG.Eight.lawLengths K) 8
+'WG.Eight.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+WG.Scan.threeScans.{u} {K : Type u} [Field K] {s : ℕ} [DecidableEq K] (f : K →+* ℝ) (A : Fin s → WG.TwoStep.Mat K)
+  (hs : 0 < s) :
+  (WG.Scan.run (List.ofFn A)).2 ≤ 3 * s ∧
+    (∀ (W : WG.TwoStep.Mat K), (WG.Scan.run (List.ofFn A)).1 = some W → WG.Scan.Good A W) ∧
+      (WG.Journal.Subexp A ↔ ∃ W, (WG.Scan.run (List.ofFn A)).1 = some W)
+'WG.Scan.threeScans' depends on axioms: [propext, Classical.choice, Quot.sound]

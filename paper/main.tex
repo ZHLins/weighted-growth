@@ -1,0 +1,1108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=27mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\DeclareMathSizes{10}{10}{8}{6}
+\usepackage[unicode,hidelinks,bookmarksopen=true,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Weighted Growth in Nilpotent Groups and the Growth Alternative for Linear Semigroups},
+  pdfsubject={Weighted growth, matrix semigroups and positive identities},
+  pdfkeywords={nilpotent groups, linear semigroups, Rees matrix ideals, positive identities}}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\clubpenalty=7000 \widowpenalty=7000 \displaywidowpenalty=7000
+\pagestyle{plain}
+\setlength{\skip\footins}{14pt plus 3pt minus 2pt}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfauthor={Helin Zhao},pdfkeywords={nilpotent groups, linear semigroups, Beijing Starixs Technology Co., Ltd.}}
+\newcommand{\authorORCID}{0009-0009-9979-1722}
+\hypersetup{pdfinfo={ORCID={https://orcid.org/\authorORCID}}}
+
+\newcommand{\lid}[1]{{\small\itshape #1}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\subexp}{\mathcal S}
+\newcommand{\rate}{\omega}
+\newcommand{\co}{\cite{CO}}
+\newcommand{\Bcal}{\mathcal B}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+
+\title{Weighted Growth in Nilpotent Groups and\\
+the Growth Alternative for Linear Semigroups}
+\author{Helin Zhao\thanks{Beijing Starixs Technology Co., Ltd.
+  \href{https://orcid.org/\authorORCID}{ORCID iD \authorORCID}.}}
+\date{}
+
+\begin{document}
+\pdfbookmark[0]{Weighted Growth in Nilpotent Groups and the Growth Alternative for Linear Semigroups}{paperstart}
+\maketitle
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+
+\begin{abstract}
+Let letters of positive integral cost take values in a virtually nilpotent group. Suppose that only finitely many letters have cost at most $n$ for each $n$. We give an argument that the upper exponential rate of the product balls equals that of the distinct single-letter values, even when the rate is infinite. The key estimate records the ordered list of expensive letters only once across a family of projections. At rate zero this gives the strong sequence property of Ced\'o and Okni\'nski. We apply it to ideal extensions and to products of matrices of fixed rank. For finitely generated matrix semigroups over any field we deduce subexponential growth from the absence of a free pair. Over each finitely generated field we construct a common positive identity in each dimension that detects the absence of a free pair. Over the rationals this gives an effective growth test. In dimension two over any real subfield the shortest such common identity has eight letters on each side. Lean proofs accompany the rate equality, the matrix growth equivalence, the rational test and the optimal length in dimension two.
+\end{abstract}
+\noindent{\small\textit{Keywords.} Weighted word balls, nilpotent groups, linear semigroups, Rees matrix ideals, positive identities.}\par
+\section{Introduction}
+Matrices with a common image and a common complementary kernel form a group under multiplication. In a product of rank-$r$ factors, however, the individual factors can have different images and kernels even when the entire product still has rank $r$. The problem is to count the values of these products without assuming that the resulting group of changes of coordinates is finitely generated.
+
+Ced\'o and Okni\'nski \co\ isolated a group-theoretic question that accounts for this difficulty. An element arising from a long block of generators should be charged for the length of that block. There may be infinitely many such elements. The number of available elements of cost at most $n$ can be subexponential without being bounded by a polynomial. Passing from each finite subalphabet to the whole alphabet is delicate because even the degrees of the polynomial bounds can diverge.
+
+\subsection{Statements}
+For a function $u$ with values in $[0,\infty)$ on the positive integers write
+\[
+ \rate(u)=\limsup_{n\to\infty}\frac{\log(1+u(n))}{n},
+ \qquad \subexp=\{u:\rate(u)=0\}.
+\]
+We allow $\rate(u)=+\infty$. Let $X$ be a set with cost $w:X\to\N_{\ge1}$ and value map $v:X\to G$. Assume $X_{\le n}=\{x:w(x)\le n\}$ is finite for every $n$. Put
+\begin{align*}
+ F(n)&=|X_{\le n}|,\qquad D(n)=|v(X_{\le n})|,\\
+ g(n)&=\big|\{v(x_1)\cdots v(x_j):j\ge1,\ 
+               x_i\in X,\ \textstyle\sum_{i=1}^j w(x_i)\le n\}\big|.
+\end{align*}
+Every occurrence is charged. A group is virtually nilpotent if it has a nilpotent subgroup of finite index. Passing to the core gives the equivalent normal-subgroup convention.
+\begin{mainthm}[Weighted growth]\label{A}
+Let $G$ be virtually nilpotent. Every product ball is finite and
+\[
+                        \rate(g)=\rate(D)\le\rate(F).
+\]
+The rates may be infinite. In particular $F\in\subexp$ implies $g\in\subexp$. There is no finite generation or torsion restriction on $G$.
+\end{mainthm}
+
+For a nonempty semigroup $S$ with a finite nonempty generating alphabet $A$, write $b_A(n)$ for the number of elements represented by positive words of length at most $n$. We say $S$ has subexponential growth when $b_A\in\subexp$. A \emph{free pair} consists of two elements on which evaluation is injective on all nonempty binary words. An \emph{identity} here means a pair of distinct nonempty binary words agreeing on every substitution from $S$. This is equivalent to admitting a nontrivial identity in any finite number of variables, by coding the variables with distinct binary blocks of one fixed length.
+\begin{mainthm}[Growth alternative]\label{B}
+Let $K$ be a field and $d\ge1$. For every nonempty finitely generated subsemigroup $S$ of $M_d(K)$ the following are equivalent.
+\begin{enumerate}
+\setlength\itemsep{0pt}
+\item[\textup{(i)}] $S$ has subexponential growth.
+\item[\textup{(ii)}] $S$ contains no free pair.
+\item[\textup{(iii)}] $S$ satisfies a nontrivial binary identity.
+\end{enumerate}
+\end{mainthm}
+\begin{mainthm}[A uniform rational test]\label{C}
+For each $d\ge1$ there are effectively constructible distinct binary positive words $U_d,V_d$ of the same length, independent of the generators, such that every nonempty finitely generated subsemigroup $S$ of $M_d(\Q)$ satisfies $U_d=V_d$ exactly when $S$ has subexponential growth. For every nonempty finite list of generators there is a finite test using at most $N_L=\binom{d^2+L}{L}$ retained products, where $L=|U_d|$. On the canonical inputs of Section~\ref{input} of total bit length $s$, a fixed multitape machine decides the same predicate in at most $2f(d)s^6$ steps, with $f$ computable. A fixed single-tape simulation takes at most $(8f(d)^2+12f(d)+2)s^{12}$ steps.
+\end{mainthm}
+The machines are fixed before choosing $d$. They use a sum of squares test equivalent to the basis procedure. The parameter dependence is large. Section~\ref{two} gives a separate criterion in dimension two that needs only products of length at most two as inputs to a square-commutation test.
+
+\subsection{The literature and the logical dependencies}
+References to the questions use the journal numbering in \co, p.~684. Conjectures 4.4, 4.5 and 4.6 there are Conjectures 4.1, 4.2 and 4.3 in the preprint \cite{pre}. The zero-rate case of Theorem~\ref{A} addresses 4.6. The ideal extension of Section~\ref{ideal} addresses 4.5. The implication (ii) to (i) in Theorem~\ref{B} addresses 4.4, also phrased using exponential growth in \cite[Conjecture 3.7.12 in the manuscript]{Sapir}. No priority claim is made. The arguments presented here have not undergone independent expert review.
+
+The finite-index passage, the virtually abelian case, and the class-two result under a polynomial bound on the input already occur in \cite[Lemma 3.4, Corollary 3.5, Theorem 3.7 and Corollary 3.8]{CO}. That paper gives the transfer to matrix-type ideals in Theorem 2.3 and states the equivalence of 4.5 and 4.6 in Theorem 5.2. The matrix result was proved there for $d\le4$ and under a local virtual abelianness assumption in arbitrary dimension. We give a direct argument for the rank induction, so the reverse construction for Theorem 5.2 is not needed for Theorem~\ref{B}.
+
+A related extremal problem studied by Greenfeld and Lavner \cite{GL} maximizes the size of product sets as the size of an unweighted subset varies. In the present problem the alphabet is fixed, and each repeated use of a letter contributes its cost. In particular one cannot freely use all the letters of cost at most $n$ in a product of length $n$.
+
+The equivalence of (ii) and (iii) is a known structural result. See Okni\'nski and Salwa \cite{OS}, the account of \cite[Theorem 6.11]{O} in \cite[pp.~670, 672]{CO}, and Wiertel \cite[Theorem 2.3]{W}. Older work on polynomial growth \cite{Og} also distinguishes the growth measured inside local groups from that measured in the ambient semigroup. Section~\ref{groups} gives the spectral and linear arguments used in the formal proof of the invertible case, with the passage to infinite families made explicit. The uniform word construction will give another proof of (ii) to (iii). For earlier constructions from cancellative subsemigroups see the review of \cite{O93}. For the composition of identities across an ideal and its quotient see \cite[Lemma 2.4]{W}.
+
+Two further precedents matter for the proofs. The joint kernel of deletion maps has a general description in \cite{CFR}. The work on matrix products in \cite{HOPW,BHKST} uses exterior powers, components and loop groups in closely related rank arguments. Here the counting problem within such a component involves an infinite alphabet and a possibly infinite loop group. Theorem~\ref{A} provides the required estimate.
+
+\subsection{Growth conventions}
+For a nonnegative sequence $u$, membership in $\subexp$ is equivalent both to $\limsup u(n)^{1/n}\le1$ and to the existence, for each $\epsilon>0$, of a constant $C_\epsilon$ with $u(n)\le C_\epsilon e^{\epsilon n}$. These statements follow by taking logarithms after adding one and absorbing a finite initial segment. In particular $\subexp$ is closed under domination, finite sums, finite products and substitution of a fixed positive integral affine function for $n$.
+
+Adjoin an identity for the empty word when counting ordinary semigroup balls. The new count $b^+(n)$ differs from $b_A(n)$ by at most one. Splitting an ordinary word gives $b^+(m+n)\le b^+(m)b^+(n)$. Subadditivity of the logarithm gives a limit of the $n$th roots. Consequently our growth convention agrees with the absence of an eventual lower bound $a^n$ for some $a>1$ as in \cite[p.~671]{CO}. A change of finite generators multiplies lengths by at most fixed constants in both directions. The same splitting argument need not work for weighted words, since a single letter can straddle a proposed cut.
+
+\section{Weighted growth}\label{weighted}
+\subsection{Deleting sets of independent letters}
+Fix $c\ge1$. Let $N=N_c(X)$ be the free nilpotent group of class at most $c$ on $X$. Explicitly, $N$ is the free group on $X$ modulo the $(c+1)$st term of its lower central series. We use $\gamma_1 H=H$ and $\gamma_{j+1}H=[\gamma_jH,H]$ with $[a,b]=aba^{-1}b^{-1}$. For $E\subseteq X$ let $\rho_E$ be the endomorphism of $N$ that kills the letters in $E$ and fixes the others.
+
+\begin{lem}[Separation by deletions]\label{delete}
+If $E_0,\ldots,E_c\subseteq X$ are pairwise disjoint, the map
+\[
+ N\longrightarrow N^{c+1},\qquad z\longmapsto
+                 (\rho_{E_0}z,\ldots,\rho_{E_c}z)
+\]
+is injective.
+\end{lem}
+\begin{proof}
+Write $\rho_i=\rho_{E_i}$. These maps commute since they commute on generators. Suppose $\rho_i z=1$ for every $i$. We prove inductively that $z\in\gamma_j N$, starting with $j=1$.
+
+On $V_j=\gamma_j N/\gamma_{j+1} N$, use additive notation and the same symbols for the induced endomorphisms. This abelian group is generated by the classes of left-normed commutators of $j$ letters. Indeed $V_1$ is generated by the letters, and taking a commutator of a member of $\gamma_j N$ with a member of $N$ induces a biadditive map $V_j\times V_1\to V_{j+1}$ whose values generate. The product identities for commutators give additivity because conjugation on $V_{j+1}$ is trivial. Changing the second input by a member of $\gamma_2 N$ has no effect by $[\gamma_j N,\gamma_2 N]\subseteq\gamma_{j+2}N$.
+
+For $j\le c$, each such commutator misses at least one of the $c+1$ sets. Its class is fixed by at least one $\rho_i$. It follows by commutation that $\prod_{i=0}^c(1-\rho_i)$ is zero on $V_j$. If $z$ is in $\gamma_j N$, this same operator fixes the class of $z$ because all $\rho_i$ send that class to zero. Thus $z\in\gamma_{j+1}N$. At the last step $\gamma_{c+1}N=1$.
+\end{proof}
+
+This lemma also follows from the description of projection kernels in Cohen, Falk and Randell \cite[Theorem 3.2.13 in the preprint]{CFR}. Restrict to the finite support of a word, which gives a retract of $N$. An empty deletion there makes the assertion immediate. Otherwise take the complements of the deletion sets, close under intersections, and include singletons, the empty set and the whole support. These sets are retractive, and the maximal proper ones are the indicated complements. A transverse iterated commutator must meet every deletion set and has at least $c+1$ leaves. The lower central series therefore kills it. The elementary proof above uses neither a basis of basic commutators nor a rank restriction.
+
+For this argument with only $c+1$ individual deletions one cannot in general replace the independent letters by their images in the target. For example, in the additive group of integers take letters $a,b,t$ of values $-1,-1,1$. Deleting $a$ or deleting $b$ from $abt$ gives value zero in each case. The original value is $-1$, whereas the empty word gives zero both before and after either deletion. One can append $t$ to both words to make them positive. Recording only the projected values in this particular target loses information.
+
+\subsection{Counting at several cost thresholds}
+\begin{proof}[Proof of Theorem~\ref{A}]
+Each ball is finite, since only letters in $X_{\le n}$ and words of length at most $n$ occur.
+We first show $\rate(g)\le\rate(F)$ with repetitions of values permitted. Suppose $G$ is nilpotent of class at most $c$. The map $v$ extends to a homomorphism $N_c(X)\to G$. Thus it suffices to bound the number of distinct products in $N=N_c(X)$. Put $h=\rate(F)$. The upper bound is automatic when $h=+\infty$, so assume it is finite.
+
+Fix $\epsilon>0$, put $\sigma=h+\epsilon$, and let $b(k)$ count the letters of cost exactly $k$. For all sufficiently large $k$,
+\[
+ b(k)\le F(k)\le \exp((h+\epsilon/2)k).
+\]
+In particular $\sum_{k\ge1}b(k)e^{-\sigma k}$ converges.
+
+\smallskip\noindent\textit{Choosing thresholds.}
+Set $K_0=1$. For $i=0,\ldots,c$, once $K_i$ has been chosen, the letters with cost below $K_i$ generate a finitely generated nilpotent subgroup of $N$. By polynomial growth \cite{Bass} there is a polynomial $P_i(\ell)\ge1$ bounding the number of values of words of exactly $\ell$ such letters, including the empty word when $\ell=0$. Put
+\[
+ A_i=\sum_{\ell\ge0}P_i(\ell)e^{-\epsilon\ell}.
+\]
+Choose an integer $K_{i+1}>K_i$ so large that $\log A_i\le\epsilon K_{i+1}$. At the first choice also impose
+\begin{equation}\label{tail}
+               \sum_{k\ge K_1} b(k)e^{-\sigma k}\le\tfrac12.
+\end{equation}
+There is no need for uniform polynomial growth as $K_i$ varies. Each $P_i$ is fixed before the next threshold, and all thresholds are fixed before the budget $n$ varies.
+
+\smallskip\noindent\textit{A single ordered list.}
+For a word of cost at most $n$, record once, in order and with repetitions, the subsequence of all its letters of cost at least $K_1$. Give such a list of cost $u$ mass $e^{-\sigma u}$. The sum of the masses of all finite lists, including the empty one, is at most $\sum_{j\ge0}2^{-j}=2$ by \eqref{tail}. Every list of cost at most $n$ has mass at least $e^{-\sigma n}$. Hence there are at most $2e^{\sigma n}$ choices.
+
+\smallskip\noindent\textit{The remaining runs.}
+For $0\le i\le c$ delete
+\[
+ E_i=\{x\in X:K_i\le w(x)<K_{i+1}\}.
+\]
+For a fixed recorded list, the subsequence of surviving letters of cost at least $K_{i+1}$ is known by filtering. Let $j_i$ be its length, so $j_i\le n/K_{i+1}$. The projected word has precisely $j_i+1$ slots for consecutive runs of letters of cost below $K_i$, allowing empty runs on either side and between successive expensive letters. In each slot record the ordinary length and the product in $N$. The lengths sum to at most $n$. For this projection the number of possible records is at most
+\begin{align}
+ \sum_{\ell_0+\cdots+\ell_{j_i}\le n}\ 
+                \prod_{a=0}^{j_i}P_i(\ell_a)
+ &\le e^{\epsilon n} A_i^{1+j_i}
+ \le A_i e^{2\epsilon n}.\label{run}
+\end{align}
+The first inequality inserts the factor $e^{\epsilon(n-\sum\ell_a)}\ge1$ and drops the constraint on the sum. The second uses the choice of $K_{i+1}$.
+
+\smallskip\noindent\textit{Recovery and limits.}
+The list and the run records determine every projected product in $N$. Lemma~\ref{delete} shows that words sharing a record have the same product in $N$. A product can admit more than one record, which only increases our upper bound. We get
+\begin{equation}\label{ratebound}
+ g(n)\le 2\left(\prod_{i=0}^c A_i\right)
+            \exp\!\big((h+(2c+3)\epsilon)n\big).
+\end{equation}
+Only the run estimate \eqref{run} was multiplied over the projections. Multiplying the estimate for the expensive list as well would lose the coefficient of $h$. First take the upper limit as $n\to\infty$, then let $\epsilon$ decrease to zero.
+
+\smallskip\noindent\textit{Finite index.}
+Choose a nilpotent subgroup $H\le G$ of finite index and representatives $R$ of the cosets $Hr$, with $1\in R$. For each $r\in R$ and $x\in X$ write $r v(x)=a(r,x)r'$ with $a(r,x)\in H$ and $r'\in R$. Use the pairs $(r,x)$ as letters in $H$ of cost $w(x)$ and value $a(r,x)$. Starting at $1$, a word rewrites into a product of the same total cost in $H$ followed by one representative. The new cumulative alphabet size is $|R|F(n)$ and the last representative costs a further factor at most $|R|$ in the count. Thus $\rate(g)\le\rate(F)$ for $G$, which already proves the zero-rate implication.
+
+\smallskip\noindent\textit{Distinct values.}
+For every value attained by a letter, retain one letter of minimum cost with that value. Replacing every occurrence by its chosen representative never raises total cost. The new product balls are therefore exactly the old ones, and the new cumulative alphabet count is $D(n)$. The upper bound just proved gives $\rate(g)\le\rate(D)$. The one-letter products give the reverse inequality, including the case of infinite rate.
+\end{proof}
+
+\noindent\emph{Formal statement.} The full equality is \lid{WG.Rate.rateEquality}. Section~\ref{proofroutes} describes the integer estimates used to charge the expensive list only once.
+
+\begin{cor}\label{sequence}
+Every nilpotent group satisfies the strong sequence property in \cite[Definition 2.2]{CO}.
+\end{cor}
+\begin{proof}
+For each $k\ge1$ use $b(k)$ distinct labels $(k,j)$ of cost $k$ with their prescribed values. The cumulative count in that definition is $F$ and the product count is $g$. Apply Theorem~\ref{A}. Conversely allowing empty levels in the zero-rate statement changes nothing, since one may add an identity letter to each empty level at cumulative cost in the count of at most $n$.
+\end{proof}
+
+\subsection{Limits of the statement}
+If at every cost $k$ there are $2^k$ labels, all with value one, $\rate(F)=\log 2$ while $\rate(g)=0$. The use of $D$ in the equality is necessary. The next two examples concern the hypotheses themselves.
+
+\begin{ex}[A sparse sequence of large levels]\label{spikes}
+Use distinct basis elements of a free abelian group as letters. At each cost $k=4,16,256,\ldots$ with successor $k^2$, take $k$ disjoint sets of $2^k$ letters each. Use one letter at each other positive cost. Since no level below $k^2$ has more than $k2^k$ letters,
+\[
+        F(k^2-1)\le (k^2-1)k2^k\le 2^{4k}.
+\]
+Thus $F$ has no eventual exponential lower bound. For $k\le n<k^2$ put $t=\lfloor n/k\rfloor$. Take one letter from each of the first $t$ sets at cost $k$. Their products give $2^{kt}$ distinct values at cost $kt\le n$. Since $n<k(t+1)\le 2kt$, we have $g(n)^2\ge 2^n$ and $\log g(n)\ge n/4$ for all $n\ge4$. The weaker lower-bound convention on the input would fail even for abelian groups.
+\end{ex}
+
+\begin{ex}[Local nilpotence does not suffice]\label{localcounter}
+Let $W_0=C_2=\langle a\rangle$ and
+\[
+ W_m=(W_{m-1}\times W_{m-1})\rtimes\langle t_m\rangle ,
+\]
+where $t_m$ has order two and interchanges the factors. Write $i_m:W_m\to W_{m+1}$ for inclusion into the first factor. In $\prod_{m\ge0}W_m$ take the subgroup of sequences satisfying $x_{m+1}=i_m(x_m)$ for all sufficiently large $m$. On a finite set of generators these equalities hold from a common index $b$ onwards, hence also on their subgroup. Projection onto the factors through $b$ embeds that subgroup into a finite $2$-group. Thus the ambient group is locally finite and locally nilpotent.
+
+Use $a$ and each $t_m$ as letters by starting in their own factors, putting identity entries before them and applying the inclusions thereafter. Give $a$ cost one and $t_m$ cost $m+1$. Thus $F(n)=n$.
+
+Start with the empty word and $a$ as a set $L_0$ of words. Recursively let $L_m$ consist of all $ut_mv$ with $u,v\in L_{m-1}$. The coordinate in $W_m$ is $(\bar u,\bar v)t_m$, where the bars indicate the preceding coordinate, so all $2^{2^m}$ values are distinct by induction. For $m\ge1$ the words are positive. The maximum cost satisfies $n_0=1$ and $n_m=2n_{m-1}+m+1$, hence $n_m=4\cdot2^m-m-3$. We obtain $\rate(g)\ge(\log 2)/4$. In fact for $n_m\le n<n_{m+1}$ the same count gives $\log g(n)\ge n(\log 2)/8$. Even the weak sequence property can therefore fail in a locally nilpotent group.
+\end{ex}
+
+\section{Matrix-type ideals}\label{ideal}
+Let $I$ be a two-sided ideal of a semigroup $S$. The Rees quotient $S/I$ collapses $I$ to a zero and is injective on $S\setminus I$. A Rees matrix semigroup with zero over $H$ has elements $0$ and $(i,h,j)$ for $i\in P$, $j\in Q$ and $h\in H$. A fixed table $(p_{ji})$ with entries in $H\cup\{0\}$ specifies the rule
+\[
+ (i,h,j)(i',h',j')=(i,hp_{ji'}h',j')
+\]
+if $p_{ji'}\ne0$. The other products involving a zero entry or a zero factor are zero. The version without zero embeds by adjoining one. If regularity of the ambient table is required, one may adjoin a row and a column of group identities. No finiteness assumption on $P,Q$ is made.
+
+\begin{prop}[Single-ideal transfer]\label{transfer}
+Let $S$ be finitely generated and suppose $S/I$ has subexponential growth. If $I$ embeds in a Rees matrix semigroup over a virtually nilpotent group, then $S$ has subexponential growth.
+\end{prop}
+This is the conclusion of Conjecture 4.5 of \co. The underlying transfer is the single-ideal case of \cite[Theorem 2.3]{CO}. We include a proof to specify how an arbitrary sandwich table is charged.
+\begin{proof}
+Use the same generating alphabet $A$ for $S$ and its image in the quotient, writing $b(n)$ for the quotient ball count. Cut off the shortest nonempty prefix with value in $I$, and restart on the remaining suffix. Stop if there is no such prefix. Call the removed factors complete blocks. The remaining tail is empty or has value outside $I$.
+
+Before the last letter of a block of length $k$ we have either the empty word or an outside value determined by its image in the quotient. The number $B(n)$ of possible labels $(k,z)$ with $z$ a complete block value and $k\le n$ is therefore bounded by
+\begin{equation}\label{blocks}
+                    B(n)\le n|A|(1+b(n)).
+\end{equation}
+This counts the actual lengths of the blocks. Replacing $k$ by an arbitrary chosen representation length could invalidate the cost bound.
+
+Write the images of the complete blocks as $z_t=(i_t,h_t,j_t)$ when their product is nonzero. For each ordered pair of nonzero block labels of costs $k,\ell$ with nonzero intervening table entry, introduce a single letter of value $h_t p_{j_t i_{t+1}}$ and cost $k+\ell$. Use this alphabet for all budgets. Its cumulative size through $n$ is at most $B(n)^2$. Each block is charged at most twice, so the total cost is at most $2n$. The group coordinate is the product of these edge values followed by the final block value in the group. For a single block the edge product is empty.
+
+Record the first and last block labels, which determine the outer indices and the final group factor. By Theorem~\ref{A} the edge product has at most $1+g(2n)$ possible values, including the empty product. A zero in the embedding adds at most one block product by injectivity. Allowing the tail and the case of no complete block gives the bound
+\[
+       b(n)+(1+b(n))\big(1+B(n)^2(1+g(2n))\big)\in\subexp .
+\]
+\end{proof}
+
+\subsection{The converse construction}
+The equivalence asserted in \cite[Theorem 5.2]{CO} can be seen without invoking a lower estimate for the size of a prescribed sphere. We give the construction since it also identifies the precise information transferred by the ideal.
+
+\begin{prop}\label{converse}
+Assume the conclusion of Proposition~\ref{transfer} for every extension satisfying its hypotheses. Then every nilpotent group satisfies the strong sequence property.
+\end{prop}
+\begin{proof}
+Fix a nilpotent group $H$ and a weighted alphabet with values in $H$. Write $b(k)=|\{x:w(x)=k\}|$ and suppose $F\in\subexp$. For each occupied cost $k$ put $m_k=\lceil\log_2(1+b(k))\rceil$. Then $m_k/k\to0$ along unbounded occupied costs. Choose an integer $C\ge1$ with $m_k\le Ck$ for all these costs. Use different binary codewords of length $Ck$ for the labels of cost $k$, putting arbitrary bits at the first $m_k$ positive multiples of $\lfloor Ck/m_k\rfloor$ and zeros elsewhere. There are enough words. No word represents labels at two different costs.
+
+Let $\mathcal L$ be the language of all contiguous factors of the codewords together with the empty word. Its complement in the free monoid is a two-sided ideal, since any word containing a forbidden factor is forbidden. Collapse the complement to zero to obtain a monoid $T$, adjoining a zero if needed. The empty word represents its identity. The two images of the binary letters together with $1$ and $0$ generate $T$ as a semigroup.
+
+For a fixed integer $q\ge2$, the ones in all but finitely many codewords are spaced at least $q$ positions apart. Every factor of length $\ell$ in these codewords can therefore be specified by choosing at most one position for a one in each successive block of $q$ positions, including a possible shorter final block. This gives at most $(q+1)^{\lceil\ell/q\rceil}$ choices. The finitely many exceptional words supply only finitely many further factors. Summing up to $n$ and allowing zero gives a rate at most $\log(q+1)/q$. Letting $q$ grow shows $T$ has subexponential growth.
+
+Choose a function $\chi:T\to H$ sending every codeword to its assigned value and everything else to $1$. It need not be a homomorphism. Form the disjoint union of $T$ and triples $[u,h,v]$ in $T\times H\times T$ with operations
+\begin{align*}
+ t[u,h,v]&=[tu,h,v], & [u,h,v]t&=[u,h,vt],\\
+ [u,h,v][w,k,z]&=[u,h\chi(vw)k,z].
+\end{align*}
+For three triples both parenthesizations insert the two intervening $\chi$-values in the same order. External multiplication on an outer side changes only that index. For a middle element $t$ of $T$ between triples the required equality is $\chi((vt)w)=\chi(v(tw))$. The two outer actions commute and each is associative. This proves associativity in every case and identifies the triples as a Rees matrix ideal. In the alternative coordinates $(u,\chi(u)h\chi(v),v)$ the same product uses the table $\chi(v)^{-1}\chi(vw)\chi(w)^{-1}$.
+
+Take the subsemigroup generated by the finite generators of $T$ and $e=[1,1,1]$. Its intersection with the triples is an ideal and its quotient is $T$ with an additional absorbing element. By hypothesis this finitely generated extension has subexponential growth. In it,
+\[
+ e t_1 e \cdots t_j e=[1,\chi(t_1)\cdots\chi(t_j),1].
+\]
+A product of cost at most $n$ is encoded by a word of length at most $Cn+j+1\le(C+1)n+1$. Different target values give different triples. This proves the desired bound.
+\end{proof}
+The two conditional deductions use only their respective inputs. For the forward one, the coset rewrite from Theorem~\ref{A} extends the nilpotent sequence property to finite extensions before Proposition~\ref{transfer} is applied.
+
+\begin{rem}[The sphere count in the original construction]\label{repair}
+In \cite[pp.~686--687]{CO} the displayed direct-product alphabet $A_1\times A_1\times B_1$ permits simultaneous moves, including padding by identities. Thus the displayed triples in $D_i$ for $1\le i\le n$ have length at most $\max(i,n+1-i)\le n$. Those in $D$ have length at most $n$ as well. They cannot supply the indicated new elements at radius $n+1$ with this alphabet.
+
+One can retain that alphabet and the paper's preceding choice, attributed there to \cite{Sh}, of an infinite $T$ with $b_T(n)>F(n)$ for $n\ge n_0$. In $T^1$ select a nonidentity $w_n$ of minimal length exactly $n$. A length-$n$ prefix of a shortest word of greater length works, since shortening the prefix or deleting an identity prefix shortens the whole word. With $\Bcal_{T^1}(n)$ denoting the ball for the padded alphabet, use
+\[
+              \{w_n\}\times\Bcal_{T^1}(n)\times B_1.
+\]
+Each triple has length exactly $n$ by its first coordinate. The set has size $|\Bcal_{T^1}(n)|\,|B_1|> F(n)$, using $|B_1|=1+F(n_0)$ when $n<n_0$ and the assumed growth of $T$ otherwise. This observation repairs that local count conditionally on the preceding choice of $T$. Proposition~\ref{converse} does not require that choice. The two formal constructions are distinguished in Section~\ref{proofroutes}.
+\end{rem}
+
+\section[Local groups]{From finite invertible families to local groups}\label{groups}
+
+Let $K$ be a finitely generated extension of its prime field $k$, and let $E$ be an algebraic closure of $K$. We will need the following assertion for a nonempty multiplicatively closed set $Y\subseteq\GL_r(K)$, with $r\ge1$. If $Y$ contains no free pair, then the group it generates is virtually nilpotent. The finite generating case is the invertible alternative of Okni\'nski and Salwa \cite{OS}. Compare the positive independence formulation in \cite[Theorem 2.3]{BG}. We give the argument used in the formal proof, including the passage to arbitrary $Y$. A second outcome is a uniform power in the linear span of a triangular nilpotent subgroup. This will supply the words of Section~\ref{law}.
+
+\subsection{Roots of unity and matrix coefficients}
+Choose a transcendence basis $\mathbf t$ of $K/k$. For the identity in dimension $d\ge1$, put $D_0=[K:k(\mathbf t)]\,d!$. The degree is finite since the extension is algebraic and finitely generated. Set
+\begin{equation}\label{M}
+ M=M(K,d)=
+ \begin{cases}
+ \lcm\{j:1\le j\le 2D_0,\ \varphi(j)\le D_0\},&k=\Q,\\[2pt]
+ p^a\,\lcm\{p^j-1:1\le j\le D_0\},&k=\mathbb F_p,
+ \end{cases}
+\end{equation}
+where $\varphi$ denotes Euler's totient and $a$ is the least nonnegative integer with $p^a\ge d$. Write $n=M$ in characteristic zero and $n=M/p^a$ in characteristic $p$.
+
+\begin{lem}\label{torsion}
+Roots of unity of bounded degree over $K$ form a finite set in $E$. In particular every root of unity of degree at most $d!$ has order dividing $n$.
+\end{lem}
+\begin{proof}
+An element of $k(\mathbf t)$ algebraic over $k$ lies in $k$. Indeed, write it as $P(\mathbf t)/Q(\mathbf t)$ and compare coefficients after clearing denominators. The tuple $\mathbf t$ remains algebraically independent over the relative algebraic closure of $k$ in $K$, so a nonzero coefficient of $Q$ expresses the element as a quotient in $k$. For a root of unity $\zeta$, the coefficients of its minimal polynomial over $k(\mathbf t)$ are algebraic over $k$, since that polynomial divides $X^j-1$ for some $j$. They therefore lie in $k$. If $[K(\zeta):K]\le b$, it follows that
+\[
+ [k(\zeta):k]=[k(\mathbf t,\zeta):k(\mathbf t)]\le [K:k(\mathbf t)]b .
+\]
+Take $b=d!$. In characteristic zero the order $j$ satisfies $\varphi(j)\le D_0$. Each exact prime power divisor $q$ of $j$ has $\varphi(q)\le\varphi(j)$ and $q\le2\varphi(q)$. Thus all these prime powers occur in the first least common multiple even when $j>2D_0$. In positive characteristic $\zeta$ belongs to a field of $p^i$ elements for some $1\le i\le D_0$, and its order divides $p^i-1$. Increasing $d$ to cover any given $b$ proves the finiteness assertion.
+\end{proof}
+
+\begin{lem}[Translation periods]\label{periods}
+Let $P$ be a nonempty subsemigroup generating a group $G$. Let $f:G\to L$, over a field $L$, be a polynomial in matrix coefficients of finitely many finite-dimensional representations of $G$ over $L$. If $f$ vanishes on $P$, it vanishes on $G$. If $f(P)$ is finite, then $f(G)=f(P)$ and the left and right period subgroups of $f$ have finite index.
+\end{lem}
+\begin{proof}
+Writing out matrix multiplication gives $f(xy)=\sum_i a_i(x)b_i(y)$ with finitely many summands. Thus the translates in either direction span a finite-dimensional space. In the space of right translates, the functions vanishing on $P$ form a subspace stable under $h(x)\mapsto h(xp)$ for $p\in P$. These operators are invertible and the subspace is finite dimensional, so it is stable under their inverses. If $f$ vanishes on $P$, all its translates vanish there, proving the first assertion. Apply this assertion to $\prod_{a\in f(P)}(f-a)$ when $f(P)$ is finite. On either translate space, evaluation at finitely many points is injective, since all evaluations span the dual. Only finitely many evaluation tuples can occur among the translates of $f$. Their stabilizer at $f$ has finite index.
+\end{proof}
+
+\begin{lem}\label{unipotent}
+A group of unipotent matrices is nilpotent. In particular, if a group acts by unipotent operators on a finite-dimensional space and the kernel is central, the group is nilpotent.
+\end{lem}
+\begin{proof}
+Pass to an algebraically closed field $L$. Write $U$ for the matrix group and $F=\Span_L U$ for its unital algebra. On each simple left $F$-module $V$, the image of $F$ is $\operatorname{End}_L(V)$. Here are details. The module is finite dimensional since it is cyclic. Every commuting endomorphism is scalar by taking an eigenspace. For independent $v_1,\ldots,v_s$, the map $a\mapsto(av_1,\ldots,av_s)$ from $F$ to $V^s$ is surjective by induction. Simplicity gives the first step. If the image projects onto $V^{s-1}$ but is proper, it meets the last copy of $V$ trivially by simplicity. It is then the graph of an $F$-linear map $V^{s-1}\to V$, a scalar combination of the coordinates. Taking $a=1$ contradicts independence.
+
+Each $u\in U$ acts unipotently on $V$, since a power of $u-1$ is zero in $F$. Hence for $u,v\in U$,
+\[
+ \operatorname{tr}_V((u-1)v)=\operatorname{tr}_V(uv)-\operatorname{tr}_V(v)=0.
+\]
+The trace pairing on the full endomorphism algebra is nondegenerate by inspection on matrix units, in every characteristic. Thus $u-1$ annihilates $V$. The intersection $I$ of the annihilators of the simple modules is nilpotent, since it lowers a composition series of the left regular module by one step. Now $U\subseteq 1+I$, and $[1+I^i,1+I^j]\subseteq1+I^{i+j}$ for $i,j\ge1$ by reduction modulo $I^{i+j}$. This proves nilpotence. A central kernel costs at most one more step of the lower central series.
+\end{proof}
+
+\subsection{Conjugation on a triangular span}
+Write $B=M_r(E)$ and $C_x(T)=xTx^{-1}$ for $x\in\GL_r(E)$ and $T\in B$. Spans are over $E$.
+
+\begin{lem}[Spans of nilpotent groups]\label{trispan}
+Let $N\le\GL_r(E)$ be nilpotent and $A=\Span N$.
+If every finite-index subgroup of $N$ spans $A$, then $A$ is upper triangular in a suitable basis.
+Whenever $N$ is upper triangular, each $n\in N$ acts unipotently by conjugation on $A$. In this basis, if $Y\in B$ satisfies $C_n(Y)-Y=Yb$ for a strictly upper triangular $b\in A$, then $(C_n-1)^k Y=0$ for some $k\ge1$.
+\end{lem}
+
+\begin{proof}
+Assume first that every finite-index subgroup has the same span. Take a minimal nonzero $N$-invariant subspace $U$ of $E^r$. By induction along the upper central series of $N$, each element acts on $U$ by a scalar. In the induction step, for a fixed $z$ in the next term, the commutators $zyz^{-1}y^{-1}$ with $y\in N$ act by scalars. Hence on $U$
+\[
+                 zy=c(y)yz,\qquad c(y)\in E^\times .
+\]
+Multiplication shows that $c$ is a character. If $\lambda$ is an eigenvalue of $z|_U$, then $\lambda\ne0$ and $c(y)\lambda$ is also an eigenvalue for every $y$. Thus $\ker c$ has finite index and spans $A$. The action of $z$ on $U$ commutes with this span, so its $\lambda$-eigenspace in $U$ is $N$-invariant and equals $U$. This proves the induction. Every line in $U$ is now invariant. The equality of spans for finite-index subgroups persists on the quotient by such a line, since the quotient action is linear in the operator. Induction on dimension gives the desired basis.
+
+Now suppose $N$ is upper triangular. Fix $n\in N$ and write $C=C_n$, $\Delta=C-1$ on $B$. Let $\mathcal U$ be the union of the kernels of the powers of $\Delta$. It is a $C$-stable unital subalgebra. For multiplication use
+$\Delta(ab)=\Delta(a)b+C(a)\Delta(b)$ and induction on the sum of the exponents killing $a$ and $b$, since $C$ commutes with $\Delta$.
+
+We claim that if $\Delta(Y)=Yb$ with $b\in\mathcal U$ strictly upper triangular, then $Y\in\mathcal U$, even for $Y$ outside $A$. Let $J_t$ consist of the matrices whose $(i,j)$ entry vanishes for $j-i<t$, so $J_0$ is the upper triangular algebra and $J_r=0$. Both $C$ and $\Delta$ preserve $J_t$ since $n,n^{-1}$ are upper triangular. For $a\in J_t\cap\mathcal U$ we show that $Ya\in\mathcal U$ by descending induction on $t$ from $r$ to $0$, and for fixed $t$ by induction on $k$ with $\Delta^k(a)=0$. The cases $t=r$ and $k=0$ are immediate. In
+\[
+                    \Delta(Ya)=Y\Delta(a)+YbC(a)
+\]
+the first term uses the smaller exponent $k-1$, and the second uses $bC(a)\in J_{t+1}\cap\mathcal U$. Thus $\Delta(Ya)\in\mathcal U$, which suffices. Taking $a=1$ proves the claim.
+
+For $z\in N$ we have $\Delta(z)=z(z^{-1}nzn^{-1}-1)$. The commutator $z^{-1}nzn^{-1}$ is upper unitriangular. If $z$ is in the $(i+1)$st term of the upper central series of $N$, this commutator belongs to the $i$th term. Starting with the identity, the claim therefore gives $N\subseteq\mathcal U$ and hence $A\subseteq\mathcal U$. Finite dimensionality gives a common exponent on $A$, and the claim now applies to every strictly upper triangular $b\in A$.
+\end{proof}
+
+\subsection{Positive words and triangular groups}
+We first explain how to retain positive representatives when passing to a subgroup of finite index.
+
+\begin{lem}\label{posfinite}
+Let $P$ be a nonempty subsemigroup generating $G$ and containing no free pair. For each finite-index subgroup $H\le G$, the semigroup $P\cap H$ is nonempty, contains no free pair and generates $H$ as a group.
+\end{lem}
+\begin{proof}
+For $x,y\in P$ there are $u,v\in P$ with $xu=yv$.
+Indeed, take two distinct positive words with the same value at $x,y$ and cancel their common initial segment.
+If both remainders are nonempty, their first letters differ, and appending $x$ on both sides gives the claim.
+Otherwise, interchanging $x,y$ if necessary, we have $1=xw$ with $w$ a possibly empty word.
+Then $yx=x(wyx)$.
+
+Consequently $PP^{-1}$ is a subgroup.
+In fact, if $bu=cv$ then
+$(ab^{-1})(cd^{-1})=(au)(dv)^{-1}$.
+It contains $P$ and hence equals $G$.
+Write $h\in H$ as $ab^{-1}$ with $a,b\in P$.
+Some $n\ge1$ satisfies $b^n\in H$, by repetition among the cosets $Hb^j$.
+Both $b^n$ and $hb^n=ab^{n-1}$ belong to $P\cap H$.
+This proves the generation assertion, and taking $h=1$ gives nonemptiness.
+The assertion about free pairs follows by inclusion.
+\end{proof}
+
+\begin{lem}\label{posaffine}
+Let $P$ be a nonempty subsemigroup generating $G$ and containing no free pair. Suppose $G$ is finitely generated and acts on a field $E$ by affine maps
+$z\mapsto a(g)z+b(g)$, where $a(g)\in E^\times$.
+If $a(G)$ is infinite, the image of the action is abelian.
+\end{lem}
+\begin{proof}
+We first show that if $x,y\in P$ have equal slope $\lambda$ and different translation terms, then $\lambda$ has finite order.
+Suppose otherwise.
+For every $n\ge1$ the two elements $x^n,yx^{n-1}$ belong to $P$.
+Their images have common slope $\lambda^n$ and translation terms $b_0,b_1$ with $b_1-b_0=b(y)-b(x)\ne0$.
+A relation between these elements has the same length on both sides, by comparison of slopes.
+For a word $\epsilon_0\cdots\epsilon_{\ell-1}$ on these two letters, the translation term is
+\[
+ \sum_{j=0}^{\ell-1}(\lambda^n)^j
+       \bigl(b_0+(b_1-b_0)\epsilon_j\bigr).
+\]
+Since a nontrivial relation exists, subtraction and division by $b_1-b_0$ show that $\lambda^n$ satisfies a monic polynomial over $\mathbb Z$ with coefficients in $\{-1,0,1\}$.
+Here we discard common final digits and change the sign if necessary.
+
+In positive characteristic already $n=1$ places $\lambda$ in a finite field.
+In characteristic zero every complex root of each such polynomial has modulus less than $2$, since at modulus at least $2$ the leading term dominates the sum of the lower terms.
+The minimal polynomials of the $\lambda^n$ are monic integral polynomials of degree at most $[\Q(\lambda):\Q]$ with all roots of modulus less than $2$.
+Their coefficients are therefore bounded by the elementary symmetric function formulas.
+Only finitely many polynomials, hence only finitely many powers, occur.
+Both cases contradict the assumed infinite order.
+
+Now $a(G)$ is a finitely generated abelian group generated by $a(P)$.
+Thus some $x\in P$ has slope of infinite order.
+If its image commutes with the image of every $y\in P$, the unique fixed point of the image of $x$ is fixed by $G$.
+Translation of that point to zero makes the image abelian.
+Otherwise choose $y\in P$ for which the images do not commute.
+The images of $xy,yx$ have equal slopes and different translation terms.
+The same holds after right multiplication of both elements by $x$.
+By the first part both $a(xy)$ and $a(xy)a(x)$ have finite order.
+Their quotient gives the required contradiction.
+\end{proof}
+
+\begin{lem}\label{postriangular}
+Let $P$ be a nonempty subsemigroup generating $G$ and containing no free pair. Suppose $G$ is finitely generated and has a faithful upper triangular representation $\rho$ of degree $r\ge1$ over a field $E$.
+Then $G$ is virtually nilpotent.
+\end{lem}
+\begin{proof}
+Let $\chi_i(g)=\rho(g)_{ii}$ be the diagonal characters.
+Intersect the kernels of those ratios $\chi_i/\chi_j$ which have finite image, obtaining a finite-index subgroup $H$.
+A ratio with infinite image still has infinite image on $H$, since the image of $G$ is a finite union of translates of the image of $H$.
+Thus distinct characters on $H$ have a ratio with infinite image.
+The group $H$ is finitely generated. Indeed, for a finite symmetric generating set of $G$ and representatives $t$ of cosets $Ht$ with $1$ representing $H$, the finitely many elements $txt'^{-1}$ with $x$ a generator and $Htx=Ht'$ generate $H$ by telescoping along a word.
+By Lemma~\ref{posfinite} we may apply Lemma~\ref{posaffine} to $P\cap H$ in $H$.
+
+We conjugate $\rho|_H$ to make the $(i,j)$ entry vanish identically whenever $\chi_i\ne\chi_j$ on $H$.
+Proceed in increasing order of $j-i>0$.
+Write $z(g)=\rho(g)_{ij}$ at the current step.
+For $i<k<j$ at least one of $\chi_i\ne\chi_k$ and $\chi_k\ne\chi_j$ holds, so the corresponding term in the product is zero.
+Hence
+\[
+ z(gh)=\chi_i(g)z(h)+z(g)\chi_j(h).
+\]
+The maps with slope $a=\chi_i/\chi_j$ and translation term $b=z/\chi_j$ form an affine action of $H$.
+Its image is abelian by Lemma~\ref{posaffine}.
+Choose $t\in H$ with $\chi_i(t)\ne\chi_j(t)$.
+Comparing $b(gt)$ and $b(tg)$ gives
+\[
+ z(g)=c\bigl(\chi_i(g)-\chi_j(g)\bigr),\qquad
+ c=\frac{z(t)}{\chi_i(t)-\chi_j(t)}.
+\]
+Conjugation by $I+cE_{ij}$ kills this entry for all $g$.
+Indeed, for an upper triangular matrix $T$ the result is
+$T+cE_{ij}T-cTE_{ij}$, since $E_{ij}TE_{ij}=0$.
+Every other changed entry lies on a strictly higher superdiagonal.
+In particular the diagonal characters and all previous zeros are preserved.
+
+For $k\ge0$ let $D_k$ consist of matrices supported on positions $(i,j)$ with $j-i\ge k$.
+If $X=\rho(x)$ and $Y=\rho(y)$ for $x,y\in H$ and $X-I\in D_k$, then
+$(X-I)Y-Y(X-I)\in D_{k+1}$.
+Indeed, on $j-i=k$ the difference is
+$(X-I)_{ij}(\chi_j(y)-\chi_i(y))$, which vanishes by the preceding construction.
+Right multiplication by $X^{-1}Y^{-1}$ preserves $D_{k+1}$ and gives $\rho([x,y])-I$.
+Starting with $D_0$ and using $D_r=0$, every left-normed commutator of length $r+1$ is trivial by faithfulness.
+Thus $H$ is nilpotent of class at most $r$.
+\end{proof}
+
+\subsection{The irreducible case}
+
+We first choose an absolute value that separates two eigenvalues. A limit of positive powers on an exterior power will then give a line with finite orbit under the whole group.
+
+\begin{lem}[Separating an element of infinite order]\label{separating-absolute}
+Let $E$ be a countable field. If $z\in E^\times$ has infinite order, there are a complete field $L$ with a nontrivial absolute value and an embedding $j\colon E\to L$ such that $|j(z)|\ne1$.
+\end{lem}
+\begin{proof}
+Let $k$ be the prime field and $F=k(z)$. If $z$ is transcendental over $k$, use the discrete valuation at infinity on $F$. This covers every case in positive characteristic, since a nonzero element algebraic over a finite field has finite order.
+
+It remains to consider a number field $F=\Q(z)$. If $z$ is not integral, a prime ideal dividing the denominator of the fractional ideal $(z)$ gives a nonzero valuation of $z$. If $z$ is integral and every complex embedding sends it to the unit circle, the same holds for every positive power of $z$. Their monic minimal polynomials have integer coefficients, bounded degrees and uniformly bounded coefficients by the elementary symmetric function formulas. Only finitely many powers are then possible, a contradiction. Thus in the integral case some complex embedding suffices.
+
+For a discrete valuation, take the completion of $F$ and extend the associated absolute value to its algebraic closure by the extension theorem for complete nonarchimedean fields. This gives an uncountable algebraically closed valued field, since the completion is a complete metric space without isolated points and hence uncountable by Baire's theorem. In the complex case use $\mathbb C$. In either case the chosen embedding of $F$ extends to $E$. Indeed the target has uncountable transcendence degree over the countable image of $F$, so we can map a transcendence basis of $E/F$ to an algebraically independent set and then extend over the algebraic part. Completing the target preserves the absolute values.
+\end{proof}
+
+\begin{lem}[The orbit of a line]\label{finite-line-orbit}
+Let a nonempty subsemigroup $P$ generate a group $G$, and suppose that $P$ contains no free pair. Let $\sigma\colon G\to\GL(W)$ be a representation on a finite-dimensional normed space over a complete nontrivially valued field $L$. Suppose that for some $a\in P$ and $c\in L^\times$ one has, in operator norm,
+\[
+       c^n\sigma(a^n)\longrightarrow R,\qquad
+       Rw=\ell(w)v,\qquad \ell(v)=1
+\]
+with $v\in W$ and $\ell\in W^*$. The stabilizer of $Lv$ has index at most $\dim_L W$ in $G$.
+\end{lem}
+\begin{proof}
+We first show that for every $b\in P$,
+\begin{equation}\label{line-dichotomy}
+         \ell(\sigma(b)v)=0 \quad\text{or}\quad \sigma(b)v\in Lv .
+\end{equation}
+Suppose both alternatives fail and put $T=\sigma(b)$. In the chart $\ell(w)\ne0$ write $\pi(w)=w/\ell(w)$. Choose $M$ larger than both $\|v\|$ and $\|\pi(Tv)\|$, and take disjoint open neighborhoods of $v$ and $\pi(Tv)$ inside
+\[
+                    D=\{w:\ell(w)=1,\ \|w\|<M\}.
+\]
+Continuity gives $\delta>0$ such that whenever $\|z-v\|<\delta$, the two points $\pi(z)$ and $\pi(Tz)$ are defined and lie in the respective neighborhoods. Choose $n\ge1$ with $\|c^n\sigma(a^n)-R\|<\delta/M$. For every $w\in D$ we have $\|c^n\sigma(a^n)w-v\|<\delta$. The projective actions of $a^n$ and $ba^n$ therefore send $D$ into disjoint subsets of $D$. These two elements of $P$ form a free pair. Indeed, cancel any common initial segment of two equal products in $G$. Distinct initial letters would give disjoint images of $D$, and a nonempty product cannot represent the identity because its image is contained in a proper subset of $D$.
+
+For each linear form $u$ vanishing on $v$, the function
+\[
+                  h\longmapsto \ell(\sigma(h)v)\,u(\sigma(h)v)
+\]
+vanishes on $P$. By Lemma~\ref{periods} it vanishes on $G$. Varying $u$ extends \eqref{line-dichotomy} to $G$. For representatives $h_i$ of distinct left cosets of the stabilizer of $Lv$, we obtain
+\[
+           (\ell\circ\sigma(h_i^{-1}))(\sigma(h_j)v)=\delta_{ij}.
+\]
+Thus every finite family of these vectors is independent, proving the bound.
+\end{proof}
+
+\begin{lem}[Irreducible constituents]\label{irreducible-step}
+Let $E$ be the algebraic closure of $K$, let $G$ be a finitely generated group, and let $P$ be a nonempty subsemigroup generating $G$ and containing no free pair. Let $\rho\colon G\to\GL(V)$ be a nonzero finite-dimensional irreducible representation over $E$. Suppose
+\begin{equation}\label{full-span-irred}
+       \Span_E\rho(H)=\Span_E\rho(G)
+       \qquad ([G:H]<\infty).
+\end{equation}
+Then $\dim_E V=1$.
+\end{lem}
+\begin{proof}
+Consider the representation $\alpha$ on $\operatorname{End}_E(V)$ given by conjugation by $\rho$. We distinguish two cases.
+
+Suppose first that all eigenvalues of $\alpha(a)$ for $a\in P$ are roots of unity. They belong to a fixed finite set. Indeed, after choosing a basis, the matrices of a finite generating set of $G$ under $\alpha$ have entries in a single finite extension of $K$ inside $E$. Every eigenvalue in question has bounded degree over $K$, so the bound on roots of unity applies. The characteristic polynomials of $\alpha(a)$ take only finitely many values on $P$. Apply Lemma~\ref{periods} to the coefficients and intersect the finitely many period subgroups. On the resulting finite-index subgroup $H$ of $G$ every $\alpha(h)$ has the characteristic polynomial of $\alpha(1)$. Hence $\alpha(H)$ consists of unipotent operators. The kernel of the action of $\rho(H)$ by conjugation consists of scalar matrices, so $\rho(H)$ is nilpotent by Lemma~\ref{unipotent}. Every finite-index subgroup of $\rho(H)$ has the same span as $\rho(H)$, by taking its preimage in $H$ and using \eqref{full-span-irred}. Lemma~\ref{trispan} gives a common invariant line for $\rho(H)$. By \eqref{full-span-irred} this line is $G$-invariant, proving the assertion in this case.
+
+Otherwise there is an $a\in P$ such that $\alpha(a)$ has an eigenvalue $z$ of infinite order. Put $A=\rho(a)$. The nonzero space of solutions of $AT=zTA$ is stable under right multiplication by $A$. Choose a nonzero solution with $TA=yT$. Then $A-yI$ is not surjective and $AT=zyT$. Thus $y$ and $zy$ are eigenvalues of $A$, both nonzero.
+
+Recall that $E$ is countable since $K$ is finitely generated over its prime field. Use Lemma~\ref{separating-absolute} to choose $j\colon E\to L$ separating $z$ from the unit circle. Choose an upper triangular basis $e_1,\ldots,e_s$ for $A$ over $E$ in which the diagonal entries $\lambda_i$ occur in nonincreasing order of $|j(\lambda_i)|$. One constructs the flag by choosing an eigenline of largest remaining absolute value on each successive quotient. The two eigenvalues just found have different absolute values after applying $j$. If $q$ entries have maximal absolute value, then $0<q<s$.
+
+Let $\sigma$ be the representation obtained from $\bigwedge^q\rho$ by extending scalars via $j$. Write $v=e_1\wedge\cdots\wedge e_q$ also for its scalar extension. In the lexicographically ordered exterior basis the matrix of $\sigma(a)$ is triangular. Its diagonal entries are the products indexed by the $q$-element subsets. The product $\lambda=\prod_{i=1}^q j(\lambda_i)$ occurs once and has strictly larger absolute value than every other diagonal entry. Thus $B=\lambda^{-1}\sigma(a)$ fixes $v$, and the remaining generalized eigenspaces form an invariant complement to $Lv$.
+
+On that complement $B^n$ tends to zero. Indeed, on a Jordan chain for $\mu$ with $|\mu|<1$, induction up the chain reduces this to $x_{n+1}=\mu x_n+y_n$ with $y_n\to0$. If $\|y_n\|\le(1-|\mu|)\varepsilon$ for $n\ge N$, then $\|x_{N+j}\|\le|\mu|^j\|x_N\|+\varepsilon$. Convergence on a basis gives operator norm convergence in finite dimension. Consequently $B^n$ converges to the projection onto $Lv$ along that complement.
+
+Lemma~\ref{finite-line-orbit} gives a finite-index subgroup $H$ preserving $Lv$. The exterior matrices before extension have entries in $E$, so the off-diagonal entries in the column of $v$ vanish already over $E$ by injectivity of $j$. Hence $\rho(H)$ preserves
+\[
+       U=\{w\in V:w\wedge v=0\}=\Span_E(e_1,\ldots,e_q).
+\]
+Now \eqref{full-span-irred} makes $U$ invariant under $\rho(G)$, contrary to irreducibility.
+\end{proof}
+
+\begin{thm}[Finite invertible case]\label{finiteinv}
+Let a finite nonempty subset of $\GL_r(K)$ generate a semigroup $P$ containing no free pair. Then the group $G$ generated by the same subset is virtually nilpotent.
+\end{thm}
+\begin{proof}
+Among the finite-index subgroups of $G$ choose $H$ minimizing the dimension of its $E$-linear span in $M_r(E)$. Every finite-index subgroup of $H$ has the same span as $H$. Also $H$ is finitely generated by the coset argument in Lemma~\ref{postriangular}, and $P\cap H$ generates $H$ by Lemma~\ref{posfinite}. Apply Lemma~\ref{irreducible-step} to each composition factor of the $H$-module $E^r$. The span equality descends to each factor by applying the linear map induced by restriction and passage to the quotient. Thus each factor is a line. The resulting triangular representation of $H$ is faithful. Lemma~\ref{postriangular} now makes $H$ virtually nilpotent, hence also $G$.
+\end{proof}
+
+\subsection{From finitely generated subgroups to the whole group}
+
+We need no common bound on the indices or nilpotency classes arising from the finite invertible theorem. To pass to an infinite family we first stabilize a subspace of the matrix algebra. Conjugation on a second subspace then detects a nilpotent subgroup of finite index.
+
+As before put $B=M_r(E)$ and $C_x(T)=xTx^{-1}$. All spans are over $E$.
+
+\begin{lem}\label{locvirt}
+Let $K$ be finitely generated over its prime field and let $\Gamma\le\GL_r(K)$. If every finitely generated subgroup of $\Gamma$ is virtually nilpotent, then $\Gamma$ is virtually nilpotent.
+\end{lem}
+
+\begin{proof}
+\emph{A common span.}
+For each finitely generated $D\le\Gamma$, choose a nilpotent subgroup $N\le D$ of finite index minimizing $\dim\Span N$. Set $A_D=\Span N$, a unital subalgebra of $B$. For any finite-index subgroup $P\le D$, the subgroup $N\cap P$ is eligible for the same minimization. Hence
+\[
+              \Span(N\cap P)=A_D\subseteq\Span P .
+\]
+Thus $A_D$ is independent of the choice, is normalized by $D$ and satisfies $A_D\subseteq A_{D'}$ if $D\le D'$ with $D'$ finitely generated. For the last assertion intersect $D$ with a minimizing subgroup of $D'$. Also every finite-index subgroup of $N$ spans $A_D$.
+
+Choose $D_*$ maximizing $\dim A_D$ and put $A=A_{D_*}$. For each $x\in\Gamma$ the group $\langle D_*,x\rangle$ has the same associated algebra $A$. In particular $C_x(A)=A$, and there exist a nilpotent subgroup $N_x$ spanning $A$ and an integer $m=m(x)\ge1$ such that $x^m\in N_x$. Indeed, take a minimizing subgroup of $\langle D_*,x\rangle$ and use the finiteness of its coset space.
+By Lemma~\ref{trispan} applied to a minimizing subgroup for $D_*$, we can work in a basis in which $A$ is upper triangular. All the $N_x$ lie in $A$.
+
+\emph{A finite-index subgroup preserving diagonals.}
+Choose $H\le\Gamma$ of finite index minimizing
+$\dim\Span\{C_y-1:y\in H\}$ in $\operatorname{End}_E(B)$.
+For $T\in B$ and $\ell\in B^*$, the function $f(x)=\ell(C_xT)$ is a matrix coefficient. If its range is finite, intersect $H$ with its subgroup of right periods, which has finite index by Lemma~\ref{periods}. The span of the differences $C_y-1$ is unchanged by minimality. The functional $S\mapsto\ell(ST)$ vanishes on the differences for this intersection, hence for all $y\in H$. Thus $f(y)=f(1)$ on $H$, simultaneously for all such finite-valued coefficients. For $T\in A$ each diagonal entry of $C_xT$ is an eigenvalue of $T$, since $C_xT\in A$ is triangular. Consequently
+\[
+                \operatorname{diag}(y^{-1}Ty)=\operatorname{diag}(T)
+                \qquad (y\in H,\ T\in A).
+\]
+
+\emph{Unipotent powers of conjugation.}
+Fix $x\in\Gamma$ and $n=x^{m(x)}\in N_x$. For $y\in H$,
+\[
+                C_n(y)-y=y(y^{-1}nyn^{-1}-1).
+\]
+Here $y^{-1}ny\in A$ has the same diagonal as $n$. Thus the parenthesized difference belongs to $A$ and is strictly upper triangular. Lemma~\ref{trispan} applied to $N_x$ gives $(C_n-1)^k y=0$ for some $k$ even though $y$ need not lie in $A$.
+
+\emph{Finitely many characteristic polynomials.}
+Set $W=\Span H$ and let $c:H\to\GL(W)$ be conjugation on $W$. For each $x\in H$ the preceding argument applied to a basis of $W$ drawn from $H$ shows that $c(x)^{m(x)}$ is unipotent. Each eigenvalue of $c(x)$ is a root of unity. It is also an eigenvalue of $C_x$ on $B$, which in the original matrix coordinates is defined over $K$ and has dimension $r^2$. Its degree over $K$ is at most $r^2$. By Lemma~\ref{torsion}, only finitely many eigenvalues occur as $x$ varies. The characteristic polynomial of $c(x)$ therefore takes only finitely many values.
+
+Each coefficient of the characteristic polynomial of $c(xy)$ is a polynomial in the entries of $c(x)c(y)$, hence a finite sum of products of functions of $x$ and functions of $y$. By Lemma~\ref{periods}, the intersection of the left period subgroups of these coefficients is a subgroup $P$ of finite index in $H$ on which every characteristic polynomial equals that of the identity. By Cayley--Hamilton every $c(p)$ with $p\in P$ is unipotent.
+The kernel of $c$ centralizes $H$, since $H\subseteq W$. Thus $P$ is nilpotent by Lemma~\ref{unipotent}. As $P$ has finite index in $\Gamma$, this proves the lemma.
+\end{proof}
+
+\begin{prop}\label{local}
+Let $\varnothing\ne Y\subseteq\GL_r(K)$ be multiplicatively closed, where $K$ is finitely generated over its prime field. Then $Y$ contains no free pair if and only if the group $\Gamma$ generated by $Y$ is virtually nilpotent.
+\end{prop}
+\begin{proof}
+Suppose $Y$ contains no free pair. A finite list of elements of $\Gamma$ uses only finitely many elements of $Y$ and their inverses. Include one arbitrary element of $Y$ if the list of letters is empty. The positive semigroup on these selected elements of $Y$ is contained in $Y$, so Theorem~\ref{finiteinv} makes their generated group virtually nilpotent. Its subgroups are virtually nilpotent as well, by intersection with a nilpotent subgroup of finite index. Lemma~\ref{locvirt} applies to $\Gamma$. Conversely, a free pair in $\Gamma$ would give $2^n$ distinct positive products of length $n$, contradicting Theorem~\ref{A} applied to those two letters with unit costs.
+\end{proof}
+
+\subsection{Uniform powers in a triangular span}
+
+We now establish the precise uniformity required in Section~\ref{law}. The size bound $r\le d$ allows a fixed exponent throughout rank descent. Removing torsion in eigenvalue ratios also occurs in the different setting of \cite[Theorem 10 and Lemmas 11--13 in the long version]{BS}.
+
+\begin{lem}\label{interpolate}
+Let $T\in\GL_r(K)$, $1\le r\le d$. For each $m\ge1$ one has $T^M\in E[T^m]$.
+\end{lem}
+\begin{proof}
+If distinct eigenvalues $\alpha,\beta$ satisfy $\alpha^m=\beta^m$, their ratio is a root of unity of degree at most $r(r-1)\le d!$ over $K$. Indeed, adjoin $\alpha$ first and remove the factor $X-\alpha$ before adjoining $\beta$. By Lemma~\ref{torsion}, $\alpha^n=\beta^n$. Put $B=E[X^m]$ and $U=X^n$. Interpolation at the distinct values $\alpha^m$ gives $Y\in B$ such that $U-Y$ vanishes on the spectrum.
+
+In characteristic $p$, the characteristic polynomial of $T$ divides $(U-Y)^{p^a}$, since $p^a\ge d$. By Frobenius and Cayley--Hamilton, $T^M=Y(T)^{p^a}$.
+
+In characteristic zero we raise the multiplicity of the approximation inside $B$. Start with $c=1$, $b=Y$. Given $c,b\in B$ with $c(T)$ invertible, set
+\[
+ w=(cU)^m,\qquad c'=mwc,\qquad b'=mwb+b(w-b^m).
+\]
+Here $w\in B$ and $c'(T)$ is invertible. The new error
+\[
+                  c'U-b'=mw(cU-b)-b((cU)^m-b^m)
+\]
+is divisible by $(cU-b)^2$, as is seen by setting $cU=b+Z$ and comparing constant and linear terms in $Z$. After finitely many steps the error is divisible by $(U-Y)^r$, hence by the characteristic polynomial. We obtain $c(T)T^M=b(T)$. By Cayley--Hamilton the inverse of $c(T)$ belongs to the unital algebra $E[T^m]$, as required.
+\end{proof}
+
+\begin{lem}\label{powers}
+Let $\Gamma\le\GL_r(K)$ be virtually nilpotent with $1\le r\le d$. There is a nilpotent subgroup $N$ of finite index whose span $A$ over $E$ is upper triangular in a suitable basis and contains every $x^M$ with $x\in\Gamma$. For $P,Q\in A$, after $d$ simultaneous replacements $(P,Q)\mapsto(PQ,QP)$ the two entries agree.
+\end{lem}
+\begin{proof}
+Choose a nilpotent finite-index subgroup $N$ of minimum span dimension. All its finite-index subgroups span the same algebra $A$, so Lemma~\ref{trispan} gives a triangular basis. For each $x\in\Gamma$ choose $m\ge1$ with $x^m\in N$. Lemma~\ref{interpolate} in the original coordinates gives $x^M\in E[x^m]\subseteq A$.
+
+Let $J_t$ consist of matrices supported on $j-i\ge t$ in the triangular basis. For $u\in N$, conjugation $C_u$ acts unipotently on $A$ by Lemma~\ref{trispan}. On $J_t/J_{t+1}$ it is diagonal with eigenvalues $u_{ii}/u_{jj}$ at $j-i=t$. Thus for $Z\in A\cap J_t$ its class is fixed by $C_u$, since a diagonal operator has no nontrivial generalized eigenvectors beyond its eigenspaces. Right multiplication by $u$ gives $uZ-Zu\in J_{t+1}$. By linearity the same holds with $u$ replaced by any element of $A$.
+
+Initially $P-Q\in J_0$. If $P-Q\in J_t$, then
+$PQ-QP=(P-Q)Q-Q(P-Q)\in J_{t+1}$.
+The two new entries still belong to $A$, so $J_r=0$ gives equality within $r$ steps. Equality persists under further replacements.
+\end{proof}
+
+\subsection{Local matrix coordinates}
+Let $K^d=W\oplus N$ with $\dim W=r>0$ and put
+\[
+ H(W,N)=\{x\in M_d(K):\im x=W,\ \ker x=N\}.
+\]
+Restriction to $W$ identifies this set with $\GL(W)$, with inverse given by extension by zero on $N$. Its identity is projection onto $W$ along $N$. In any matrix subgroup with identity $e$, the equations $ex=xe=x$ and $xx^{-1}=x^{-1}x=e$ force every $x$ to have the image and kernel of $e$. Thus the sets $H(W,N)$ are the positive-rank maximal subgroups of the full monoid.
+
+For a semigroup $S$ without a free pair, a nonempty $S\cap H(W,N)$ generates a virtually nilpotent group in these coordinates by Proposition~\ref{local}. We require neither the projection nor the inverses to lie in $S$. This is the local criterion recalled in \cite[pp.~670, 672]{CO}. It is applied only after passing to a finitely generated coefficient field.
+
+\section[Counting by rank]{Counting singular products by rank}\label{rank}
+Let $A$ be a finite nonempty generating alphabet for a matrix semigroup $S$ containing no free pair. Replace the ambient field by the subfield $K$ generated over its prime field by all the entries of these generators. It is finitely generated. Equalities of products and ranks are preserved, the latter by the minor criterion. All coordinates below can be chosen over $K$.
+
+\subsection{Blocks and a directed graph}
+Let $a_{>r}(n)$ count the distinct values of positive words through length $n$ of rank greater than $r$. Suppose by descending induction that $a_{>r}\in\subexp$, starting with $a_{>d}=0$. Consider a positive word of rank exactly $r$, where $1\le r\le d$. Every contiguous factor has rank at least $r$. Cut off the shortest nonempty prefix of rank at most $r$ and restart until no cut is possible. At least one cut occurs and every complete block has rank exactly $r$. If the residual suffix after the final cut is nonempty, it has rank greater than $r$.
+
+Use $(k,X)$ as label for a complete block of actual length $k$ and matrix value $X$. Let $b_r(n)$ count these labels for $k\le n$. As in \eqref{blocks}, the prefix before the last letter is empty or of greater rank. Hence
+\begin{equation}\label{br}
+             b_r(n)\le n|A|(1+a_{>r}(n))\in\subexp .
+\end{equation}
+The empty prefix is important at full rank. The same bound holds for the larger list obtained by allowing any higher-rank prefix of length at most $k-1$ or the empty prefix, followed by one letter yielding rank $r$. Such a list suffices to cover the actual blocks.
+
+Form a directed graph on \emph{all} rank-$r$ elements of $S$. For every vertex $X$ fix a rank factorization $X=L_XR_X$ where $L_X:K^r\to K^d$ is injective and $R_X:K^d\to K^r$ is surjective. Draw $X\to Y$ precisely when
+\[
+             D_{XY}=R_XL_Y\in\GL_r(K),
+\]
+equivalently when $\rk(XY)=r$. The complete blocks of the word form a path since every product of consecutive blocks has rank $r$. Conversely for any path $X_1,\ldots,X_s$ we have
+\begin{equation}\label{path}
+ X_1\cdots X_s=L_{X_1}D_{X_1X_2}\cdots D_{X_{s-1}X_s}R_{X_s}.
+\end{equation}
+In particular its product has rank $r$, image $\im X_1$ and kernel $\ker X_s$. For one vertex the intervening product is $I_r$.
+
+A component means a strongly connected component for finite directed paths, with paths of length zero permitted. Call it cyclic if it contains a directed cycle of positive length, including a loop. An acyclic component is a singleton with no loop. The following finite-dimensional bounds apply even to this infinite graph. Compare the graph on pairs of subspaces in \cite[Propositions 8--10, 13 and Lemma 14]{HOPW} and the image graph in \cite[Lemmas 6--8]{BHKST}. In the latter work the setting is a finite rational matrix semigroup. Here we count edges between components of a graph on matrix values.
+
+\subsection{Two determinant bounds}
+\begin{lem}\label{cross}
+Put $q=\binom dr$. Every finite path has at most $2q$ edges with endpoints in distinct components. There are at most $q$ cyclic components in the whole graph.
+\end{lem}
+\begin{proof}
+For finite lists of vertices $A_i,B_j$, Cauchy--Binet gives
+\begin{equation}\label{minor}
+ \det(R_{A_i}L_{B_j})
+   =\sum_{\substack{J\subseteq\{1,\ldots,d\}\\ |J|=r}}
+        \det(R_{A_i}[:,J])\,\det(L_{B_j}[J,:]).
+\end{equation}
+The matrix with these entries has rank at most $q$ over $K$.
+
+List in order the edges of a path that cross between distinct components. Keep the first, third, fifth and so forth, writing them as $A_i\to B_i$. If $i>j$, the path from $B_j$ to $A_i$ includes an intervening crossing. An edge $A_i\to B_j$ would put the entire intervening path in one component, a contradiction. The square table in \eqref{minor} on the retained lists is upper triangular with nonzero diagonal. Its size is therefore at most $q$. Retaining alternate edges ensures the intervening crossing even when two consecutive crossings share a vertex. This proves the first bound.
+
+For each cyclic component pick a cycle $X_1,\ldots,X_s,X_1$ and set $B=X_1\cdots X_s$. By \eqref{path}, $\im B=\im X_1$ and $\ker B=\ker X_s$. The edge $X_s\to X_1$ says that these spaces are complementary. It also gives the edges $X_s\to B$, $B\to X_1$ and $B\to B$. Thus $B$ belongs to the same component and has a loop. This is why the vertex set includes products that may never occur as individual complete blocks.
+
+In any finite selection of different cyclic components pick such a $B$ in each. Order the selection by a linear extension of reachability, putting predecessors first. No later base vertex has an edge to an earlier one. Apply \eqref{minor} with both lists equal to this list of bases. The diagonal entries are nonzero by the loops, giving the second bound for every finite selection and hence for all components.
+\end{proof}
+
+\subsection{Transport to one group per cyclic component}
+Fix a cyclic component and a vertex $B$ with $B\to B$. For each vertex $X$ in it choose paths $B\leadsto X$ and $X\leadsto B$. Let $T_X,U_X\in\GL_r(K)$ be their respective products of edge matrices, using $I_r$ for a path of length zero. These are fixed choices indexed by the vertices.
+
+Set $W=\im B$, $N=\ker B$. In the basis $L_B$ of $W$, let $\Gamma_B$ be the group generated by the restrictions of $S\cap H(W,N)$. It is virtually nilpotent by Section~\ref{groups}.
+\begin{lem}\label{transport}
+For every edge $X\to Y$ within the component,
+\[
+         H_{XY}=T_XD_{XY}T_Y^{-1}\ \in\ \Gamma_B.
+\]
+For a path from $X$ to $Y$ with edge product $D$, the product of the corresponding $H$'s is $T_X D T_Y^{-1}$.
+\end{lem}
+\begin{proof}
+Consider first a closed path at $B$ with edge product $D$. Multiplying the vertex matrices, including both endpoints for a positive length path, gives $Z=L_B D R_B$ by \eqref{path}. For length zero take $Z=B$. Both $Z$ and $B$ belong to $S\cap H(W,N)$, and their restrictions have matrices $D D_{BB}$ and $D_{BB}$. Taking the product of the former with the inverse of the latter puts $D$ in $\Gamma_B$. Now use the two closed paths whose edge products appear in
+\[
+        T_XD_{XY}T_Y^{-1}
+         =(T_XD_{XY}U_Y)(T_YU_Y)^{-1}.
+\]
+This proves the first assertion. The second follows by cancelling the adjacent $T^{-1}T$ factors, and includes the zero-edge path with $X=Y$.
+\end{proof}
+
+\subsection{Counting transported products}
+In a fixed cyclic component give every ordered pair of block labels $(k,X),(\ell,Y)$ connected by an internal edge a letter of value $H_{XY}$ in $\Gamma_B$ and cost $k+\ell$. The cumulative alphabet size through $n$ is at most $b_r(n)^2$. By Theorem~\ref{A} the number $h_B(m)$ of possible group products of cost at most $m$, now including the empty product, is in $\subexp$.
+
+A segment of the input path lying in this component has internal edge cost at most $2n$, since each incident block is charged at most twice. The chosen paths to and from $B$ are used only to define the value of a letter. Neither the choice of a path nor its length is an additional choice in the encoding of an input word. Given the first and last vertices $X,Y$ and the group product $h$, the segment matrix is exactly
+\[
+                  L_X T_X^{-1}hT_Y R_Y.
+\]
+The formula also handles a single vertex in a cyclic component. Counting all acyclic singleton segments together and then the cyclic segments, we obtain an upper bound
+\begin{equation}\label{segments}
+              J(n)= b_r(n)+b_r(n)^2\sum_B h_B(2n).
+\end{equation}
+The sum is finite by Lemma~\ref{cross}. Thus $J\in\subexp$ without any uniform estimate on infinitely many groups.
+
+A path splits into at most $2q+1$ consecutive segments by cutting precisely at the crossing edges. Multiplying the segment matrices in order automatically inserts the crossing matrices $R_Y L_{X'}$ from the two adjacent endpoints. Including the final tail, the number of rank-$r$ values through length $n$ is bounded by
+\[
+       (1+a_{>r}(n))\sum_{j=1}^{2q+1} J(n)^j\in\subexp .
+\]
+Adding $a_{>r}$ gives the induction hypothesis for $r-1$. Rank zero contributes at most one matrix. This proves (ii) implies (i) of Theorem~\ref{B}. The formal rank argument needs only a finite width for the edge tests. Section~\ref{proofroutes} explains the relation with the explicit determinant bound.
+
+\begin{proof}[Completion of Theorem~\ref{B}]
+If the elements of a free pair have representatives of lengths at most $m$, then $b_A(n)\ge 2^{\lfloor n/m\rfloor}$ for $n\ge m$. Thus (i) implies (ii). A free pair violates every proposed identity, by substituting distinct binary blocks of one common length for its finitely many variables and using the unique parsing of those blocks. Hence (iii) implies (ii). The known implication (ii) to (iii) also follows from Proposition~\ref{wordlaw} below, which uses Theorem~\ref{finiteinv} and Lemma~\ref{powers}.
+\end{proof}
+
+\section[Uniform identities]{A uniform positive identity and its test}\label{law}
+\subsection{The two words}
+Fix $d\ge1$ and use $M=M(K,d)$ from \eqref{M}. Begin with $(U_0,V_0)=(x,y)$. Each round, for $0\le i<d$, starts with
+\begin{equation}\label{seed}
+       (P_0,Q_0)=\big((U_i^3)^M,(U_iV_iU_i)^M\big).
+\end{equation}
+Within that round make $d$ simultaneous replacements
+\begin{equation}\label{swap}
+ (P_{j+1},Q_{j+1})=(P_jQ_j,Q_jP_j)
+                      \qquad(0\le j<d),
+\end{equation}
+and put $(U_{i+1},V_{i+1})=(P_d,Q_d)$. These are formal positive words. The rational specialization is \lid{WG.Uniform.pair}. Section~\ref{proofroutes} identifies the formal proofs in both characteristics. The recursion \eqref{swap} is the classical positive-law construction for nilpotent groups, discussed for instance in \cite{Acc}. The two sandwiches in \eqref{seed} let us handle singular substitutions.
+
+If $U_i,V_i$ have equal length and are distinct, then the two words in \eqref{seed} differ in their second block of that length. At a replacement the first half of each new word is its own old word. Thus distinctness and equality of lengths persist, and
+\begin{equation}\label{length}
+                   |U_d|=|V_d|=L=(3M\,2^d)^d .
+\end{equation}
+
+\begin{prop}\label{wordlaw}
+For $K$ finitely generated over its prime field and any nonempty subsemigroup $S\subseteq M_d(K)$, the absence of a free pair is equivalent to $U_d=V_d$ on $S$.
+\end{prop}
+\begin{proof}
+A free pair violates this particular identity. Conversely suppose $S$ has no free pair and fix a substitution in $S$. Let $u,v$ denote the two values at the beginning of a round and put $r=\rk u$. If $r=0$, both seeds vanish. Otherwise both $u^3$ and $uvu$ have image contained in $\im u$ and kernel containing $\ker u$.
+
+If either rank is less than $r$, taking powers cannot increase it. After the first replacement each of the two current values has rank less than $r$ because both contain the deficient factor. Subsequent replacements preserve that strict bound.
+
+Suppose instead both ranks are $r$. From $\rk u^3\le\rk u^2\le r$ we obtain $\rk u^2=r$, so $u$ maps $W=\im u$ onto itself invertibly. In particular $W\cap\ker u=0$. The dimension equalities now show that $u^3$ and $uvu$ both have image exactly $W$ and kernel exactly $N=\ker u$. They lie in the same $H(W,N)$. Their restrictions generate a positive semigroup without a free pair, since restriction on this group is an isomorphism. By Theorem~\ref{finiteinv} the two restrictions generate a virtually nilpotent group. Apply Lemma~\ref{powers} with its size $r\le d$ and the fixed exponent $M(K,d)$. Both $P_0|_W=(u^3|_W)^M$ and $Q_0|_W=((uvu)|_W)^M$ lie in the same triangular algebra. The $d$ replacements give equal restrictions, and restriction is injective on $H(W,N)$.
+
+An equality persists through later rounds. If every round instead gives a strict drop, after $d$ drops both ranks are zero. This proves the identity for every substitution.
+\end{proof}
+
+For a finitely generated semigroup over an arbitrary field, the field generated by the entries suffices, as in Section~\ref{rank}. The exponent then depends on this subfield. Over $\Q$ the prescription \eqref{M} depends on $d$ alone. In particular the words are fixed before either the number of rational matrices or their entries have been specified.
+
+\subsection{A finite span test}
+The following elementary test is a form of the reachable-space argument familiar from rational weighted automata \cite{KMO}. We give the details because the variables of the identity range over the whole generated semigroup.
+
+\begin{lem}\label{lift}
+Let $S$ be generated by a finite nonempty list of rational $d\times d$ matrices. Let $u,v$ be words in $t$ variables and let $m$ bound the multiplicity of each variable on each side. Put $N_m=\binom{d^2+m}{m}$. One can select at most $N_m$ positive words in the given generators, each of length at most $N_m$, such that testing all $t$-tuples of their values suffices to test $u=v$ on $S$.
+\end{lem}
+\begin{proof}
+Write $\nu_m(X)$ for the vector of all monomials of total degree at most $m$ in the $d^2$ entries of $X$, including the constant. It has $N_m$ coordinates. For each generator $A$ the substitution $X\mapsto AX$ is linear in the entries, so there is a linear transformation $T_A$ with $\nu_m(AX)=T_A\nu_m(X)$.
+
+Initialize a work list with the generators. Remove its first word and retain it exactly when its lift lies outside the span of the retained lifts. On retaining a word, prepend all its one-letter left extensions to the list. Repeat until the list is empty. There are at most $N_m$ retentions, each adding only finitely many words to the list. Every retained word has a chain of retained nonempty suffixes, so has length at most $N_m$. The final span contains the generator lifts and is invariant under every $T_A$, because the extensions of a basis have all been processed. Induction on word length now places every lift in this span.
+Each entry of the difference $u-v$ on $t$ input matrices is a polynomial of degree at most $m$ separately in each matrix. Expanding into monomials expresses it as a multilinear form on the $t$ lifts. The constant coordinate handles an absent variable. A multilinear form vanishing on all tuples from a basis vanishes throughout the product of the spans. The converse is immediate because retained words represent elements of $S$.
+\end{proof}
+
+\noindent The representatives can be chosen before the variables and words. In the rational test below we use the common word length as a convenient bound on the multiplicities.
+
+\begin{proof}[Proof of Theorem~\ref{C}]
+Take $K=\Q$, the words \eqref{seed}--\eqref{swap} and $m=L$. Proposition~\ref{wordlaw} and Theorem~\ref{B} give the growth equivalence. With $N=N_L$ and $a$ input matrices, at most $(N+1)a$ candidates of length at most $N+1$ are processed, and at most $N^2$ ordered pairs need be tested.
+
+The machine bounds follow from the equivalent test in Section~\ref{input}. We give a separate bit estimate for the basis procedure. Represent each generator using a single positive denominator, for instance the product of its entry denominators. If the explicit binary input length is $s$, both the common denominator and each integer numerator have $O(s+1)$ bits. A product of $h$ generators then uses $O(h(s+\log(d+1)))$ bits per numerator and denominator by expanding entries as sums of at most $d^{h-1}$ products. This estimate uses actual word values throughout. In a lift, clearing the common denominator to the power $L$ bounds its entries by numbers with $O(Lh(s+\log(d+1)))$ bits. A law evaluation uses at most $LN$ original factors.
+
+For completeness, one may recompute independence by enumerating minors of the retained lifts with the candidate appended. There are computably many in $d$ alone, of order at most $N$. Even the permutation expansion uses a number of integer operations bounded in terms of $d$ alone per candidate. Its summands and partial sums use at most a computable multiple depending on $d$ of $s+1$ bits, by the product bound and an additional $\log_2(N!)$ bits for the sum. With ordinary quadratic integer multiplication this gives a polynomial in $s+1$ of absolute degree times a computable function of $d$, since $a\le s$ for an explicit listing. Construction of the words, exponents and monomial lists depends only on $d$ and is absorbed in that function. Rational elimination is preferable for implementation.
+\end{proof}
+
+\subsection{Comparison with existing algorithms}
+Beals \cite[Theorems 1.5 and 1.7]{Beals} gives polynomial-time algorithms for nilpotent-by-finite groups and growth of matrix groups over number fields, allowing the dimension to vary. Together with \cite{OS} this already treats the growth alternative for rational invertible generators. A rank-at-most-one generator can also be discarded for this alternative, as shown below. Thus the polynomial-time conclusion for rational matrices of size two follows from earlier tools.
+
+Even the qualitative decision of whether some identity holds can be separated from a uniform word bound. Enumerate all candidate binary identities, testing each by Lemma~\ref{lift}. In parallel enumerate pairs of positive products belonging to one $H(W,N)$ of positive rank, testing their restricted generated group for failure of virtual nilpotence by \cite{Beals}. A failure gives a free pair somewhere by Theorem~\ref{finiteinv}. Conversely, given a free pair $a,b$, take a word $w$ of minimum rank in its positive semigroup. That rank cannot be zero, as $w$ and $ww$ would agree. Then $w^2,waw,wbw$ have the same rank as $w$. As in Proposition~\ref{wordlaw}, $waw,wbw$ belong to one local group and remain free, being distinct equal-length blocks in the free alphabet. Their restricted group cannot be virtually nilpotent. The two searches are therefore complementary by the known identity criterion. This reduction gives no length bound for the first successful word.
+
+Theorem~\ref{C} supplies a particular uniform word and relates it to growth. It does not decide freeness of a specified pair, distinguish polynomial from intermediate growth, or bound the running time by a polynomial jointly in the dimension and the entry data.
+
+\section[Dimension two]{Dimension two over real subfields}\label{two}
+The formal proofs of Proposition~\ref{short} and Theorem~\ref{eight} use the same word and the same class of fields. Section~\ref{proofroutes} explains the finite reduction used for the formal lower bound.
+The general construction gives $M(\Q,2)=12$ and $L=20736$. We give a direct test in dimension two and a shorter universal identity. Throughout this section $K$ is a subfield of $\R$ and growth refers to a finite nonempty generating family. For a matrix $X$ write $\operatorname{tr}X$ for its trace.
+
+\begin{lem}\label{thin}
+In every dimension and over any field, removing all rank-at-most-one generators preserves the existence of a free pair. If no generator remains, there is no free pair.
+\end{lem}
+\begin{proof}
+For a matrix $P$ of rank at most one, $PQP$ is a scalar multiple of $P$ for every $Q$, by writing $P$ as a column times a row. Thus $PQPP=PPQP$, excluding $P$ from every free pair. A word containing a discarded generator has rank at most one, so both members of any free pair must already be represented by words in the retained generators.
+\end{proof}
+The corresponding statement for subexponential growth follows by Theorem~\ref{B}. It also follows from the earlier ideal transfer of \cite[Theorem 2.3 and Corollary 3.3]{CO}, since the positive rank-one stratum uses the abelian group $K^\times$. It concerns only the growth alternative.
+
+\subsection{Squares of invertible elements}
+\begin{lem}\label{squares}
+A virtually nilpotent subgroup $H\le\GL_2(\R)$ has pairwise commuting squares.
+\end{lem}
+\begin{proof}
+For every nonscalar $Z$ in $M_2(\R)$ its centralizer algebra is the commutative algebra $\R I+\R Z$. Indeed, choose a vector $v$ such that $v,Zv$ are independent. Otherwise all lines are invariant and $Z$ is scalar. An operator commuting with $Z$ is determined by its value at $v$, and this value can be matched by a linear combination of $I,Z$.
+
+Take a nilpotent finite-index subgroup $L$ of $H$. If it consists of scalars it is abelian. Otherwise its image in the projective group is nontrivial and nilpotent, and has nontrivial center. Lift a nonidentity central projective element to a nonscalar $Z\in L$. For $g\in L$ we have $gZg^{-1}=c_g Z$. Determinants give $c_g^2=1$. The kernel of the sign homomorphism has index at most two and lies in the commutative centralizer. In either case $H$ has an abelian subgroup of finite index. Taking its core gives a normal abelian subgroup $A$ of finite index.
+
+If $A$ contains a nonscalar $V$, then its real span is $\R I+\R V$, by the centralizer calculation. Normality makes this plane invariant under conjugation by $H$, and trace preservation makes its traceless line invariant. The action on that line factors through the finite group $H/A$, so each multiplier in $\R^\times$ is $1$ or $-1$. Every square centralizes a nonzero traceless matrix on the line. Its centralizer is commutative, as required.
+
+If $A$ consists of scalars, set $J_0=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. For each coset $gA$ take
+\[
+              \operatorname{sgn}(\det g)\, gJ_0g^{-1}.
+\]
+This is independent of the representative. For first row $(a,b)$ of $g$ the upper right entry is $(a^2+b^2)/|\det g|>0$. The sum over the finitely many cosets is therefore nonscalar. Conjugation by any square permutes the summands since its determinant is positive. All squares lie in the commutative centralizer of this sum.
+
+\end{proof}
+
+\begin{prop}[A length-two substitution test]\label{short}
+Let $\mathcal A$ be the invertible generators in a finite generating family for $S\subseteq M_2(K)$. The following conditions are equivalent.
+\begin{enumerate}
+\setlength\itemsep{0pt}
+\item[\textup{(i)}] $S$ has subexponential growth.
+\item[\textup{(ii)}] $X^2Y^2=Y^2X^2$ for all products $X,Y$ of one or two letters of $\mathcal A$.
+\item[\textup{(iii)}] Some nonscalar $W\in M_2(K)$ satisfies $GW=\pm WG$ for every $G\in\mathcal A$, with the sign allowed to depend on $G$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+If $\mathcal A$ is empty, Lemma~\ref{thin} and Theorem~\ref{B} give (i), and (ii), (iii) are immediate. Otherwise (i) excludes free pairs. Theorem~\ref{finiteinv} applied over the field generated by the entries and Lemma~\ref{squares} give (ii), even for arbitrarily long invertible words.
+
+Assume (ii). For a nonscalar $X$ of nonzero trace, the Cayley--Hamilton formula
+\begin{equation}\label{CH}
+               X^2=(\operatorname{tr}X)X-(\det X)I
+\end{equation}
+shows that commuting with $X^2$ is equivalent to commuting with $X$. For traceless $A,B$ the same formula applied to $A+B$ gives
+\begin{equation}\label{tracezero}
+                   AB+BA=\operatorname{tr}(AB)I.
+\end{equation}
+We consider two cases.
+
+If $\mathcal A$ contains a nonscalar $X$ of nonzero trace, set $W=2X-(\operatorname{tr}X)I$. For $G\in\mathcal A$ of nonzero trace, (ii) and \eqref{CH} give $GX=XG$. When $\operatorname{tr}G=0$ but $\operatorname{tr}(XG)\ne0$, apply the same reasoning to $XG$ and $X$, then cancel $X$ to obtain $GX=XG$. When both traces vanish, $\operatorname{tr}(WG)=0$ and \eqref{tracezero} gives $GW=-WG$.
+
+Otherwise ignore the scalar generators. If none remain choose any nonscalar $W$. All remaining generators are traceless. Fix one of them, $A$. If every remaining $B$ satisfies $BA=\pm AB$ we have (iii) with $W=A$. Otherwise fix a $B$ failing both signs. Then $X=AB$ has nonzero trace by \eqref{tracezero} and is nonscalar since $A,B$ do not commute. Both $A$ and $B$ conjugate $X$ to $BA=(\operatorname{tr}X)I-X$, because $A^2,B^2$ are nonzero scalars. They therefore anticommute with $W=2X-(\operatorname{tr}X)I$.
+
+For any remaining generator $C$, if $\operatorname{tr}(AC)\ne0$, (ii) applied to $AC$ and $X$ shows by \eqref{CH} that $AC$ commutes with $W$. Cancelling $A$ and using its anticommutation shows $CW=-WC$. The same reasoning applies if $\operatorname{tr}(BC)\ne0$. If both traces vanish, $C$ anticommutes with $A$ and $B$ by \eqref{tracezero}, hence commutes with $AB$ and with $W$. This proves (iii).
+
+Under (iii), every invertible word acts by a sign on the line spanned by $W$ under conjugation. Every square centralizes $W$, so those squares commute by the centralizer calculation. The identity $x^2y^2=y^2x^2$ therefore excludes a free pair in the invertible part. Apply Lemma~\ref{thin} and Theorem~\ref{B}.
+\end{proof}
+
+In one pass through the input list, search for a nonscalar invertible generator and also for one with nonzero trace. Only in the traceless case can a second search be needed, to find $B$ with $BA\ne\pm AB$. Use the all-ones matrix as a fallback if there is no nonscalar invertible generator. In a final pass check (iii) for the proposed $W$, also testing that $W$ is nonscalar. For $s$ input matrices this takes at most $3s$ list visits, counting neither the conversion to a list nor the bit cost of the field operations.
+
+Testing length one alone would be insufficient. For
+\[
+       X=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+       Y=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\]
+we have $Y^2=I$, whereas $(XY)^2=\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$ does not commute with $X^2$.
+
+\subsection{An optimal length for a universal identity}
+\begin{thm}\label{eight}
+For a finitely generated subsemigroup $S$ of $M_2(K)$, subexponential growth is equivalent to the identity
+\begin{equation}\label{eightlaw}
+               xyx^2y^3x=xy^3x^2yx.
+\end{equation}
+Among all nontrivial positive identities valid in every subexponential finitely generated subsemigroup of $M_2(K)$, the minimum possible maximum of the two side lengths is eight. The lower bound holds over every field of characteristic zero and allows any finite number of variables.
+\end{thm}
+\begin{proof}
+Assume subexponential growth. If $x,y$ are both invertible, the two sides are $xy(x^2y^2)yx$ and $xy(y^2x^2)yx$ and agree by Lemma~\ref{squares} and Theorem~\ref{finiteinv}. If $y$ is singular then $y^3$ is a scalar multiple of $y$, which gives equality. If $x$ is singular, write $x^2=\lambda x$ and $xTx=c_T x$. Both sides become $\lambda c_y c_{y^3}x$. This proves \eqref{eightlaw} for every substitution. Its two words differ in their third position. Thus the identity excludes a free pair, which suffices by Theorem~\ref{B}.
+
+For the lower bound, any distinct words can be sent to distinct binary words by mapping variables to letters. If their lengths differ use one letter throughout. Otherwise separate the variables at one position of disagreement. Such a substitution preserves the lengths and validity of an identity. It suffices to exclude binary identities of maximum side length at most seven.
+
+The rational examples used below embed in every characteristic-zero field. Entrywise inclusion preserves each word equality and each ball cardinality. Suppose two such words agree on every subexponential rational example. The substitution $(2I,3I)$ shows they have the same counts of $x$ and $y$. If either count vanishes the words coincide. With $m\ge1$ occurrences of $y$, write a word uniquely as
+\[
+              x^{a_0}y x^{a_1}y\cdots y x^{a_m}
+                   \qquad(a_i\ge0).
+\]
+Substitute $x=D(t)=\operatorname{diag}(t,1)$ for any positive integer $t$, and $y=R$, the matrix of all ones. This family has subexponential growth by Lemma~\ref{thin} and Theorem~\ref{B}, since the retained part is cyclic. The resulting matrix is
+\begin{equation}\label{profile}
+ \left(\prod_{i=1}^{m-1}(1+t^{a_i})\right)
+           \begin{pmatrix}t^{a_0+a_m}&t^{a_0}\\ t^{a_m}&1\end{pmatrix}.
+\end{equation}
+The last column and row recover $a_0,a_m$ by ratios at $t=2$. The lower right entries agree as polynomials since they agree for infinitely many $t$. They determine the multiset of positive interior exponents. Indeed cancel the common factors coming from matching exponents. If $j>0$ is the largest remaining exponent on either side, a primitive $2j$th root of unity kills its factor and no factor of smaller exponent, a contradiction. The number of zeros is then fixed by $m$.
+
+Repeat with $x,y$ interchanged. It follows that the words begin and end with the same letters and the same lengths of the first and last maximal runs. For each letter they have the same multiset of interior run lengths. Each word alternates runs of the two letters, so their only possible difference is a permutation of lengths of interior runs of the same letter.
+
+With at most four runs no such change is possible. With seven runs all lengths must be one. With five runs the only change is an exchange of the second and fourth lengths. With six runs there is at most one extra letter beyond the six required ones, so again a difference requires a single exchange of two interior runs of the same letter. After interchanging letters if necessary, the two words therefore differ by replacing
+\[
+                  x^a y^b x^c\quad\text{by}\quad x^c y^b x^a
+\]
+with $a,c\ge1$, $a\ne c$, $b\ge1$, and at least one other letter on each side. Thus $a+b+c\le5$.
+
+Use $D=D(2)$ and the coordinate interchange matrix $J=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. They generate a semigroup of polynomial growth, since every product through length $n$ is a monomial matrix with two nonzero entries in $\{2^i:0\le i\le n\}$. The common prefix and suffix can be cancelled in these invertible substitutions. If $b$ is odd, put $x=D$, $y=J$. Then $D^aJD^c$ has off-diagonal entries $2^a,2^c$, interchanged in the other product. If $b$ is even, necessarily $b=2$ and $\{a,c\}=\{1,2\}$. Put $x=J$, $y=D$. The two products are $JD^2$ and $D^2J$ in some order, and differ. Both possibilities contradict universal validity.
+\end{proof}
+The lower bound concerns a single identity valid on the entire slow-growth class. It does not concern the length of an identity for one particular semigroup or the length of a free generating pair. The proof uses only rational examples for the lower bound. The real-field assumption in the upper bound enters in Lemma~\ref{squares}.
+
+\section[Formal proofs and algorithms]{Formal proofs and algorithms}\label{scope}
+\subsection{Statements and proof routes}\label{proofroutes}
+Theorem~\ref{A} compares two rates, whereas the proof of Theorem~\ref{B} uses only the zero-rate implication. For Theorem~\ref{C} one must distinguish the algebraic decision criterion from the time bound for a particular encoding. The accompanying file \emph{MainResults.lean} displays the statements and the definitions needed to check these distinctions.
+
+\paragraph{Theorem~\ref{A}.}
+The statement \lid{WG.Rate.rateEquality} uses the alphabet $X$ itself, a value map and a positive integral cost map. The only finiteness assumption on the alphabet is finiteness of every cost ball. Both $X$ and $G$ can belong to arbitrary universes. The function \lid{WG.Rate.omegaRate} takes the upper limit of $\log(1+u(n))/n$ in the extended nonnegative reals. Assigning a value at zero in the formal sequence has no effect on the upper limit.
+
+For the nilpotent step, lift $x$ to the function on subsets $E\subseteq X$ which is $1$ if $x\in E$ and $v(x)$ otherwise. Pointwise multiplication preserves the nilpotence bound. Deletion of $D$ acts by precomposition with $E\mapsto E\cup D$. Evaluation at $\varnothing$ recovers the original product. In particular further deletions remain available even when the values in $G$ satisfy relations. The separation argument in \lid{WG.Gr.separate} uses commutator trees with signed leaves.
+
+Here is the integer form of the counting estimate. Take positive integers $a,b,p,q$ with $1\le a/b<p/q$ and $F(n)b^n\le C a^n$. The lemma \lid{WG.Rate.expensive} bounds the number of possible ordered heavy subsequences, beyond a suitably chosen cutoff, by $2(p/q)^n$. For each deletion, a surviving heavy letter leaves a marker at its cost. The marker has just one possible value at that cost. For each $t\ge1$, the cutoffs for the runs can be chosen so that the number of records for each projection is at most $C_t(1+1/t)^n$, with a common constant for the finitely many projections. The filtered heavy subsequence restores each marker's label. Thus \lid{WG.Rate.joint} uses just one factor $(p/q)^n$. After the finite-index rewrite we obtain, for a fixed number $r$ of projections,
+\[
+                  g(n)(q t^r)^n\le D_t\big(p(t+1)^r\big)^n .
+\]
+The constant may depend on the two rational bounds and on $t$. For any finite real $\sigma>\rate(F)$ choose $\rate(F)<\log(a/b)<\log(p/q)<\sigma$, then take $t$ so large that $\log(p/q)+r/t<\sigma$. The lemma \lid{WG.Rate.compare} gives the upper rate bound. If the input rate is infinite the upper bound is automatic. The minimum-cost choice in \lid{WG.Rate.reduceLabels} preserves every product ball and replaces $F$ by $D$.
+
+The zero-rate theorem \lid{WG.Large.theoremA} also has a separate proof using finite cost levels with possible repeated values. The rank argument uses this weaker estimate through \lid{WG.Count.weightedGrowth}. Examples~\ref{spikes} and~\ref{localcounter} are formalized in \lid{WG.Sparse.example23} and \lid{WG.LocalTree.example24}. In the latter, \lid{WG.LocalTree.rateWitness} compares the two rates with the conventions of Theorem~\ref{A}.
+
+\paragraph{Ideal extensions.}
+The hypotheses of \lid{WG.Large.conjecture45} use a two-sided ideal, an injective multiplicative map into a Rees matrix semigroup with zero and the quotient ball of the chosen tuple. The tuple need not generate the ambient semigroup. Taking a generating tuple gives Proposition~\ref{transfer}. The index sets can be infinite. For \lid{WG.Large.conjecture46} the indices start at one and the levels are nonempty as in the journal formulation. The shift of indices preserves every cost.
+
+There are two conditional proofs of the equivalence in \cite[Theorem 5.2]{CO} for groups and semigroups in the base universe. The first, \lid{WG.Derived.theorem52}, uses direct layer coding. The second, \lid{WG.Page687.theorem52} in \emph{History.lean}, constructs a binary semigroup with spaced letters and fills a shell as in Remark~\ref{repair}. Its first coordinate is a word of $n$ zeros of minimum length $n$, the second ranges over a ball, and the third supplies a finite multiplier. The resulting coding uses length at most $2n+1$. These proofs establish implications between formal assertions. The reading of the printed argument on pp.~686--687 is a separate textual comparison.
+
+\paragraph{Theorem~\ref{B} and the journal formulation.}
+In \lid{WG.Public.matrix} the field is arbitrary, $d$ and the number of generators are positive, and the matrices need not be invertible. The ball is the image of all nonempty words of length at most $n$. Both the free-pair predicate and the identity predicate range over the semigroup closure of the full list. The first asks for one substitution on which positive binary words evaluate injectively. The second asks for one fixed pair of different positive words agreeing at every substitution. In \lid{WG.Journal.conjecture44} the semigroup $S$ is quantified explicitly, with the hypothesis that the list generates $S$. The predicate excludes an eventual lower bound $c^n$ for any $c>1$. The bridge to the root condition, \lid{WG.Journal.real\_ball\_iff}, uses ordinary semigroup balls. It makes no such identification for arbitrary weighted sequences.
+
+\paragraph{The invertible alternative.}
+Section~\ref{groups} follows the formal proof. The translation argument uses \lid{WG.Forward.vanish} and \lid{WG.Sample.charIndex}. The central kernel argument is \lid{WG.Uni.centralKernel}. For triangular groups the key affine step is \lid{WG.Forward.affine}. The alternative between a common eigenline and a ratio of infinite order is \lid{WG.Forward.eigenOrRatio}. The valued extension, the orbit of a line and the exterior power construction appear in \lid{WG.Value.detectComplete}, \lid{WG.Forward.rankOneOrbit} and \lid{WG.Forward.spectral}. These lead to \lid{WG.Forward.linear}.
+
+The proof of Lemma~\ref{locvirt} uses the upper triangular basis from \lid{WG.Hull.upperBasis}. The step allowing an arbitrary matrix outside the triangular algebra is \lid{WG.Step.external}. The final step is \lid{WG.Passage.locallyVirtual}. For a finite list over an arbitrary field one first restricts scalars to the subfield generated by the entries over the prime field. This preserves every equality of positive products.
+
+\paragraph{Rank induction.}
+In \lid{WG.Rail.arcTests} elimination without division supplies polynomial tests for the rank condition. Separating the variables of the two endpoints gives a fixed finite width $Q$ and a description
+\[
+             X\longrightarrow Y\quad\Longleftrightarrow\quad
+             \exists j\quad u_j(X)\cdot v(Y)\ne0.
+\]
+Choose a witnessing row for each diagonal edge in the triangular argument of Lemma~\ref{cross}. A missing edge gives zero for every row. The bounds in \lid{WG.Rail.tagBound} and \lid{WG.Rail.tagBases} are $2Q$ and $Q$ respectively. The separate proof \lid{WG.Width.matrix} gives both bounds with $Q=\binom dr$ for any family of matrices of rank $r$, with an edge precisely when the product has rank $r$. It uses exterior powers to evaluate the minors and orders finitely many chosen components by their numbers of predecessors.
+
+Within a cyclic component \lid{WG.Rail.frames} fixes a multiplicative map $\iota$ from a local group and matrices $W_X,P_X$ and group elements $f_{XY}$ satisfying
+\[
+ W_XP_X=X,\qquad \iota(1)P_X=P_X,\qquad
+ \iota(f_{XY})P_Y=P_X Y.
+\]
+Thus a segment from $X$ to $Y$ is $W_X\iota(\prod f)P_Y$, with an empty product for a singleton. These data are chosen before the budget, even for an infinite graph. The edge costs give the same $2n$ bound as in Section~\ref{rank}. The growth proof uses the zero-rate estimate. For the identity direction \lid{WG.Rail.matrixIdentity} combines parameters across components and ranks. It needs no prescribed rational word pair from Theorem~\ref{C}.
+
+\paragraph{Uniform words and Theorem~\ref{C}.}
+See \lid{WG.FGWord.zeroCase} and \lid{WG.FGWord.primeCase}. In both cases of Proposition~\ref{wordlaw} the words are fixed before quantifying over all subsemigroups. The Lean field parameter lies in the base universe and is finitely generated over its prime field. The degree transfer of Lemma~\ref{torsion} is \lid{WG.FGWord.transfer}. Interpolation in Lemma~\ref{interpolate} uses \lid{WG.Power.inSpan} in characteristic zero and \lid{WG.FGWord.frobeniusSpan} in positive characteristic. The simultaneous replacements of Lemma~\ref{powers} are \lid{WG.Power.spanSwaps}. The local group with identity $e$ is represented in dimension $d$ by $X\mapsto X+I-e$, which acts by the identity on $\ker e$.
+
+For $\Q$, \lid{WG.Power.compactM} is \eqref{M} with $D_0=d!$. The positive power recursion starts at the first power and therefore takes the argument $M-1$. The words and lengths are checked in \lid{WG.Uniform.pairInfo}.
+
+The pair in \lid{WG.Uniform.theoremC} is quantified before the list of generators. Its identity, growth, freeness and basis tests refer to that same list. The bound on retained words and the operation counts are in \lid{WG.Uniform.basisBound} and \lid{WG.Uniform.counts}. The separate result \lid{WG.Many.representatives} proves Lemma~\ref{lift} for any finite set of variables. Holding all but one argument fixed gives a polynomial of degree at most the multiplicity of that variable. Applying the span argument one variable at a time yields the bound $N_m$.
+
+\paragraph{Dimension two.}
+For Lemma~\ref{thin}, \lid{WG.RankDeletion.sets} treats arbitrary sets of matrices over any field. The finite list result \lid{WG.RankDeletion.deleteLow} includes the empty remainder. The proof of the square criterion uses \lid{WG.Squares.commuteSquares} for real representations. For any field embedded in $\R$, the three equivalent conditions of Proposition~\ref{short} appear in \lid{WG.TwoStep.criterion}. The rational counterexample for a test of length one appears in \lid{WG.TwoStep.oneFails}. With decidable equality in the field, \lid{WG.Scan.threeScans} proves correctness of the witness search and the bound of $3s$ list visits. The theorem \lid{WG.Eight.optimal} combines the fixed-word growth test with the least possible maximum side length. The identity is universal over all the indicated semigroups. The variables may come from any type.
+
+For clarity we give the second lower-bound proof used in Lean. Put $D=\operatorname{diag}(2,1)$, let $R$ have all entries one, and let $J$ exchange the two coordinates. Use the ordered pairs $(D,R),(R,D),(D,J),(J,D)$. The union of the singular, diagonal and antidiagonal matrices is multiplicatively closed. A singular $X$ satisfies $XYXX=XXYX$ for every $Y$. Any two nonsingular members have commuting squares. Thus this union contains no free pair, so each of the four generated semigroups has subexponential growth by Theorem~\ref{B}.
+
+For a binary word let $b_i$ be the upper right entry at pair $i$ and let $c_1$ be the lower left entry at pair one. The integer
+\[
+               b_1+257\big(c_1+257(b_2+257(b_3+257b_4))\big)
+\]
+has distinct values on all $255$ binary words of length at most seven, including the empty word. The proof of \lid{WG.Short.certificate} checks distinctness by kernel reduction on the recursively generated complete list. It requires no assumption about digit sizes. The matrix entries are natural numbers, which embed injectively in any field of characteristic zero. The length-preserving binary substitution at a position of disagreement now gives \lid{WG.Short.lower}. This exhaustive reduction is independent of both the polynomial argument in Section~\ref{two} and the supplementary Python tests.
+
+\subsection{The input model and the timed algorithm}\label{input}
+In the formal cost statement a nonnegative integer is represented in binary, least significant bit first, with no redundant high zero and with zero represented by the empty string. Each bit field is delimited by preceding each data bit by $1$ and appending a single $0$. A matrix entry uses three such fields for the positive and negative parts of the numerator and the positive denominator, in reduced form. The entries are listed by rows. Each matrix in the list is introduced by $1$, and the list ends with $0$. The outer string contains the framed dimension and the framed list.
+
+The timed program uses a polynomial sum of squares. For each pair of lengths between $1$ and $N_L$, give each position of the two substitution words an independent generator index. Repeated occurrences of a variable in $U_d,V_d$ reuse its positions. Sum the squared entries of the difference over these choices and lengths. Over $\Q$ this sum vanishes exactly when every such test succeeds. These tests suffice by Lemma~\ref{lift}.
+
+After expansion, a monomial factors by positions. If there are $h$ positions and the input list is $A_1,\ldots,A_a$, its contribution apart from its coefficient is
+\[
+ \sum_{i_1,\ldots,i_h=1}^a\ \prod_{j=1}^h H_j(A_{i_j})
+   =\prod_{j=1}^h\left(\sum_{i=1}^a H_j(A_i)\right).
+\]
+A position absent from the monomial has $H_j=1$. This identity removes the need to loop over the Cartesian product of all index choices. The expression template depends only on $d$. It is constructed from the dimension as part of the computation. The vanishing criterion is \lid{WG.Batch.build\_iff}, and \lid{WG.MachineC.agrees} identifies its verdict with that of the basis test.
+
+
+The timing proof has three stages. First \lid{WG.EndToEnd.build} constructs code for the dimension-specific computation, and \lid{WG.EndToEnd.coefficient} handles the cost coefficient for its execution. A fixed interpreter runs the generated code. The proof of \lid{WG.Effective.compile} records the time taken to generate it, so the cost of working from the dimension bits enters the bound. Finally \lid{WG.EndToEnd.full\_time} uses the full input length for both machine simulations. A separate fixed machine computes the coefficient $f(d)$ from $d$. The decider is never given $f(d)$ as advice.
+
+For legal strings of length $s$ and dimension $d$, {\small\itshape WG.EndToEnd.full\_time} supplies a computable $f$ and fixed machines with respective upper bounds
+\[
+             2f(d)s^6,\qquad
+             \big(8f(d)^2+12f(d)+2\big)s^{12}
+\]
+in the multitape and single-tape models of the development. The quantifier for the machines precedes $d$. A separate validated construction, {\small\itshape WG.Valid.allStrings}, rejects malformed strings and has a computable running-time bound in terms of input length on all strings. This gives no polynomial estimate on malformed inputs. These are theoretical bounds for exact inputs. They give no stability guarantee under perturbation of matrix entries.
+
+\paragraph{Verification of the formal proofs.}
+We compiled the sources with Lean and Mathlib 4.36.0, both natively on Windows and under WebAssembly. The file \emph{Further.lean} imports \emph{WeightedGrowth.lean}. In each environment the Lean kernel replayed their project declarations jointly, starting from the imported libraries at trust level zero. A separate native replay using \href{https://github.com/digama0/lean4lean/tree/d0d21c1f65677ea6b6cbf302e3c5f4b5d55c1436}{Lean4Lean} checked the same 8,072 declarations, including all 5,098 theorems. The 158 exclusions were unsafe or partial declarations. No replayed declaration refers to an excluded one. The corresponding checks for \emph{History.lean} were run separately.
+
+The two builds agree on the names and kinds of the project declarations, the references between them and all 3,024 requested axiom reports in the joint check. These reports list at most \lid{propext}, \lid{Classical.choice} and \lid{Quot.sound}. The native checks share the imported libraries and the object loader. The translation of the mathematical statements, in particular the comparison with the journal formulation of Conjecture~4.4, remains a matter for mathematical review.
+
+\subsection{Questions}
+How short can a common identity for subexponential rational matrix semigroups be when $d\ge3$? For variable dimension, can one treat singular generators of intermediate rank without constructing the full monomial space? Example~\ref{localcounter} also raises the question of which locally nilpotent groups have the strong sequence property.
+
+\paragraph{Use of generative AI.}
+The author used OpenAI Codex to develop and test mathematical arguments, search for counterexamples and related work, draft and revise the text, and write the Lean proofs and Python checks. The author takes responsibility for the content.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt plus .4pt}
+\bibitem{Acc}
+C. Acciarri,
+\href{https://mathshistory.st-andrews.ac.uk/Groups/2009/slides/acciarri.pdf}{Positive laws on large sets of generators},
+lecture slides, St Andrews, 2009, pp.~5--6.
+
+\bibitem{Bass}
+H. Bass,
+\href{https://doi.org/10.1112/plms/s3-25.4.603}{The degree of polynomial growth of finitely generated nilpotent groups},
+\emph{Proc. London Math. Soc.} (3) \textbf{25} (1972), 603--614.
+
+\bibitem{Beals}
+R. Beals,
+\href{https://doi.org/10.1006/jcss.1998.1614}{Algorithms for matrix groups and the Tits alternative},
+\emph{J. Comput. System Sci.} \textbf{58} (1999), 260--279.
+
+\bibitem{BS}
+J. P. Bell and D. Smertnig,
+\href{https://arxiv.org/abs/2209.02260}{Computing the linear hull: Deciding Deterministic? and Unambiguous? for weighted automata over fields},
+\emph{LICS}, 2023. See the \href{https://math.smertnig.at/paper/linear_hull.pdf}{long version}, pp.~4--5.
+
+\bibitem{BG}
+E. Breuillard and T. Gelander,
+\href{https://arxiv.org/abs/math/0507441}{Cheeger constant and algebraic entropy of linear groups},
+arXiv:math/0507441, 2005, Section~2.
+
+\bibitem{BHKST}
+G. Bumpus, C. Haase, S. Kiefer, P.-I. Stoienescu and J. Tanner,
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2020.115}{On the size of finite rational matrix semigroups},
+\emph{ICALP}, LIPIcs \textbf{168} (2020), article 115.
+
+\bibitem{CO}
+F. Ced\'o and J. Okni\'nski,
+\href{https://doi.org/10.1016/j.aim.2006.11.004}{Semigroups of matrices of intermediate growth},
+\emph{Adv. Math.} \textbf{212} (2007), 669--691.
+
+\bibitem{pre}
+F. Ced\'o and J. Okni\'nski,
+\href{https://ddd.uab.cat/pub/prepub/2006/hdl_2072_3710/Pr702.pdf}{Semigroups of matrices of intermediate growth},
+preprint 702, 2006, Universitat Aut\`onoma de Barcelona.
+
+\bibitem{CFR}
+D. C. Cohen, M. J. Falk and R. C. Randell,
+\href{https://doi.org/10.1007/s40879-020-00412-1}{Discriminantal bundles, arrangement groups, and subdirect products of free groups},
+\emph{Eur. J. Math.} \textbf{6} (2020), 751--789.
+Numbering from \href{https://arxiv.org/abs/1008.0417v4}{arXiv:1008.0417v4}.
+
+\bibitem{GL}
+B. Greenfeld and H. Lavner,
+\href{https://doi.org/10.1093/imrn/rnac001}{Growth of unbounded subsets in nilpotent groups, random mapping statistics, and geometry of group laws},
+\emph{Int. Math. Res. Not.} 2023, no.~6, 5046--5086.
+\href{https://doi.org/10.1093/imrn/rnac086}{Corrigendum}, 5397--5400.
+
+\bibitem{HOPW}
+E. Hrushovski, J. Ouaknine, A. Pouly and J. Worrell,
+\href{https://doi.org/10.1145/3209108.3209142}{Polynomial invariants for affine programs},
+\emph{LICS}, 2018. Numbering from the
+\href{https://www.cs.ox.ac.uk/james.worrell/zariski.pdf}{author manuscript}.
+
+\bibitem{KMO}
+S. Kiefer, A. S. Murawski, J. Ouaknine, B. Wachter and J. Worrell,
+\href{https://lmcs.episciences.org/908/pdf}{On the complexity of equivalence and minimisation for $\Q$-weighted automata},
+\emph{Log. Methods Comput. Sci.} \textbf{9} (2013), no.~1, article 8.
+
+\bibitem{O93}
+J. Okni\'nski,
+Linear semigroups with identities, in \emph{Semigroups---Theory and Applications to Formal Languages and Codes}, World Scientific, 1993, pp.~201--211.
+For the historical comparison see the \href{https://zbmath.org/679825}{review, Zbl 0820.20073}.
+
+\bibitem{Og}
+J. Okni\'nski,
+\href{https://doi.org/10.1017/S1446788700037368}{Growth of linear semigroups},
+\emph{J. Austral. Math. Soc. Ser. A} \textbf{60} (1996), 18--30.
+
+\bibitem{O}
+J. Okni\'nski,
+\href{https://doi.org/10.1142/3767}{\emph{Semigroups of Matrices}},
+World Scientific, 1998. Theorem 6.11 as cited in \cite{CO,W}.
+
+\bibitem{OS}
+J. Okni\'nski and A. Salwa,
+\href{https://doi.org/10.1016/0022-4049(95)00104-5}{Generalised Tits alternative for linear semigroups},
+\emph{J. Pure Appl. Algebra} \textbf{103} (1995), 211--220.
+
+\bibitem{Sapir}
+M. V. Sapir,
+\emph{Combinatorial Algebra: Syntax and Semantics},
+Springer, 2014, \href{https://doi.org/10.1007/978-3-319-08031-4_3}{Chapter~3}. See the \href{https://www.math.vanderbilt.edu/~msapir/book/b2.pdf}{manuscript}, p.~130.
+
+\bibitem{Sh}
+L. M. Shneerson,
+\href{https://doi.org/10.1081/AGB-120029902}{On semigroups of intermediate growth},
+\emph{Comm. Algebra} \textbf{32} (2004), 1793--1803.
+
+\bibitem{W}
+M. Wiertel,
+\href{https://doi.org/10.1007/s00233-024-10451-9}{Identities of Hecke--Kiselman monoids},
+\emph{Semigroup Forum} \textbf{109} (2024), 457--466.
+\end{thebibliography}
+\endgroup
+\end{document}

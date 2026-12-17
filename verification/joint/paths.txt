@@ -1,0 +1,47 @@
+WG.FGWord.proposition61 -> WG.FGWord.zeroCase
+
+WG.FGWord.proposition61 -> WG.FGWord.primeCase
+
+WG.FGWord.proposition61 -> WG.FGWord.primeCase -> WG.FGWord.transfer -> WG.FGWord.constants
+
+WG.FGWord.proposition61 -> WG.FGWord.primeCase -> WG.FGWord.transfer
+
+WG.FGWord.proposition61 -> WG.FGWord.primeCase -> WG.FGWord.result -> WG.FGWord.listLaw -> WG.FGWord.localSwaps -> WG.FGWord.groupSwaps -> WG.FGWord.frobeniusSpan
+
+WG.FGWord.proposition61 -> WG.FGWord.primeCase -> WG.FGWord.result -> WG.FGWord.listLaw -> WG.FGWord.localSwaps -> WG.FGWord.groupSwaps -> WG.Power.inSpan
+
+WG.FGWord.proposition61 -> WG.FGWord.primeCase -> WG.FGWord.result -> WG.FGWord.listLaw -> WG.FGWord.localSwaps -> WG.FGWord.groupSwaps -> WG.Power.coordinateSwaps
+
+WG.FGWord.proposition61 -> WG.FGWord.primeCase -> WG.FGWord.result -> WG.FGWord.listLaw -> WG.FGWord.localSwaps -> WG.Forward.finiteCase
+
+WG.FGWord.proposition61 -> WG.FGWord.primeCase -> WG.FGWord.result -> WG.FGWord.listLaw -> WG.Power.fixedSteps
+
+WG.Width.matrix -> WG.Width.lemma51 -> WG.Width.path -> WG.Width.triangle -> WG.Width.width -> WG.Width.cauchyBinet
+
+WG.Width.matrix -> WG.Width.lemma51 -> WG.Width.components
+
+WG.Width.matrix -> WG.Width.lemma51 -> WG.Width.path
+
+WG.Width.matrix -> WG.Width.representation
+
+WG.Sparse.example23 -> WG.Sparse.weak_input
+
+WG.Sparse.example23 -> WG.Sparse.exponential -> WG.Sparse.rich
+
+WG.LocalTree.example24 -> WG.LocalTree.locally_two
+
+WG.LocalTree.example24 -> WG.LocalTree.many -> WG.LocalTree.encode_injective -> WG.LocalTree.read_bits
+
+WG.LocalTree.example24 -> WG.LocalTree.log_rate
+
+WG.RankDeletion.deleteLow -> WG.RankDeletion.erase_free -> WG.RankDeletion.sets
+
+WG.Scan.threeScans -> WG.Scan.cost
+
+WG.Scan.threeScans -> WG.Scan.propose_good
+
+WG.Scan.threeScans -> WG.TwoStep.slow_test -> WG.Public.matrix
+
+WG.Many.representatives -> WG.Many.familyTest
+
+WG.Many.representatives -> WG.Many.familyTest -> WG.Many.vary -> WG.Many.coordinate

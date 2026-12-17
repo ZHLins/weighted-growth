@@ -1,0 +1,26 @@
+SHA256 runtime c986264b2629a0be4cffa1428a059f16584d9819780f9f380d78766fd7340118
+SHA256 WeightedGrowth.lean e4592f42d6d359155949c1afd8d803436b1b086983a3a30df676e95f9a7771b8
+SHA256 Further.lean 27ded9605a54b530f10ac2b88438ea256c828f4cd3e0a19f580b26f2a6f41926
+Starting Further.lean with strict options and -t0
+Further.lean exit 0 wall seconds 34.0
+Base object 462f50331e08164962f69b283c16d770fb670cace5a6af1ece1313b7999acbbf
+Extension object 12d400f54a09dd2870f0c3a3a1e232860ee0c7c9e9591f10cd56ca8d4ecbf68d
+SHA256 replay.txt 2ceb0d930bccea2a64129a7e7acb6b175386e49828c72d1ef3732e349f3ac814
+Starting KernelCheck.lean with strict options and -t0
+KernelCheck.lean exit 0 wall seconds 68.2
+Checker: Lean.Kernel.Environment.replay
+control: accepted True.intro, rejected Nat.zero at target True, trust 0
+modules: 7871 + 359 constants
+base modules: 5419
+module: 8230 constants, 5098 theorems, 158 skipped
+kernel replay OK: 8072 verified
+All 3024 names with #print axioms were replayed.
+checked theorem WG.Count.TheoremA
+checked theorem WG.Public.theoremB
+checked theorem WG.Public.matrix
+checked theorem WG.Uniform.theoremC
+checked theorem WG.EndToEnd.full_time
+checked theorem WG.Journal.three_claims
+SHA256 of sorted verified names and kinds 4c4c87a87c228ee53499230fce64b97e192692041481d5fdf7542a39bc4be054
+Excluded 22 unsafe and 136 partial without unsafe flag.
+PASS. Project modules checked together. Imported libraries and Lean runtime shared.

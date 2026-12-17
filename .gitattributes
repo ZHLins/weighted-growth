@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.pdf binary
+# Keep recorded input and output bytes stable across checkouts.
+/checks/ScanExamples.txt -text
+/lakefile.toml -text
+/verification/joint/run.txt -text
+/verification/native/installed-final.txt -text
+/verification/native/installed.txt -text
+/verification/secondary/README.md -text
+/verification/secondary/recheck.py -text

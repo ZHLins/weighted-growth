@@ -1,0 +1,18 @@
+Runtime v24.22.3
+SHA256 lean-lsp.wasm c986264b2629a0be4cffa1428a059f16584d9819780f9f380d78766fd7340118
+SHA256 History.lean 04a0351790fac68242bba2c47d2e57aa4562b18c3d930a1962e38d728a5673ee
+SHA256 replay.txt 32b213e42b6361ee7fed2fe353ffa9f3f52a5553caf6402aea3db5dcc5d38a88
+Starting WeightedGrowth.lean with strict options and -t0
+WeightedGrowth.lean exit 0 wall seconds 36.6
+Module bytes 13703552 SHA256 9a3c75d6908ed864ac144075e00752262bbd86a58c580cd7633cbaacd737e67b
+Starting KernelCheck.lean with strict options and -t0
+KernelCheck.lean exit 0 wall seconds 18.3
+Checker: Lean.Kernel.Environment.replay
+control: accepted True.intro, rejected Nat.zero at target True, trust 0
+base modules: 3790
+module: 1815 constants, 1068 theorems, 29 skipped
+kernel replay OK: 1786 verified
+All 46 names with #print axioms were replayed.
+SHA256 of sorted verified names and kinds e2453a8f8316a19774dfb69f0aedbe97b8318eece679c483f1b4cccb937f323f
+Excluded 1 unsafe and 28 partial without unsafe flag.
+PASS. Project module checked. Imported libraries and Lean runtime shared.

@@ -1,0 +1,24 @@
+Runtime v24.22.3
+SHA256 lean-lsp.wasm c986264b2629a0be4cffa1428a059f16584d9819780f9f380d78766fd7340118
+SHA256 WeightedGrowth.lean e4592f42d6d359155949c1afd8d803436b1b086983a3a30df676e95f9a7771b8
+SHA256 replay.txt 32b213e42b6361ee7fed2fe353ffa9f3f52a5553caf6402aea3db5dcc5d38a88
+Starting WeightedGrowth.lean with strict options and -t0
+WeightedGrowth.lean exit 0 wall seconds 203.3
+Module bytes 69713528 SHA256 462f50331e08164962f69b283c16d770fb670cace5a6af1ece1313b7999acbbf
+Starting KernelCheck.lean with strict options and -t0
+KernelCheck.lean exit 0 wall seconds 68.6
+Checker: Lean.Kernel.Environment.replay
+control: accepted True.intro, rejected Nat.zero at target True, trust 0
+base modules: 5415
+module: 7871 constants, 4851 theorems, 151 skipped
+kernel replay OK: 7720 verified
+All 2981 names with #print axioms were replayed.
+checked theorem WG.Count.TheoremA
+checked theorem WG.Public.theoremB
+checked theorem WG.Public.matrix
+checked theorem WG.Uniform.theoremC
+checked theorem WG.EndToEnd.full_time
+checked theorem WG.Journal.three_claims
+SHA256 of sorted verified names and kinds 472cefcc74d6069bab4e5fe29d19c0fb1da3341007dff0b57518afe06bad1468
+Excluded 22 unsafe and 129 partial without unsafe flag.
+PASS. Project module checked. Imported libraries and Lean runtime shared.

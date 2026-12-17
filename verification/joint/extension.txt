@@ -1,0 +1,158 @@
+'WG.Sparse.rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Sparse.weak_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Sparse.example23' depends on axioms: [propext, Classical.choice, Quot.sound]
+WG.Sparse.example23 :
+  Function.Injective WG.Sparse.letter ∧
+    (∀ (x : WG.Sparse.X), 1 ≤ WG.Sparse.wt x) ∧
+      (∀ (k : ℕ), 0 < k → ¬WG.Sparse.Peak k → ∃! x, WG.Sparse.wt x = k) ∧
+        (∀ (k : ℕ), 0 < k → WG.Sparse.Peak k → {x | WG.Sparse.wt x = k}.ncard = k * 2 ^ k) ∧
+          (∀ (n : ℕ), (WG.Sparse.letters n).Finite ∧ (WG.Sparse.ball n).Finite) ∧
+            (∀ (i : ℕ), WG.Sparse.F (WG.Sparse.peak (i + 1) - 1) ≤ 2 ^ (4 * WG.Sparse.peak i)) ∧
+              (∀ (c : ℝ), 1 < c → ∀ (N : ℕ), ∃ n ≥ N, ↑(WG.Sparse.F n) < c ^ n) ∧
+                (∃ c, 1 < c ∧ ∀ (n : ℕ), 4 ≤ n → c ^ n ≤ ↑(WG.Sparse.g n)) ∧
+                  (∀ (n : ℕ), 4 ≤ n → 2 ^ n ≤ WG.Sparse.g n ^ 2) ∧ ∀ (n : ℕ), 4 ≤ n → ↑n / 4 ≤ Real.log ↑(WG.Sparse.g n)
+'WG.LocalTree.locally_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.LocalTree.read_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.LocalTree.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.LocalTree.log_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.LocalTree.example24' depends on axioms: [propext, Classical.choice, Quot.sound]
+WG.LocalTree.example24 :
+  (∀ (H : Subgroup WG.LocalTree.G), H.FG → Finite ↥H ∧ IsPGroup 2 ↥H ∧ Group.IsNilpotent ↥H) ∧
+    Function.Injective WG.LocalTree.letter ∧
+      (∀ (n : ℕ), (WG.LocalTree.letters n).Finite ∧ (WG.LocalTree.letters n).ncard = n) ∧
+        (WG.LocalTree.upperRate fun n => (WG.LocalTree.letters n).ncard) = 0 ∧
+          (∀ (n : ℕ), (WG.LocalTree.ball n).Finite) ∧
+            (∀ (m : ℕ), 0 < m → 2 ^ 2 ^ m ≤ WG.LocalTree.g (WG.LocalTree.maxCost m)) ∧
+              (∀ (n : ℕ), 4 ≤ n → ↑n * Real.log 2 / 8 ≤ Real.log ↑(WG.LocalTree.g n)) ∧
+                0 < ENNReal.ofReal (Real.log 2 / 4) ∧
+                  ENNReal.ofReal (Real.log 2 / 4) ≤ WG.LocalTree.upperRate WG.LocalTree.g
+def WG.Width.crossings.{u_2} : {V : Type u_2} → (V → V → Prop) → (ℕ → V) → ℕ → Finset ℕ :=
+fun {V} E f n => {j ∈ Finset.range n | WG.Width.component E (f j) ≠ WG.Width.component E (f (j + 1))}
+def WG.Width.component.{u_2} : {V : Type u_2} → (V → V → Prop) → V → Set V :=
+fun {V} E x => {y | WG.Width.Reach E x y ∧ WG.Width.Reach E y x}
+@[reducible] def WG.Width.Reach.{u_2} : {V : Type u_2} → (V → V → Prop) → V → V → Prop :=
+fun {V} E => Relation.ReflTransGen E
+def WG.Width.cyclic.{u_2} : {V : Type u_2} → (V → V → Prop) → Set (Set V) :=
+fun {V} E => {s | ∃ x, Relation.TransGen E x x ∧ s = WG.Width.component E x}
+WG.Width.cauchyBinet.{u_1} {K : Type u_1} [Field K] {d r : ℕ} (A : Matrix (Fin r) (Fin d) K)
+  (B : Matrix (Fin d) (Fin r) K) : (A * B).det = ∑ i, (A.submatrix id ⇑i).det * (B.submatrix (⇑i) id).det
+WG.Width.lemma51.{u_1, u_2} {K : Type u_1} [Field K] {V : Type u_2} {d r : ℕ} (R : V → Matrix (Fin r) (Fin d) K)
+  (L : V → Matrix (Fin d) (Fin r) K) :
+  (∀ (f : ℕ → V) (n : ℕ),
+      (∀ j < n, WG.Width.Edge R L (f j) (f (j + 1))) →
+        (WG.Width.crossings (WG.Width.Edge R L) f n).card ≤ 2 * d.choose r) ∧
+    (WG.Width.cyclic (WG.Width.Edge R L)).Finite ∧ (WG.Width.cyclic (WG.Width.Edge R L)).ncard ≤ d.choose r
+WG.Width.matrix.{u_1, u_2} {K : Type u_1} [Field K] {V : Type u_2} {d r : ℕ} (X : V → Matrix (Fin d) (Fin d) K)
+  (h : ∀ (i : V), (X i).rank = r) :
+  have E := fun i j => (X i * X j).rank = r;
+  (∀ (f : ℕ → V) (n : ℕ), (∀ j < n, E (f j) (f (j + 1))) → (WG.Width.crossings E f n).card ≤ 2 * d.choose r) ∧
+    (WG.Width.cyclic E).Finite ∧ (WG.Width.cyclic E).ncard ≤ d.choose r
+'WG.Width.cauchyBinet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Width.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Width.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Width.components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Width.lemma51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Width.representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Width.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.FGWord.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.FGWord.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.FGWord.frobeniusSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.FGWord.groupSwaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.FGWord.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.FGWord.zeroCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.FGWord.primeCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.FGWord.proposition61' depends on axioms: [propext, Classical.choice, Quot.sound]
+WG.FGWord.zeroCase {K : Type} [Field K] {d : ℕ} [CharZero K] (fg : Field.FG K) (hd : 0 < d) {ι : Type} {t : ι → K}
+  (ht : IsTranscendenceBasis ℚ t) : WG.FGWord.Conclusion K d (WG.FGWord.zeroM (WG.FGWord.degree t d))
+WG.FGWord.primeCase {K : Type} [Field K] {d p : ℕ} [Fact (Nat.Prime p)] [CharP K p] (fg : Field.FG K) (hd : 0 < d)
+  {ι : Type} {t : ι → K} (ht : IsTranscendenceBasis (ZMod p) t) :
+  WG.FGWord.Conclusion K d (p ^ Nat.clog p d * WG.FGWord.residueM p (WG.FGWord.degree t d))
+def WG.FGWord.Conclusion : (K : Type) → [Field K] → ℕ → ℕ → Prop :=
+fun K [Field K] d M =>
+  0 < M ∧
+    (WG.FGWord.words d M).1 ≠ [] ∧
+      (WG.FGWord.words d M).2 ≠ [] ∧
+        (WG.FGWord.words d M).1 ≠ (WG.FGWord.words d M).2 ∧
+          (WG.FGWord.words d M).1.length = (3 * M * 2 ^ d) ^ d ∧
+            (WG.FGWord.words d M).2.length = (3 * M * 2 ^ d) ^ d ∧
+              ∀ (S : Subsemigroup (WG.FGWord.Sq K d)),
+                ¬WG.FGWord.HasFree S ↔ WG.FGWord.Satisfies S (WG.FGWord.words d M).1 (WG.FGWord.words d M).2
+def WG.FGWord.HasFree : {K : Type} → [inst : Field K] → {d : ℕ} → Subsemigroup (WG.FGWord.Sq K d) → Prop :=
+fun {K} [Field K] {d} S =>
+  ∃ p,
+    (∀ (i : Bool), p i ∈ S) ∧ ∀ (u v : List Bool), u ≠ [] → v ≠ [] → (List.map p u).prod = (List.map p v).prod → u = v
+def WG.FGWord.Satisfies : {K : Type} →
+  [inst : Field K] → {d : ℕ} → Subsemigroup (WG.FGWord.Sq K d) → List Bool → List Bool → Prop :=
+fun {K} [Field K] {d} S u v =>
+  ∀ (p : Bool → WG.FGWord.Sq K d), (∀ (i : Bool), p i ∈ S) → (List.map p u).prod = (List.map p v).prod
+def WG.FGWord.words : ℕ → ℕ → List Bool × List Bool :=
+fun d M => WG.Law.law (fun x1 x2 => x1 ++ x2) d (M - 1) d [false] [true]
+def WG.FGWord.zeroM : ℕ → ℕ :=
+fun d => {j ∈ Finset.Icc 1 (2 * d) | j.totient ≤ d}.lcm id
+def WG.FGWord.residueM : ℕ → ℕ → ℕ :=
+fun p D => (Finset.Icc 1 D).lcm fun j => p ^ j - 1
+def WG.FGWord.degree : {K : Type} →
+  [inst : Field K] → {ι F : Type} → [inst_1 : Field F] → [Algebra F K] → (ι → K) → ℕ → ℕ :=
+fun {K} [Field K] {ι F} [Field F] [Algebra F K] t d =>
+  Module.finrank (↥(IntermediateField.adjoin F (Set.range t))) K * d.factorial
+WG.Many.representatives.{u} {K : Type} [Field K] {d s : ℕ} (A : Fin s → WG.Fixed.Mat K d) (m : ℕ) :
+  ∃ b ≤ WG.Fixed.bound d m,
+    ∃ w,
+      (∀ (j : Fin b), w j ≠ [] ∧ (w j).length ≤ WG.Fixed.bound d m) ∧
+        ∀ (ι : Type u) [Fintype ι] [inst : DecidableEq ι] (x y : List ι),
+          (∀ (i : ι), List.count i x ≤ m) →
+            (∀ (i : ι), List.count i y ≤ m) →
+              ((∀ (p : ι → WG.Fixed.Mat K d),
+                  (∀ (i : ι), p i ∈ Subsemigroup.closure (Set.range A)) → (List.map p x).prod = (List.map p y).prod) ↔
+                ∀ (q : ι → Fin b),
+                  (List.map (fun i => (List.map A (w (q i))).prod) x).prod =
+                    (List.map (fun i => (List.map A (w (q i))).prod) y).prod)
+'WG.Many.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Many.vary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Many.familyTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Many.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+WG.RankDeletion.sets.{u} {K : Type u} [Field K] {d : ℕ} {A B : Set (WG.RankDeletion.Sq K d)} (sub : B ⊆ A)
+  (keep : ∀ X ∈ A, 1 < Matrix.rank X → X ∈ B) :
+  WG.Journal.FreeInside (Subsemigroup.closure A) ↔ WG.Journal.FreeInside (Subsemigroup.closure B)
+WG.RankDeletion.erase_free.{u} {K : Type u} [Field K] {d s t : ℕ} {A : Fin s → WG.RankDeletion.Sq K d}
+  {B : Fin t → WG.RankDeletion.Sq K d} (sub : Set.range B ⊆ Set.range A)
+  (keep : ∀ (i : Fin s), 1 < Matrix.rank (A i) → A i ∈ Set.range B) : WG.Public.Free A ↔ WG.Public.Free B
+WG.RankDeletion.deleteLow.{u} {K : Type u} [Field K] {d s : ℕ} (A : Fin s → WG.RankDeletion.Sq K d) :
+  (WG.Public.Free A ↔ WG.Public.Free (WG.RankDeletion.retained A).get) ∧
+    (WG.RankDeletion.retained A = [] → ¬WG.Public.Free A)
+WG.RankDeletion.deleteGrowth.{u} {K : Type u} [Field K] {d s : ℕ} (hd : 0 < d) (A : Fin s → WG.RankDeletion.Sq K d) :
+  WG.Journal.Subexp A ↔ WG.Journal.Subexp (WG.RankDeletion.retained A).get
+'WG.RankDeletion.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.RankDeletion.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.RankDeletion.sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.RankDeletion.erase_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.RankDeletion.none_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.RankDeletion.deleteLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.RankDeletion.no_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.RankDeletion.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.RankDeletion.erase_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.RankDeletion.deleteGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+WG.Scan.threeScans.{u} {K : Type u} [Field K] {s : ℕ} [DecidableEq K] (f : K →+* ℝ) (A : Fin s → WG.TwoStep.Mat K)
+  (hs : 0 < s) :
+  (WG.Scan.run (List.ofFn A)).2 ≤ 3 * s ∧
+    (∀ (W : WG.TwoStep.Mat K), (WG.Scan.run (List.ofFn A)).1 = some W → WG.Scan.Good A W) ∧
+      (WG.Journal.Subexp A ↔ ∃ W, (WG.Scan.run (List.ofFn A)).1 = some W)
+'WG.Scan.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Scan.gives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Scan.propose_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Scan.threeScans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.LocalTree.rateWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.LocalTree.cost_formula' depends on axioms: [propext, Quot.sound]
+WG.LocalTree.rateWitness :
+  (WG.Rate.omegaRate fun n => (WG.Rate.letters Nat.succ n).ncard) = 0 ∧
+    ENNReal.ofReal (Real.log 2 / 4) ≤ WG.Rate.omegaRate fun n => (WG.Rate.products WG.LocalTree.letter Nat.succ n).ncard
+WG.FGWord.proposition61 {K : Type} [Field K] {d : ℕ} (fg : Field.FG K) (hd : 0 < d) : ∃ M, WG.FGWord.Conclusion K d M
+def WG.Scan.run.{u} : {K : Type u} →
+  [Field K] → [DecidableEq K] → List (WG.TwoStep.Mat K) → Option (WG.TwoStep.Mat K) × ℕ :=
+fun {K} [Field K] [DecidableEq K] l =>
+  have r := WG.Scan.propose l;
+  have a := WG.Scan.pass (WG.Scan.fails r.1) (fun x => false) l;
+  (if r.1 = r.1 0 0 • 1 ∨ a.1.1 ≠ none then none else some r.1, r.2 + a.2)
+def WG.Scan.Good.{u} : {K : Type u} → [Field K] → {s : ℕ} → (Fin s → WG.TwoStep.Mat K) → WG.TwoStep.Mat K → Prop :=
+fun {K} [Field K] {s} A W =>
+  ¬WG.TwoStep.Scalar W ∧ ∀ (X : WG.TwoStep.Mat K), WG.TwoStep.active A X → WG.TwoStep.Signed X W

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript and identify the source snapshot used."
+title: "Weighted Growth in Nilpotent Groups and the Growth Alternative for Linear Semigroups"
+type: software
+authors:
+  - family-names: "Zhao"
+    given-names: "Helin"
+    affiliation: "Beijing Starixs Technology Co., Ltd."
+    orcid: "https://orcid.org/0009-0009-9979-1722"
+preferred-citation:
+  type: unpublished
+  title: "Weighted Growth in Nilpotent Groups and the Growth Alternative for Linear Semigroups"
+  authors:
+    - family-names: "Zhao"
+      given-names: "Helin"
+      orcid: "https://orcid.org/0009-0009-9979-1722"

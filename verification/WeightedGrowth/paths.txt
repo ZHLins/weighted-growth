@@ -1,0 +1,31 @@
+WG.Public.matrix -> WG.Public.ordinary -> WG.Forward.theoremB -> WG.Forward.spectral
+
+WG.Public.matrix -> WG.Public.ordinary -> WG.Forward.theoremB -> WG.Forward.theoremB_of_spectral -> WG.Forward.positive_of_spectral -> WG.Forward.linear -> WG.Forward.eigenTest -> WG.Forward.exclude -> WG.Forward.rankOneOrbit
+
+WG.Public.matrix -> WG.Public.ordinary -> WG.Forward.theoremB -> WG.Forward.theoremB_of_spectral -> WG.Passage.theoremB_of_positive -> WG.Passage.finiteOfPositive
+
+WG.Public.matrix -> WG.Public.ordinary -> WG.Forward.theoremB -> WG.Forward.theoremB_of_spectral -> WG.Passage.theoremB_of_positive -> WG.Passage.theoremB_of_finite -> WG.Passage.localToGlobal
+
+WG.Public.matrix -> WG.Public.ordinary -> WG.Forward.theoremB -> WG.Forward.theoremB_of_spectral -> WG.Passage.theoremB_of_positive -> WG.Passage.theoremB_of_finite -> WG.Passage.theoremB_of_local -> WG.Linear.theoremB_of_invertible -> WG.Rail.theoremB_of_fgLocal -> WG.Rail.tripleOfGeneratedGroups -> WG.Rail.matrixTriple -> WG.Rail.matrixGrowth -> WG.Rail.slowOfLocal -> WG.Rail.railGrowth -> WG.Rail.railDrop -> WG.Rail.coverPieces -> WG.Rail.basesCover -> WG.Rail.partCover -> WG.Descent.weightedOfVirtual -> WG.Count.weightedGrowth
+
+WG.Public.matrix -> WG.Public.ordinary -> WG.Forward.theoremB -> WG.Forward.theoremB_of_spectral -> WG.Passage.theoremB_of_positive -> WG.Passage.theoremB_of_finite -> WG.Passage.theoremB_of_local -> WG.Linear.theoremB_of_invertible -> WG.Rail.theoremB_of_fgLocal -> WG.Rail.tripleOfGeneratedGroups -> WG.Rail.matrixTriple -> WG.Rail.matrixIdentity
+
+WG.Rate.rateEquality -> WG.Rate.arbitraryRateBound -> WG.Rate.basic -> WG.Rate.joint -> WG.Rate.recover -> WG.Gr.separate
+
+WG.Rate.rateEquality -> WG.Rate.arbitraryRateBound -> WG.Rate.basic -> WG.Rate.joint -> WG.Rate.expensive
+
+WG.Rate.rateEquality -> WG.Rate.arbitraryRateBound -> WG.Rate.basic -> WG.Rate.compare
+
+WG.Rate.rateEquality -> WG.Rate.reduceLabels
+
+WG.Eight.optimal -> WG.Eight.eight -> WG.Eight.commute -> WG.Squares.commuteSquares
+
+WG.Eight.optimal -> WG.Eight.shortest -> WG.Short.lower -> WG.Short.separate -> WG.Short.certificate
+
+WG.Eight.optimal -> WG.Eight.shortest -> WG.Short.lower
+
+WG.Eight.optimal -> WG.Eight.eight -> WG.Public.matrix
+
+WG.TwoStep.criterion -> WG.TwoStep.slow_test -> WG.Public.matrix
+
+WG.TwoStep.criterion -> WG.TwoStep.slow_test -> WG.Eight.commute -> WG.Squares.commuteSquares

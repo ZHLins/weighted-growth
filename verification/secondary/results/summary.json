@@ -1,0 +1,16 @@
+[
+  {
+    "module": "joint",
+    "total": 8230,
+    "verified": 8072,
+    "theorems": 5098,
+    "standard_ledger_match": true
+  },
+  {
+    "module": "History",
+    "total": 1815,
+    "verified": 1786,
+    "theorems": 1068,
+    "standard_ledger_match": true
+  }
+]

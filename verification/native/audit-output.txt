@@ -1,0 +1,8 @@
+7871 constants, 2981 axiom reports, 660 without axioms, 40549 distinct references
+WeightedGrowth matches, 4851 theorems
+8230 constants, 3024 axiom reports, 660 without axioms, 41911 distinct references
+joint matches, 5098 theorems
+1815 constants, 46 axiom reports, 2 without axioms, 7217 distinct references
+History matches, 1068 theorems
+Native and WASM records agree. Both native Lean4Lean checks match the standard declaration ledgers.
+The selected statement output, source digests and object lists match.

@@ -1,0 +1,24 @@
+{
+  "commit": "d0d21c1f65677ea6b6cbf302e3c5f4b5d55c1436",
+  "files": {
+    "Lean4Lean/Declaration.lean": "cefbf66e2134bec472aa9fd643122a3052bbbfd12ab04e6dbd85fe21e32fb0fa",
+    "Lean4Lean/Environment.lean": "201783fa73cf40ef5959da18554fe9fe22f1ee65bbf5c3e181ae5ca71c92d331",
+    "Lean4Lean/Environment/Basic.lean": "7b4addc797976230aeb237c1dd204f2a7b71cba6953f44d198200dc5355b2c7e",
+    "Lean4Lean/EquivManager.lean": "d99076acb5b384936133d8c6e28879953cacc31b749b6e6cd938809f00e40aa1",
+    "Lean4Lean/Expr.lean": "27777912eaabbe8daa2c7a7109eefd3ac03d10fb02fba8243f6629da10c00bc7",
+    "Lean4Lean/ForEachExprV.lean": "260167ef5e882a5bd2482734dd72749b809857dbe99bc2aa32e28c6b4b2fb37e",
+    "Lean4Lean/FuelConfig.lean": "b75a95d952e4062aa38fc718b07bbd236c87b306d35151129b640bade6a54d2a",
+    "Lean4Lean/Inductive/Add.lean": "d761b27f0b6630166d7eae2a0d65efeb2df6f738fbc51fc1f3d22a4a1f6b6a6c",
+    "Lean4Lean/Inductive/Reduce.lean": "0ac21b74c306945e1562dd1fd4ca924470ed78065757cebefc6194a1e6abc5b0",
+    "Lean4Lean/Instantiate.lean": "ae08b31657faf3b54de22688ae287d0bff362c573d6a2dd09f12f417b1975ec2",
+    "Lean4Lean/Level.lean": "80307669b5ed2e8e7ff00dadd25f4b514cbec1914cff69412ed11967b8e86934",
+    "Lean4Lean/List.lean": "4ddde2232aff649a50a8d1bec44e9495e2387dd3fcc29833d4f9c67c514431a4",
+    "Lean4Lean/LocalContext.lean": "5baf7b6b379cbbd3902578c5da9d454558031b52f2af508481bc4647c0d91a1b",
+    "Lean4Lean/Primitive.lean": "77a5af9305ba6597573c3387a24b000047f90f45d12a194b3071e67d8dbe3050",
+    "Lean4Lean/PtrEq.lean": "395e6b6907e548582d9e40e37f5344d6919e597500608c597048e621f27f0aa2",
+    "Lean4Lean/Quot.lean": "79c51dae8b2ac0e09537aaabfb32075fe4a9d5dd34a1a78d47a88229a74926c5",
+    "Lean4Lean/Replay.lean": "245b79946d527869fae09953a1c60d19cc40022b00cb54a5f491bb4ac9fa2b77",
+    "Lean4Lean/TypeChecker.lean": "29300fc7723ac8c787d31a41a055dde52177abed6e1aa412b30c1f31899336f9"
+  },
+  "project": "https://github.com/digama0/lean4lean"
+}

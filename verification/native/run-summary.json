@@ -1,0 +1,55 @@
+{
+  "compiler": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "groups": [
+    {
+      "module": "WeightedGrowth",
+      "total": 7871,
+      "replayed": 7720,
+      "kinds": {
+        "P": 129,
+        "U": 22,
+        "D": 2869,
+        "T": 4851
+      },
+      "references": 40549,
+      "roots": 35,
+      "axiom_queries": 2981,
+      "axiom_free": 660,
+      "archive_differences": []
+    },
+    {
+      "module": "joint",
+      "total": 8230,
+      "replayed": 8072,
+      "kinds": {
+        "P": 136,
+        "U": 22,
+        "D": 2974,
+        "T": 5098
+      },
+      "references": 41911,
+      "roots": 78,
+      "axiom_queries": 3024,
+      "axiom_free": 660,
+      "archive_differences": []
+    },
+    {
+      "module": "History",
+      "total": 1815,
+      "replayed": 1786,
+      "kinds": {
+        "P": 28,
+        "U": 1,
+        "T": 1068,
+        "D": 718
+      },
+      "references": 7217,
+      "roots": 2,
+      "axiom_queries": 46,
+      "axiom_free": 2,
+      "archive_differences": []
+    }
+  ],
+  "scans": 5,
+  "archive_match": true
+}
