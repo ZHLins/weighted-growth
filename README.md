@@ -2,7 +2,7 @@
 
 Helin Zhao · Beijing Starixs Technology Co., Ltd. · [ORCID iD 0009-0009-9979-1722](https://orcid.org/0009-0009-9979-1722)
 
-[Reading edition](Core.pdf) · [Full paper with appendices](WeightedGrowth.pdf) · [LaTeX](paper/main.tex) · [Reading edition source](paper/reading.tex) · [Statement map](Statements.md) · [Reproduction notes](#reproduce-the-checks) · [Algorithms and supplementary checks](Guide.md)
+[Full preprint, 80 pages](WeightedGrowth.pdf) · [Standalone LaTeX source](paper/main.tex) · [Reading edition, 19 pages](Core.pdf) · [Reading edition source](paper/reading.tex) · [Statement map](Statements.md) · [Reproduction notes](#reproduce-the-checks) · [Algorithms and supplementary checks](Guide.md)
 
 We give a candidate argument for the growth alternative for finitely generated matrix semigroups over arbitrary fields. Its counting step compares the growth of weighted products in a virtually nilpotent group with that of the distinct letter values. The manuscript has not undergone independent expert review. We make no priority claim.
 
@@ -11,6 +11,8 @@ Conjecture numbers follow the [published article by Cedó and Okniński](https:/
 [Combined replay](extensions/structured/records/summary.json) · [Dimension criterion](extensions/unbounded/records/Characterization.txt) · [Dependency audit](extensions/structured/records/paths.json)
 
 The main argument passes from the weighted counting estimate in Section 2 through the local group reduction in Section 3 to rank induction in Section 4. Theorem C states the two machine bounds. Section 5.4 explains their constants and Section D.2 accounts for compilation and execution. Section 6 shows why the growth alternative requires finite dimension. The appendices contain supporting proofs, refinements and implementation details.
+
+Theorems A, B and C appear together on page 2. The full preprint includes all nine appendices. Its single LaTeX file includes the bibliography and compiles without the repository or the Lean environment.
 
 ## Inspect the statements
 
