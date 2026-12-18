@@ -1,0 +1,6 @@
+'FastLaw.TM.Lin.scale' depends on axioms: [propext]
+'FastLaw.TM.Space.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Space.trans' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.Space.keep' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.V.dst' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.V.const' depends on axioms: [propext, Classical.choice, Quot.sound]

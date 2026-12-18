@@ -1,0 +1,3 @@
+'FastLaw.TM.F.twoPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.payLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.payMod' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+'FastLaw.chain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.principal_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+FastLaw.unit_chain (k t : ℕ) (A B : Subgroup (ZMod (2 ^ (k + 1)))ˣ) (ab : Nat.card ↥(A ⊓ B) ≤ t)
+  (bt : t < Nat.card ↥B) :
+  Nat.card ↥A ≤ 2 * t ∨
+    ∃ b ∈ B, ∀ (u v : (ZMod (2 ^ (k + 1)))ˣ), (↑u - 1) * (↑b - 1) = (↑v - 1) * (↑b - 1) → ↑u = ↑v ∨ ↑u = ↑v + 2 ^ k
+'FastLaw.double_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.two_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.unit_chain' depends on axioms: [propext, Classical.choice, Quot.sound]

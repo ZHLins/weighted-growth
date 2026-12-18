@@ -1,0 +1,5 @@
+'FastLaw.Box.product_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.padding_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.separator_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

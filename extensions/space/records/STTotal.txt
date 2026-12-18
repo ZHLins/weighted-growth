@@ -1,0 +1,8 @@
+'FastLaw.TM.ST.sustain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.duration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.Safe.cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.raw_input' depends on axioms: [propext]
+'FastLaw.TM.ST.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.swell' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.ST.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.Facts.mono' depends on axioms: [propext, Classical.choice, Quot.sound]

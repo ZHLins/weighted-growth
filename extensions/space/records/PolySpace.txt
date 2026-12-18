@@ -1,0 +1,81 @@
+'FastLaw.TM.ST.Here.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.mem_used' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FastLaw.TM.ST.Hardware : Op → Prop :=
+fun p =>
+  Finite (ST.Ctrl (cap p) (width p)) ∧
+    Finite (Option (WG.Single.Cell (width p))) ∧ Function.Injective (WG.Single.letter (width p))
+def FastLaw.TM.ST.used : (p : Op) → 1 < width p → Bits → Set ℤ :=
+fun p hw z => {i | 0 ≤ i ∧ i < ↑(List.length z) ∨ ∃ j, ST.head (guarded p hw) j (ST.lift (loadRaw p z)) = i}
+def FastLaw.TM.ST.step : {N k : ℕ} → Table N k → ST.Tape N k → ST.Tape N k :=
+fun {N k} M s =>
+  have z := ST.trans M s.1 (s.2.2 0);
+  match z.2.2 with
+  | none => (z.1, s.2.1, WG.Single.front z.2.1 (WG.Single.rest s.2.2))
+  | some true => (z.1, WG.Single.front z.2.1 s.2.1, WG.Single.rest s.2.2)
+  | some false => (z.1, WG.Single.rest s.2.1, WG.Single.front (s.2.1 0) (WG.Single.front z.2.1 (WG.Single.rest s.2.2)))
+def FastLaw.TM.ST.trans : {N k : ℕ} →
+  Table N k → ST.Ctrl N k → Option (WG.Single.Cell k) → ST.Ctrl N k × Option (WG.Single.Cell k) × Dir :=
+fun {N k} M x x_1 =>
+  match x, x_1 with
+  | (WG.Single.Control.last q a z, snd), x =>
+    have e := WG.Single.slide a (some z) WG.Single.emptyCell WG.Single.emptyCell;
+    ((WG.Single.Control.back q, if e = WG.Single.emptyCell then none else some e), none, some false)
+  | (WG.Single.Control.back q, x), some y => ((WG.Single.Control.back q, some y), x, some false)
+  | (WG.Single.Control.back q, x), none => ((WG.Single.Control.ready q, none), x, none)
+  | (q, snd), x =>
+    have z := WG.Single.delta M q x;
+    ((z.1, none), z.2)
+def FastLaw.TM.ST.Safe : (p : Op) → 1 < width p → Bits → Bool → ℕ → Prop :=
+fun p hw z b L => List.length z ≤ L ∧ ST.Within (guarded p hw) (ST.lift (loadRaw p z)) b L
+def FastLaw.TM.ST.Within : {N k : ℕ} → Table N k → ST.Tape N k → Bool → ℕ → Prop :=
+fun {N k} M s b h =>
+  (∃ n, (ST.run M n s).1.1 = WG.Single.Control.done b) ∧ ∀ (n : ℕ), -↑h ≤ ST.head M n s ∧ ST.head M n s ≤ ↑h
+structure FastLaw.TM.ST.Facts (p : Op) (hw : 1 < width p) (z : Bits) (b : Bool) (L : ℕ) : Prop
+number of parameters: 5
+fields:
+  FastLaw.TM.ST.Facts.finite : ST.Hardware p
+  FastLaw.TM.ST.Facts.safe : ST.Safe p hw z b L
+  FastLaw.TM.ST.Facts.cells : (ST.used p hw z).Finite ∧ (ST.used p hw z).ncard ≤ L
+  FastLaw.TM.ST.Facts.halt : ∃ n < 2 ^ L,
+      ST.result p hw z n = WG.Single.Control.done b ∧
+        ∀ i < n, ∀ (c : Bool), ST.result p hw z i ≠ WG.Single.Control.done c
+constructor:
+  FastLaw.TM.ST.Facts.mk {p : Op} {hw : 1 < width p} {z : Bits} {b : Bool} {L : ℕ} (finite : ST.Hardware p)
+    (safe : ST.Safe p hw z b L) (cells : (ST.used p hw z).Finite ∧ (ST.used p hw z).ncard ≤ L)
+    (halt :
+      ∃ n < 2 ^ L,
+        ST.result p hw z n = WG.Single.Control.done b ∧
+          ∀ i < n, ∀ (c : Bool), ST.result p hw z i ≠ WG.Single.Control.done c) :
+    ST.Facts p hw z b L
+def FastLaw.TM.Accounted : (p : Op) → 1 < width p → Bits → Prop :=
+fun p hw z =>
+  ∀ (n : ℕ) (x : ℤ),
+    have s := ST.run (guarded p hw) n (ST.lift (loadRaw p z));
+    (if x < 0 then s.2.1 (-x - 1).toNat else s.2.2 x.toNat) ≠ none →
+      ST.head (guarded p hw) n (ST.lift (loadRaw p z)) + x ∈ ST.used p hw z
+def FastLaw.TM.Both : (p : Op) → 1 < width p → Bits → Bool → ℕ → Prop :=
+fun p hw z b K =>
+  Motion.Facts p hw z b ((List.length z + 2) ^ K) ∧ ST.Facts p hw z b ((List.length z + 2) ^ K) ∧ Accounted p hw z
+FastLaw.TM.poly_space :
+  ∃ p,
+    ∃ (hw : 1 < width p),
+      ∃ K, 0 < K ∧ FiniteGuard p ∧ ST.Hardware p ∧ ∀ (z : Bits), ∃ b, Both p hw z b K ∧ (b = true ↔ Accepts z)
+FastLaw.TM.rational_space :
+  ∃ p,
+    ∃ (hw : 1 < width p),
+      ∃ K,
+        0 < K ∧
+          FiniteGuard p ∧
+            ST.Hardware p ∧
+              (∀ (z : Bits), ¬Legal z → Both p hw z false K) ∧
+                ∀ (d a : ℕ) (A : Fin a → Hom.Mat ℚ d),
+                  0 < d →
+                    0 < a →
+                      Both p hw (WG.EndToEnd.inputBits d (WG.MachineC.input A)) (Hom.answer A) K ∧
+                        (Hom.answer A = true ↔ WG.Journal.Subexp A) ∧ (Hom.answer A = false ↔ WG.Public.Free A)
+'FastLaw.TM.Motion.Facts.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.lift_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.accepts_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.poly_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.rational_space' depends on axioms: [propext, Classical.choice, Quot.sound]

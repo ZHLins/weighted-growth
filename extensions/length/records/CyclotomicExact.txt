@@ -1,0 +1,5 @@
+LawBound.realizable_iff_order {d : ℕ} {z : ℂ} :
+  realizable d z ↔ ∃ m n, 0 < m ∧ 0 < n ∧ m.Coprime n ∧ m * n = orderOf z ∧ m.totient + n.totient ≤ d
+'LawBound.split_lcm_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.realizable_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.realizable_iff_order' depends on axioms: [propext, Classical.choice, Quot.sound]

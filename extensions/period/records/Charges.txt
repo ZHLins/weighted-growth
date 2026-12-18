@@ -1,0 +1,8 @@
+FastLaw.budgets {s d : ℕ} (A : Fin s → Mat ℚ d) (hd : 0 < d) (hs : 0 < s) :
+  (verdict A = true ↔ Slow A) ∧
+    (basisList A).length ≤ 2 ^ (6 * d ^ 3) ∧
+      asks A ≤ (2 ^ (6 * d ^ 3) + 1) * s ∧ trials A ≤ 2 ^ (12 * d ^ 3) ∧ scalarCharge A ≤ 2 ^ (30 * d ^ 3) * (s + 1)
+'FastLaw.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.chargeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.budgets' depends on axioms: [propext, Classical.choice, Quot.sound]

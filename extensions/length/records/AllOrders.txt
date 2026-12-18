@@ -1,0 +1,7 @@
+LawBound.rational_lower.{u_1} {ι : Type u_1} {d : ℕ} (hd : 0 < d) {u v : List ι} (law : Common ℚ d u v) (hne : u ≠ v) :
+  2 * ∑ t ∈ orders d, t.totient ≤ u.length ∧ u.length = v.length
+'LawBound.mem_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.all_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.distinct_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.rational_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

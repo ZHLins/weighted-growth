@@ -1,0 +1,6 @@
+'FastLaw.Bareiss.cells_eq' depends on axioms: [propext, Quot.sound]
+'FastLaw.Bareiss.Table.advance_view' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Bareiss.Table.advance_charge' depends on axioms: [propext, Quot.sound]
+'FastLaw.Bareiss.stages_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Bareiss.table_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Bareiss.table_verdict' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+LawBound.common_pullback.{u_1} {F K : Type} [Field F] [Field K] {d : ℕ} {ι : Type u_1} {u v : List ι} (i : F →+* K)
+  (law : Common K d u v) : Common F d u v
+LawBound.common_rat.{u_1} {K : Type} [Field K] {d : ℕ} {ι : Type u_1} {u v : List ι} [CharZero K]
+  (law : Common K d u v) : Common ℚ d u v
+'LawBound.subexp_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.common_embedded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.common_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.common_rat' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+def FastLaw.TM.Slim.Lower : (q : Op) → 1 < width q → Bits → ℕ → Prop :=
+fun q hw z T =>
+  (∀ (t : ℕ), ↑(run (guarded q hw) t (WG.Valid.first q z)).pc = cap q → T < t) ∧
+    ∀ (t : ℕ) (b : Bool), ST.result q hw z t = WG.Single.Control.done b → T < t
+'FastLaw.TM.Slim.Devices.from_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.Devices.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.Devices.input_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.Devices.dimension_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.Devices.no_poly' depends on axioms: [propext, Classical.choice, Quot.sound]

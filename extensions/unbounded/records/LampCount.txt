@@ -1,0 +1,10 @@
+Lamp.letters_card (n : ℕ) : (letters wt n).ncard = n
+Lamp.products_lower (k : ℕ) : 2 ^ 2 ^ k ≤ (products f wt (4 * 2 ^ k)).ncard
+'Lamp.letters_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.letters_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.reverse_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.join_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.reach_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.configurations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.products_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

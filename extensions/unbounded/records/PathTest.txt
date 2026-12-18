@@ -1,0 +1,8 @@
+ShortLaw.path_bound.{u_1} {K : Type} [Field K] {ι : Type u_1} {d : ℕ} {u v : List ι} (law : Common K d u v)
+  (ne : u ≠ v) : d ≤ u.length ∧ d ≤ v.length
+'ShortLaw.Path.read' depends on axioms: [propext, Quot.sound]
+'ShortLaw.Path.nilpotent' depends on axioms: [propext, Quot.sound]
+'ShortLaw.Path.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.Path.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.short_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

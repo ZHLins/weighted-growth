@@ -1,0 +1,8 @@
+'FastLaw.queue_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.temporary_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.rational_temporaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.short_entry_cleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.short_entry_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.dot_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.entry_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.input_short' depends on axioms: [propext, Classical.choice, Quot.sound]

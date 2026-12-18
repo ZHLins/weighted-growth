@@ -1,0 +1,5 @@
+LawBound.heavy_pairs (n : ℕ) : n ^ 4 ≤ 967458816 * ∑ a ∈ boxPairs n, a.1.totient * a.2.totient
+'LawBound.box_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.light_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.heavy_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.heavy_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]

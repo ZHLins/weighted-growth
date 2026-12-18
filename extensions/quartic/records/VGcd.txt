@@ -1,0 +1,3 @@
+'FastLaw.TM.Gcd.advanceV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Gcd.runV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.binaryGcd' depends on axioms: [propext, Classical.choice, Quot.sound]

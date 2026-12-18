@@ -1,0 +1,8 @@
+'FastLaw.TM.eval_mul_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.gram_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Fits.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.zsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.zpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.mmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.dotProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.gramPower' depends on axioms: [propext, Classical.choice, Quot.sound]

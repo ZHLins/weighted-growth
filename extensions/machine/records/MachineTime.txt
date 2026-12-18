@@ -1,0 +1,18 @@
+FastLaw.TM.Case.full_time :
+  ∃ p C K,
+    0 < C ∧
+      0 < K ∧
+        Hardware p ∧
+          ∀ (d a : ℕ) (A : Fin a → Matrix (Fin d) (Fin d) ℚ),
+            0 < d →
+              0 < a →
+                have u := inputBits d (input A);
+                have T := 2 ^ (C * d ^ 3) * (u.length + 1) ^ K;
+                Observed p u (Hom.answer A) T T ∧
+                  (Hom.answer A = true ↔ Slow A) ∧
+                    (Hom.answer A = false ↔ WG.Public.Free A) ∧ (Hom.answer A = true ↔ Holds A (pair d).1 (pair d).2)
+'FastLaw.TM.Case.read_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.construct_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.decide_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.fast_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.full_time' depends on axioms: [propext, Classical.choice, Quot.sound]

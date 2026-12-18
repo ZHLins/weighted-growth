@@ -1,0 +1,2 @@
+'FastLaw.commute_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.charge' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'FastLaw.Residue.reduce_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Residue.small_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Residue.reduce_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Residue.reduce_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Residue.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Residue.pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

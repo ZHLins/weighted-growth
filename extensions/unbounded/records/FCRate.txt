@@ -1,0 +1,7 @@
+FCGrowth.equality {G X : Type} [Group G] (fc : FC G) (f : X → G) (wt : X → ℕ) (pos : ∀ (x : X), 1 ≤ wt x)
+  (fin : ∀ (n : ℕ), (letters wt n).Finite) :
+  (∀ (n : ℕ), (products f wt n).Finite) ∧
+    ((omegaRate fun n => (products f wt n).ncard) = omegaRate fun n => (f '' letters wt n).ncard) ∧
+      (omegaRate fun n => (f '' letters wt n).ncard) ≤ omegaRate fun n => (letters wt n).ncard
+'FCGrowth.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCGrowth.equality' depends on axioms: [propext, Classical.choice, Quot.sound]

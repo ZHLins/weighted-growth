@@ -1,0 +1,7 @@
+'FastLaw.TM.Search.triplet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.at_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.found' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.top_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.via' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.request_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.correct' depends on axioms: [propext, Classical.choice, Quot.sound]

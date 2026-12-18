@@ -1,0 +1,7 @@
+'FastLaw.TM.cursor_bound' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.F.iterateCursor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Body.takeQ_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Body.consume_eq' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.Body.advance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.consumeQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.bodyCheck' depends on axioms: [propext, Classical.choice, Quot.sound]

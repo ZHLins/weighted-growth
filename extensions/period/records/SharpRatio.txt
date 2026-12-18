@@ -1,0 +1,18 @@
+FastLaw.period_iff {d : ℕ} (hd : 2 ≤ d)
+  (p2 :
+    ∀ (A : Matrix (Fin d) (Fin d) ℚ) (x y : AlgebraicClosure ℚ),
+      (aeval x) A.charpoly = 0 →
+        (aeval y) A.charpoly = 0 → ∀ (k n : ℕ), IsPrimitiveRoot ((x / y) ^ n) (2 ^ (k + 1)) → (2 ^ (k + 1)).totient ≤ d)
+  (N : ℕ) : RationalPeriod d N ↔ B d ∣ N
+FastLaw.period_via (d : ℕ)
+  (p2 :
+    ∀ (A : Matrix (Fin d) (Fin d) ℚ) (x y : AlgebraicClosure ℚ),
+      (aeval x) A.charpoly = 0 →
+        (aeval y) A.charpoly = 0 →
+          ∀ (k n : ℕ), IsPrimitiveRoot ((x / y) ^ n) (2 ^ (k + 1)) → (2 ^ (k + 1)).totient ≤ d) :
+  RationalPeriod d (B d)
+'FastLaw.orders_via' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.period_via' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.period_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.period_tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.rationalPeriod_one' depends on axioms: [propext, Classical.choice, Quot.sound]

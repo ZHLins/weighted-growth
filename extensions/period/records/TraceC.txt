@@ -1,0 +1,4 @@
+'FastLaw.Hom.trace_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.requests_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.amount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.table_work' depends on axioms: [propext, Classical.choice, Quot.sound]

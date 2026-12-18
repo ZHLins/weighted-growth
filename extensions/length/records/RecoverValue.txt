@@ -1,0 +1,6 @@
+LawBound.value_product {d : ℕ} {u v : List Bool} (hd : 0 < d) (law : Constants.Common ℚ d u v) (x y : ℂ)
+  (hx : IsOfFinOrder x) (hy : IsOfFinOrder y) (dim : (minpoly ℚ x).natDegree + (minpoly ℚ y).natDegree ≤ d) :
+  Polynomial.eval (x * y) (runs u) = Polynomial.eval (x * y) (runs v)
+'LawBound.lower_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.eval_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.value_product' depends on axioms: [propext, Classical.choice, Quot.sound]

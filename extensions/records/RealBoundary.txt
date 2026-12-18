@@ -1,0 +1,16 @@
+Constants.exact_dimension {K F : Type} [Field K] [Field F] {d : ℕ} [Finite F] [Algebra F K] (hd : 2 ≤ d) :
+  ({x | IsAlgebraic F x}.Finite ↔ Local K d) ∧ ({x | IsAlgebraic F x}.Finite ↔ Positive K d)
+Constants.real_prefix {d : ℕ} (hd : 3 ≤ d) (n : ℕ) :
+  ∃ p,
+    (∀ (i : Bool), IsUnit (p i)) ∧
+      WG.Journal.Subexp (two p) ∧
+        ∀ (u v : List Bool), u.length ≤ n → v.length ≤ n → (List.map p u).prod = (List.map p v).prod → u = v
+Constants.real_threshold.{v} :
+  IsLeast (WG.Eight.lawLengths ℝ) 8 ∧ ∀ (d : ℕ), 3 ≤ d → ∀ (ι : Type v) (u v : List ι), Common ℝ d u v → u = v
+Constants.real_failure {d : ℕ} (hd : 3 ≤ d) : ¬Local ℝ d ∧ ¬Positive ℝ d
+'Constants.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.exact_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.real_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.real_no_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.real_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.real_failure' depends on axioms: [propext, Classical.choice, Quot.sound]

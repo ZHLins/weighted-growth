@@ -1,0 +1,4 @@
+'FastLaw.TM.Motion.head_add' depends on axioms: [propext]
+'FastLaw.TM.Motion.head_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Motion.Route.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Motion.Route.trans' depends on axioms: [propext, Quot.sound]

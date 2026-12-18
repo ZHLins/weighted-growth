@@ -1,0 +1,4 @@
+'FastLaw.TM.Detect.shift_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Detect.model_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Detect.model_observes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Detect.central_growth' depends on axioms: [propext, Classical.choice, Quot.sound]

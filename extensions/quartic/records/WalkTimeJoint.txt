@@ -1,0 +1,18 @@
+FastLaw.TM.quartic_and_time :
+  ∃ q,
+    ∃ (hw : 1 < width q),
+      ∃ C,
+        0 < C ∧
+          FiniteGuard q ∧
+            ST.Hardware q ∧
+              (∀ (z : Bits), ∃ b, Quartic q hw z b C ∧ (b = true ↔ Accepts z)) ∧
+                (∀ (i : Case), Hom.answer i.A = true → Lower q hw i.bits (2 ^ List.length i.bits)) ∧
+                  (∀ (i : Case), 2 ≤ i.d → Hom.answer i.A = true → Lower q hw i.bits (2 ^ (288 * i.d ^ 8))) ∧
+                    (∀ (d : ℕ) (hd : 2 ≤ d),
+                        have z := (zeroCase d ⋯).bits;
+                        Lower q hw z (2 ^ (fourth z / 676))) ∧
+                      ∀ (a K d : ℕ) (hd : 0 < d),
+                        max a.size K ≤ d →
+                          have z := (zeroCase d hd).bits;
+                          Lower q hw z (a * (List.length z + 1) ^ K)
+'FastLaw.TM.quartic_and_time' depends on axioms: [propext, Classical.choice, Quot.sound]

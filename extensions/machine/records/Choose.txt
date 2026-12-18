@@ -1,0 +1,4 @@
+'FastLaw.TM.choose_step' depends on axioms: [propext]
+'FastLaw.TM.choose_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]

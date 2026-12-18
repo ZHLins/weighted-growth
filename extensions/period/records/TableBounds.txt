@@ -1,0 +1,25 @@
+def FastLaw.Bareiss.SafeTable : {d k a : ℕ} →
+  (Fin a → Hom.Mat ℚ d) → ℕ → ℕ → (Fin k → Hom.Mat ℚ d) → Hom.Mat ℚ d → Prop :=
+fun {d k a} A s m f X =>
+  (∀ (i : Fin (k + 1)), extend f X i ∈ Hom.short A (N d + 1)) ∧
+    ∀ (r : ℕ) (p : Fin r → Fin k),
+      Function.Injective p →
+        have G := fun u v => gramEntry u v m;
+        have F := extend (numerator ∘ f) (numerator X);
+        have t := stages G F r (Fin.castSucc ∘ p);
+        have B := 2 ^ (2 ^ (33 * d ^ 3) * (s + 1));
+        t.updates = r * (k + 1) ^ 2 ∧
+          t.view.divisor ≠ 0 ∧
+            t.view.divisor.natAbs ≤ B ∧
+              (∀ (i j : Fin (k + 1)), (t.view.entry i j).natAbs ≤ B) ∧
+                (r < k →
+                  ∀ (z : Fin k) (i j : Fin (k + 1)),
+                    t.view.divisor ∣ t.view.top z.castSucc i j ∧
+                      (t.view.top z.castSucc i j).natAbs ≤ 2 ^ (2 ^ (35 * d ^ 3) * (s + 1)) ∧
+                        ((t.advance z.castSucc).view.entry i j).natAbs ≤ B ∧
+                          (t.advance z.castSucc).view.entry i j * t.view.divisor = t.view.top z.castSucc i j)
+FastLaw.Bareiss.safe_table {d k a m s : ℕ} (A : Fin a → Hom.Mat ℚ d) (f : Fin k → Hom.Mat ℚ d) (X : Hom.Mat ℚ d)
+  (hd : 0 < d) (hb : ∀ (i : Fin a), InputBits (A i) s) (hk : k ≤ N d) (hm : m ≤ L d)
+  (hf : ∀ (i : Fin k), f i ∈ Hom.short A (N d + 1)) (hx : X ∈ Hom.short A (N d + 1))
+  (h : LinearIndependent ℚ fun i => Hom.lift m (f i)) : SafeTable A s m f X
+'FastLaw.Bareiss.safe_table' depends on axioms: [propext, Classical.choice, Quot.sound]

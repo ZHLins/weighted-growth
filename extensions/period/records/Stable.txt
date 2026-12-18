@@ -1,0 +1,12 @@
+FastLaw.stabilize {M : Type} {m : M → M → M} {d : ℕ} {e : M} {R : RankData m d} (S : Stable m e R) (n : ℕ) {x y : M}
+  (rx : R.rank x ≤ n) (ry : R.rank y ≤ n) :
+  ∃ p, m p p = p ∧ UnitAt m p (law m 1 0 n x y).1 ∧ UnitAt m p (law m 1 0 n x y).2
+FastLaw.rationalLaw {d s : ℕ} (A : Fin s → Mat ℚ d) (hd : 0 < d) (nf : NoFreePair (mm (mathField ℚ)) A)
+  (x y : Mat ℚ d) :
+  member (mm (mathField ℚ)) A x →
+    member (mm (mathField ℚ)) A y →
+      (make (mm (mathField ℚ)) d (ShortLaw.Q d - 1) x y).1 = (make (mm (mathField ℚ)) d (ShortLaw.Q d - 1) x y).2
+'FastLaw.keep' does not depend on any axioms
+'FastLaw.stabilize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.from_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.rationalLaw' depends on axioms: [propext, Classical.choice, Quot.sound]

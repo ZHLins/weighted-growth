@@ -1,0 +1,18 @@
+ShortLaw.Q (d : ℕ) : ℕ
+ShortLaw.Qpos (d : ℕ) : 0 < Q d
+ShortLaw.rationalLaw {s d : ℕ} (A : Fin s → Mat ℚ d) (hd : 0 < d) (nf : NoFreePair (mm (mathField ℚ)) A)
+  (x y : Mat ℚ d) :
+  member (mm (mathField ℚ)) A x →
+    member (mm (mathField ℚ)) A y →
+      (law (mm (mathField ℚ)) d (Q d - 1) d x y).1 = (law (mm (mathField ℚ)) d (Q d - 1) d x y).2
+'ShortLaw.Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.Qpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.orderDvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.Qdvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.QdvdM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.separateLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.groupSwaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.localSwaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.rationalLaw' depends on axioms: [propext, Classical.choice, Quot.sound]

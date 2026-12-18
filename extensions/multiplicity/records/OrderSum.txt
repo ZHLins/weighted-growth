@@ -1,0 +1,10 @@
+LawBound.length_by_order {d : ℕ} (hd : 2 ≤ d) {u v : List Bool} (law : Common ℚ d u v) (hne : u ≠ v) (T : Finset ℕ)
+  (weight : ℕ → ℕ) (ht : ∀ t ∈ T, 0 < t)
+  (hm :
+    ∀ (x y : List Bool),
+      Common ℚ d x y → ∀ t ∈ T, ∀ (z : ℂ), IsPrimitiveRoot z t → (X - C z) ^ weight t ∣ runs x - runs y) :
+  2 * ∑ t ∈ T, t.totient * weight t + 4 * (d - 1) ≤ u.length ∧ u.length = v.length
+'LawBound.sum_multiplicities_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.order_multiplicities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.count_by_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.length_by_order' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+'FastLaw.TM.F.zconst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.zeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.zneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.zadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.zsub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.zmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.zdiv' depends on axioms: [propext, Classical.choice, Quot.sound]

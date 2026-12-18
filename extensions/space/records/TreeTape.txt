@@ -1,0 +1,4 @@
+'FastLaw.TM.Search.Tree.width' does not depend on any axioms
+'FastLaw.TM.Search.bounded_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.Tree.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.Tree.exec' depends on axioms: [propext, Classical.choice, Quot.sound]

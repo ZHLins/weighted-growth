@@ -1,0 +1,8 @@
+'FastLaw.TM.Slim.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.triplet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.at_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.found' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.top_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.via' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.request_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.correct' depends on axioms: [propext, Classical.choice, Quot.sound]

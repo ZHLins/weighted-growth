@@ -1,0 +1,9 @@
+FastLaw.TM.F.ask {ι : Type} {b w s d a : ι → ℕ} {x : ι → Bits} {B : (i : ι) → List (Hom.Mat ℚ (d i))}
+  {X : (i : ι) → Hom.Mat ℚ (d i)} (hw : F b x fun i => un (w i)) (hm : F b x fun i => un (Hom.degree (d i)))
+  (lst : F b x fun i => vec (rcode (w i)) (B i)) (cand : F b x fun i => rcode (w i) (X i))
+  (A : (i : ι) → Fin (a i) → Hom.Mat ℚ (d i)) (hd : ∀ (i : ι), 0 < d i)
+  (hb : ∀ (i : ι) (j : Fin (a i)), InputBits (A i j) (s i)) (valid : ∀ (i : ι), Hom.Valid (A i) (B i, X i))
+  (large : ∀ (i : ι), Hom.width (d i) (s i) ≤ w i) : F b x fun i => [Hom.reject (Hom.degree (d i)) (B i) (X i)]
+'FastLaw.TM.F.includeLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.askVia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.ask' depends on axioms: [propext, Classical.choice, Quot.sound]

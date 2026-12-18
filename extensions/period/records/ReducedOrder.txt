@@ -1,0 +1,5 @@
+FastLaw.reduced_degree {E : Type} [Field E] [Algebra ℚ E] [Normal ℚ E] [IsAlgClosed E] {P : ℚ[X]} {x y : E} {n : ℕ}
+  (hp : Irreducible P) (red : ReducedSupport P) (hx : (aeval x) P = 0) (hy : (aeval y) P = 0) (hn : 0 < n)
+  (hz : IsPrimitiveRoot (x / y) n) : n.totient ∣ P.natDegree
+'FastLaw.reduced_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.reduced_degree' depends on axioms: [propext, Classical.choice, Quot.sound]

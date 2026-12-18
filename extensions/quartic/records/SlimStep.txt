@@ -1,0 +1,2 @@
+'FastLaw.TM.Slim.initial_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.inner_step' depends on axioms: [propext, Classical.choice, Quot.sound]

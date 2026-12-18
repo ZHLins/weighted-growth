@@ -1,0 +1,8 @@
+FastLaw.rationalFinal {s d : ℕ} (A : Fin s → Mat ℚ d) (hd : 0 < d) (nf : NoFreePair (mm (mathField ℚ)) A)
+  (x y : Mat ℚ d) :
+  member (mm (mathField ℚ)) A x →
+    member (mm (mathField ℚ)) A y →
+      (pairLaw (mm (mathField ℚ)) d (B d - 1) x y).1 = (pairLaw (mm (mathField ℚ)) d (B d - 1) x y).2
+'FastLaw.groupSwaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.localSwaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.rationalFinal' depends on axioms: [propext, Classical.choice, Quot.sound]

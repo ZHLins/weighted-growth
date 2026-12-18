@@ -1,0 +1,6 @@
+'FastLaw.TM.V.binaryZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.binaryAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.binaryLess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.binaryEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.binaryIsZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.binarySub' depends on axioms: [propext, Classical.choice, Quot.sound]

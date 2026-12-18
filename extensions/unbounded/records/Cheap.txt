@@ -1,0 +1,2 @@
+'FCGrowth.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCGrowth.lowBound' depends on axioms: [propext, Classical.choice, Quot.sound]

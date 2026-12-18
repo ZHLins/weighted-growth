@@ -1,0 +1,7 @@
+'FastLaw.TM.Slim.count_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.power_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.fits_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.sized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.read_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.makeKey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.makeJoin' depends on axioms: [propext, Classical.choice, Quot.sound]

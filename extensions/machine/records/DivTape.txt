@@ -1,0 +1,5 @@
+'FastLaw.TM.Div.shift_value' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.Div.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Div.stepPass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Div.blankPass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Div.pass' depends on axioms: [propext, Classical.choice, Quot.sound]

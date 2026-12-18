@@ -1,0 +1,1167 @@
+{
+  "roots": {
+    "FastLaw.TM.Case.full_time": {
+      "declarations": 3224,
+      "required": {
+        "FastLaw.TM.Case.fast_machine": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine"
+        ],
+        "FastLaw.TM.Case.compile_bits": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.compile_bits"
+        ],
+        "FastLaw.TM.Case.raw_of_bits": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.compile_bits",
+          "FastLaw.TM.Case.raw_of_bits"
+        ],
+        "FastLaw.TM.Case.decide_bits": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits"
+        ],
+        "FastLaw.TM.Case.construct_basis": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis"
+        ],
+        "FastLaw.TM.Case.read_seeds": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.read_seeds"
+        ],
+        "FastLaw.TM.Case.input_matrices": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.read_seeds",
+          "FastLaw.TM.Case.input_matrices"
+        ],
+        "FastLaw.TM.Case.selection": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection"
+        ],
+        "FastLaw.TM.Case.fit_track": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.Case.fit_track"
+        ],
+        "FastLaw.TM.Case.tick": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.Case.tick"
+        ],
+        "FastLaw.TM.Case.process": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.Case.tick",
+          "FastLaw.TM.Case.process"
+        ],
+        "FastLaw.TM.Case.offspring": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.Case.tick",
+          "FastLaw.TM.Case.process",
+          "FastLaw.TM.Case.offspring"
+        ],
+        "FastLaw.TM.Case.mult_ok": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.Case.tick",
+          "FastLaw.TM.Case.process",
+          "FastLaw.TM.Case.offspring",
+          "FastLaw.TM.Case.mult_ok"
+        ],
+        "FastLaw.TM.Case.finish": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.finish"
+        ],
+        "FastLaw.TM.Case.Janswer": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.finish",
+          "FastLaw.TM.Case.finishVia",
+          "FastLaw.TM.Case.Janswer"
+        ],
+        "FastLaw.TM.Case.Jshort": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.finish",
+          "FastLaw.TM.F.testPair",
+          "FastLaw.TM.Case.Jshort"
+        ],
+        "FastLaw.TM.Case.Jwide": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.finish",
+          "FastLaw.TM.F.testPair",
+          "FastLaw.TM.Case.Jwide"
+        ],
+        "FastLaw.TM.Case.Jbits": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.Case.tick",
+          "FastLaw.TM.Case.process",
+          "FastLaw.TM.Case.Jbits"
+        ],
+        "FastLaw.TM.Case.prec": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.finish",
+          "FastLaw.TM.F.testPair",
+          "FastLaw.TM.Case.prec"
+        ],
+        "FastLaw.TM.Case.amount": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.Case.fuelProgram",
+          "FastLaw.TM.Case.amount"
+        ],
+        "FastLaw.TM.Case.law": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.finish",
+          "FastLaw.TM.F.testPair",
+          "FastLaw.TM.Case.law"
+        ],
+        "FastLaw.TM.Case.cap": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.Case.fit_track",
+          "FastLaw.TM.Case.cap"
+        ],
+        "FastLaw.TM.F.ask": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.Case.tick",
+          "FastLaw.TM.Case.process",
+          "FastLaw.TM.F.ask"
+        ],
+        "FastLaw.TM.F.tableReject": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.Case.tick",
+          "FastLaw.TM.Case.process",
+          "FastLaw.TM.F.ask",
+          "FastLaw.TM.F.askVia",
+          "FastLaw.TM.F.tableReject"
+        ],
+        "FastLaw.TM.F.tableStep": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.Case.tick",
+          "FastLaw.TM.Case.process",
+          "FastLaw.TM.F.ask",
+          "FastLaw.TM.F.askVia",
+          "FastLaw.TM.F.tableReject",
+          "FastLaw.TM.F.tableAnswer",
+          "FastLaw.TM.F.tableState",
+          "FastLaw.TM.F.tableStep"
+        ],
+        "FastLaw.TM.F.nextCell": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.Case.tick",
+          "FastLaw.TM.Case.process",
+          "FastLaw.TM.F.ask",
+          "FastLaw.TM.F.askVia",
+          "FastLaw.TM.F.tableReject",
+          "FastLaw.TM.F.tableAnswer",
+          "FastLaw.TM.F.tableState",
+          "FastLaw.TM.F.tableStep",
+          "FastLaw.TM.F.nextCell"
+        ],
+        "FastLaw.TM.F.gramPower": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.Case.tick",
+          "FastLaw.TM.Case.process",
+          "FastLaw.TM.F.ask",
+          "FastLaw.TM.F.gramPower"
+        ],
+        "FastLaw.TM.F.testPair": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.finish",
+          "FastLaw.TM.F.testPair"
+        ],
+        "FastLaw.TM.F.evalWord": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.finish",
+          "FastLaw.TM.F.testPair",
+          "FastLaw.TM.F.evalWord"
+        ],
+        "FastLaw.TM.F.mmul": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.finish",
+          "FastLaw.TM.F.testPair",
+          "FastLaw.TM.F.evalWord",
+          "FastLaw.TM.F.mmul"
+        ],
+        "FastLaw.TM.F.allPairs": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.finish",
+          "FastLaw.TM.Case.finishVia",
+          "FastLaw.TM.F.allPairs"
+        ],
+        "FastLaw.TM.F.zdiv": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.Case.tick",
+          "FastLaw.TM.Case.process",
+          "FastLaw.TM.F.ask",
+          "FastLaw.TM.F.askVia",
+          "FastLaw.TM.F.tableReject",
+          "FastLaw.TM.F.tableAnswer",
+          "FastLaw.TM.F.tableState",
+          "FastLaw.TM.F.tableStep",
+          "FastLaw.TM.F.nextCell",
+          "FastLaw.TM.F.zdiv"
+        ],
+        "FastLaw.TM.F.binaryProd": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.finish",
+          "FastLaw.TM.F.testPair",
+          "FastLaw.TM.F.evalWord",
+          "FastLaw.TM.F.mmul",
+          "FastLaw.TM.F.zmul",
+          "FastLaw.TM.F.binaryProd"
+        ],
+        "FastLaw.TM.F.binaryDiv": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.read_seeds",
+          "FastLaw.TM.Case.input_matrices",
+          "FastLaw.TM.Case.input_matrices_width",
+          "FastLaw.TM.Case.readMatrix",
+          "FastLaw.TM.F.binaryDiv"
+        ],
+        "FastLaw.TM.F.period": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.finish",
+          "FastLaw.TM.F.testPair",
+          "FastLaw.TM.Case.law",
+          "FastLaw.TM.Case.period",
+          "FastLaw.TM.F.period"
+        ],
+        "FastLaw.TM.F.capacity": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.Case.fit_track",
+          "FastLaw.TM.Case.cap",
+          "FastLaw.TM.F.capacity"
+        ],
+        "FastLaw.TM.F.scan": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.F.scan"
+        ],
+        "FastLaw.TM.cycle_pass": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.F.scan",
+          "FastLaw.TM.F.iter",
+          "FastLaw.TM.run_cycle",
+          "FastLaw.TM.cycle_pass"
+        ],
+        "FastLaw.TM.track_good": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.track_good"
+        ],
+        "FastLaw.TM.track_basis": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.track_basis"
+        ],
+        "FastLaw.TM.matrix_devices": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.compile_bits",
+          "FastLaw.TM.Case.compile_raw",
+          "FastLaw.TM.matrix_devices"
+        ],
+        "FastLaw.TM.simulation_time": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.compile_bits",
+          "FastLaw.TM.Case.compile_raw",
+          "FastLaw.TM.matrix_devices",
+          "FastLaw.TM.parameter_observe",
+          "FastLaw.TM.observe",
+          "FastLaw.TM.simulation_time"
+        ],
+        "WG.Multi.simulate": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.compile_bits",
+          "FastLaw.TM.Case.compile_raw",
+          "FastLaw.TM.matrix_devices",
+          "FastLaw.TM.parameter_observe",
+          "FastLaw.TM.observe",
+          "WG.Multi.simulate"
+        ],
+        "WG.Single.binary": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.compile_bits",
+          "FastLaw.TM.Case.compile_raw",
+          "FastLaw.TM.matrix_devices",
+          "FastLaw.TM.parameter_observe",
+          "FastLaw.TM.observe",
+          "WG.Single.binary"
+        ],
+        "FastLaw.Hom.homogeneous": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.compile_bits",
+          "FastLaw.TM.Case.compile_raw",
+          "FastLaw.TM.matrix_devices",
+          "FastLaw.Hom.homogeneous"
+        ],
+        "FastLaw.Hom.answer_equiv": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.compile_bits",
+          "FastLaw.TM.Case.compile_raw",
+          "FastLaw.TM.matrix_devices",
+          "FastLaw.Hom.answer_equiv"
+        ],
+        "FastLaw.Bareiss.safe_table": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.Case.tick",
+          "FastLaw.TM.Case.process",
+          "FastLaw.TM.F.ask",
+          "FastLaw.TM.F.askVia",
+          "FastLaw.Bareiss.safe_table"
+        ],
+        "FastLaw.eval_safe": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.finish",
+          "FastLaw.TM.F.testPair",
+          "FastLaw.eval_safe"
+        ],
+        "FastLaw.pair_scale_iff": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.finish",
+          "FastLaw.TM.Case.finishVia",
+          "FastLaw.TM.Case.Janswer",
+          "FastLaw.TM.inherits",
+          "FastLaw.pair_scale_iff"
+        ],
+        "WG.Public.matrix": [
+          "FastLaw.TM.Case.full_time",
+          "FastLaw.TM.Case.fast_machine",
+          "FastLaw.TM.Case.compile_bits",
+          "FastLaw.TM.Case.compile_raw",
+          "FastLaw.TM.matrix_devices",
+          "FastLaw.Hom.homogeneous",
+          "FastLaw.testGrowth",
+          "WG.Public.matrix"
+        ]
+      }
+    },
+    "FastLaw.TM.Case.decide_bits": {
+      "declarations": 1210,
+      "required": {
+        "FastLaw.TM.Case.finish": [
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.finish"
+        ],
+        "FastLaw.TM.Case.selection": [
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection"
+        ],
+        "FastLaw.TM.Case.input_matrices": [
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.read_seeds",
+          "FastLaw.TM.Case.input_matrices"
+        ],
+        "FastLaw.TM.F.testPair": [
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.finish",
+          "FastLaw.TM.F.testPair"
+        ],
+        "FastLaw.TM.F.ask": [
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.Case.tick",
+          "FastLaw.TM.Case.process",
+          "FastLaw.TM.F.ask"
+        ],
+        "FastLaw.TM.F.scan": [
+          "FastLaw.TM.Case.decide_bits",
+          "FastLaw.TM.Case.construct_basis",
+          "FastLaw.TM.Case.selection",
+          "FastLaw.TM.F.scan"
+        ]
+      }
+    },
+    "FastLaw.Hom.total_bound": {
+      "declarations": 2355,
+      "required": {
+        "FastLaw.Hom.homogeneous": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.Hom.homogeneous"
+        ],
+        "FastLaw.canonical_bits": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.canonical_bits"
+        ],
+        "FastLaw.Hom.execute_eq": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.Hom.execute_eq"
+        ],
+        "FastLaw.Hom.every_table": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.Hom.every_table"
+        ],
+        "FastLaw.Hom.every_pair": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.Hom.every_pair"
+        ],
+        "FastLaw.Hom.every_input": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.Hom.every_input"
+        ],
+        "FastLaw.Hom.queue_bound": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.Hom.queue_bound"
+        ],
+        "FastLaw.Hom.bit_bound": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.Hom.bit_bound"
+        ],
+        "FastLaw.Hom.table_work": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.Hom.table_work"
+        ],
+        "FastLaw.Setup.setup_spec": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.Setup.setup_spec"
+        ],
+        "FastLaw.Setup.rounds": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.Setup.rounds"
+        ],
+        "FastLaw.Binary.multiply_correct": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.Hom.arithmetic",
+          "FastLaw.Binary.multiply_correct"
+        ],
+        "FastLaw.Division.gcdBits_spec": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.Hom.arithmetic",
+          "FastLaw.Division.gcdBits_spec"
+        ],
+        "FastLaw.Division.divBits_spec": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.Hom.arithmetic",
+          "FastLaw.Division.divBits_spec"
+        ],
+        "FastLaw.Bareiss.safe_table": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.Hom.every_table",
+          "FastLaw.Bareiss.safe_table"
+        ],
+        "FastLaw.gram_det_sym_iff": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.Hom.every_table",
+          "FastLaw.Bareiss.safe_table",
+          "FastLaw.Bareiss.reword_step",
+          "FastLaw.gramInt_det_iff",
+          "FastLaw.gram_det_sym_iff"
+        ],
+        "FastLaw.Bareiss.condensation": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.Hom.every_table",
+          "FastLaw.Bareiss.safe_table",
+          "FastLaw.Bareiss.reword_table",
+          "FastLaw.Bareiss.invariant",
+          "FastLaw.Bareiss.condensation"
+        ],
+        "FastLaw.Bareiss.table_verdict": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.Hom.homogeneous",
+          "FastLaw.Hom.basis_spec",
+          "FastLaw.Hom.reject_iff",
+          "FastLaw.Bareiss.table_verdict"
+        ],
+        "FastLaw.Hom.lower_degree": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.Hom.homogeneous",
+          "FastLaw.Hom.answer_equiv",
+          "FastLaw.Hom.all_pairs",
+          "FastLaw.Hom.one_variable",
+          "FastLaw.Hom.lower_degree"
+        ],
+        "FastLaw.pair_bidegree": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.Hom.every_pair",
+          "FastLaw.basis_integer_test",
+          "FastLaw.integerPairTest_iff",
+          "FastLaw.pair_bidegree"
+        ],
+        "WG.Public.matrix": [
+          "FastLaw.Hom.total_bound",
+          "FastLaw.Hom.homogeneous",
+          "FastLaw.testGrowth",
+          "WG.Public.matrix"
+        ]
+      }
+    },
+    "FastLaw.Hom.homogeneous": {
+      "declarations": 1965,
+      "required": {
+        "FastLaw.Hom.selected": [
+          "FastLaw.Hom.homogeneous",
+          "FastLaw.Hom.basis_spec",
+          "FastLaw.Hom.selected"
+        ],
+        "FastLaw.Hom.all_pairs": [
+          "FastLaw.Hom.homogeneous",
+          "FastLaw.Hom.answer_equiv",
+          "FastLaw.Hom.all_pairs"
+        ],
+        "FastLaw.Hom.clear_independent": [
+          "FastLaw.Hom.homogeneous",
+          "FastLaw.Hom.basis_spec",
+          "FastLaw.Hom.reject_iff",
+          "FastLaw.Hom.clear_independent"
+        ],
+        "FastLaw.Hom.push_iff": [
+          "FastLaw.Hom.homogeneous",
+          "FastLaw.Hom.basis_spec",
+          "FastLaw.Hom.reject_iff",
+          "FastLaw.Hom.push_iff"
+        ],
+        "FastLaw.Bareiss.table_verdict": [
+          "FastLaw.Hom.homogeneous",
+          "FastLaw.Hom.basis_spec",
+          "FastLaw.Hom.reject_iff",
+          "FastLaw.Bareiss.table_verdict"
+        ],
+        "FastLaw.rationalFinal": [
+          "FastLaw.Hom.homogeneous",
+          "FastLaw.testFree",
+          "FastLaw.fixed_iff",
+          "FastLaw.rationalFinal"
+        ]
+      }
+    },
+    "FastLaw.Bareiss.safe_table": {
+      "declarations": 172,
+      "required": {
+        "FastLaw.Bareiss.reword_table": [
+          "FastLaw.Bareiss.safe_table",
+          "FastLaw.Bareiss.reword_table"
+        ],
+        "FastLaw.Bareiss.reword_step": [
+          "FastLaw.Bareiss.safe_table",
+          "FastLaw.Bareiss.reword_step"
+        ],
+        "FastLaw.reword_gram_minor_height": [
+          "FastLaw.Bareiss.safe_table",
+          "FastLaw.Bareiss.reword_table",
+          "FastLaw.Bareiss.reword_minor",
+          "FastLaw.reword_gram_minor_height"
+        ]
+      }
+    },
+    "FastLaw.Hom.directions_independent": {
+      "declarations": 24,
+      "required": {}
+    },
+    "FastLaw.pair_scale_iff": {
+      "declarations": 42,
+      "required": {}
+    },
+    "FastLaw.Bareiss.exact_division": {
+      "declarations": 25,
+      "required": {
+        "FastLaw.Bareiss.condensation": [
+          "FastLaw.Bareiss.exact_division",
+          "FastLaw.Bareiss.exact_numerator",
+          "FastLaw.Bareiss.condensation"
+        ]
+      }
+    },
+    "FastLaw.theoremC": {
+      "declarations": 1761,
+      "required": {
+        "FastLaw.rationalFinal": [
+          "FastLaw.theoremC",
+          "FastLaw.fixed_iff",
+          "FastLaw.rationalFinal"
+        ],
+        "FastLaw.quad_stabilize": [
+          "FastLaw.theoremC",
+          "FastLaw.fixed_iff",
+          "FastLaw.rationalFinal",
+          "FastLaw.general",
+          "FastLaw.quad_from_local",
+          "FastLaw.quad_stabilize"
+        ],
+        "FastLaw.period_B": [
+          "FastLaw.theoremC",
+          "FastLaw.fixed_iff",
+          "FastLaw.rationalFinal",
+          "FastLaw.localSwaps",
+          "FastLaw.groupSwaps",
+          "FastLaw.period_B"
+        ],
+        "FastLaw.testGrowth": [
+          "FastLaw.theoremC",
+          "FastLaw.testGrowth"
+        ],
+        "WG.Public.matrix": [
+          "FastLaw.theoremC",
+          "FastLaw.testGrowth",
+          "WG.Public.matrix"
+        ],
+        "FastLaw.pair_spec": [
+          "FastLaw.theoremC",
+          "FastLaw.pair_spec"
+        ],
+        "FastLaw.verdict_iff": [
+          "FastLaw.theoremC",
+          "FastLaw.verdict_iff"
+        ]
+      }
+    },
+    "FastLaw.period_exact": {
+      "declarations": 84,
+      "required": {
+        "FastLaw.primeOrbit_bound": [
+          "FastLaw.period_exact",
+          "FastLaw.period_iff",
+          "FastLaw.period_via",
+          "FastLaw.primeOrbit_bound"
+        ],
+        "FastLaw.binary_degree": [
+          "FastLaw.period_exact",
+          "FastLaw.binary_degree"
+        ],
+        "FastLaw.necessary": [
+          "FastLaw.period_exact",
+          "FastLaw.period_iff",
+          "FastLaw.necessary"
+        ],
+        "FastLaw.realize_monic": [
+          "FastLaw.period_exact",
+          "FastLaw.period_iff",
+          "FastLaw.necessary",
+          "FastLaw.ratio_test",
+          "FastLaw.period_on_roots",
+          "FastLaw.realize_monic"
+        ],
+        "FastLaw.commute_hit": [
+          "FastLaw.period_exact",
+          "FastLaw.binary_degree",
+          "FastLaw.binary_orbits",
+          "FastLaw.commute_hit"
+        ]
+      }
+    },
+    "FastLaw.shortest": {
+      "declarations": 1979,
+      "required": {
+        "FastLaw.L_tight": [
+          "FastLaw.shortest",
+          "FastLaw.L_tight"
+        ],
+        "FastLaw.B_tight": [
+          "FastLaw.shortest",
+          "FastLaw.L_tight",
+          "FastLaw.B_tight"
+        ],
+        "LawBound.charZero_length": [
+          "FastLaw.shortest",
+          "LawBound.charZero_length"
+        ],
+        "LawBound.quartic_dimension": [
+          "FastLaw.shortest",
+          "LawBound.quartic_dimension"
+        ],
+        "FastLaw.rationalFinal": [
+          "FastLaw.shortest",
+          "FastLaw.common",
+          "FastLaw.fixed_iff",
+          "FastLaw.rationalFinal"
+        ]
+      }
+    },
+    "FastLaw.budgets": {
+      "declarations": 1832,
+      "required": {
+        "FastLaw.price_upper": [
+          "FastLaw.budgets",
+          "FastLaw.price_upper"
+        ],
+        "FastLaw.N_tight": [
+          "FastLaw.budgets",
+          "FastLaw.N_tight"
+        ],
+        "FastLaw.counts": [
+          "FastLaw.budgets",
+          "FastLaw.counts"
+        ],
+        "FastLaw.testGrowth": [
+          "FastLaw.budgets",
+          "FastLaw.testGrowth"
+        ]
+      }
+    },
+    "FastLaw.N_lower": {
+      "declarations": 19,
+      "required": {
+        "FastLaw.B_lower": [
+          "FastLaw.N_lower",
+          "FastLaw.L_lower",
+          "FastLaw.B_lower"
+        ]
+      }
+    },
+    "FastLaw.least_order_degree": {
+      "declarations": 19,
+      "required": {
+        "FastLaw.nested_orbits": [
+          "FastLaw.least_order_degree",
+          "FastLaw.minimal_orbit",
+          "FastLaw.nested_orbits"
+        ],
+        "FastLaw.minimal_split": [
+          "FastLaw.least_order_degree",
+          "FastLaw.minimal_orbit",
+          "FastLaw.minimal_split"
+        ]
+      }
+    },
+    "FastLaw.reduced_degree": {
+      "declarations": 21,
+      "required": {
+        "FastLaw.cyclotomic_shift": [
+          "FastLaw.reduced_degree",
+          "FastLaw.reduced_fix",
+          "FastLaw.cyclotomic_shift"
+        ],
+        "FastLaw.scaling_support": [
+          "FastLaw.reduced_degree",
+          "FastLaw.reduced_fix",
+          "FastLaw.scaling_support"
+        ],
+        "FastLaw.period_dvd_orbit": [
+          "FastLaw.reduced_degree",
+          "FastLaw.period_dvd_orbit"
+        ]
+      }
+    },
+    "FastLaw.gram_minor_height": {
+      "declarations": 80,
+      "required": {
+        "FastLaw.gram_entry_height": [
+          "FastLaw.gram_minor_height",
+          "FastLaw.gram_entry_height"
+        ],
+        "FastLaw.minor_height": [
+          "FastLaw.gram_minor_height",
+          "FastLaw.minor_height"
+        ],
+        "FastLaw.gram_width": [
+          "FastLaw.gram_minor_height",
+          "FastLaw.gram_width"
+        ],
+        "WG.Height.word": [
+          "FastLaw.gram_minor_height",
+          "FastLaw.integer_word_height",
+          "WG.Height.word"
+        ]
+      }
+    },
+    "FastLaw.bareiss_numerator_height": {
+      "declarations": 3,
+      "required": {}
+    },
+    "InfiniteGrowth.characterization": {
+      "declarations": 1644,
+      "required": {
+        "InfiniteGrowth.every_space": [
+          "InfiniteGrowth.characterization",
+          "InfiniteGrowth.finite_of_restricted",
+          "InfiniteGrowth.every_space"
+        ],
+        "WG.Public.matrix": [
+          "InfiniteGrowth.characterization",
+          "InfiniteGrowth.finite_alternative",
+          "InfiniteGrowth.by_embedding",
+          "WG.Public.matrix"
+        ],
+        "InfiniteGrowth.finite_alternative": [
+          "InfiniteGrowth.characterization",
+          "InfiniteGrowth.finite_alternative"
+        ],
+        "InfiniteGrowth.binary_growth": [
+          "InfiniteGrowth.characterization",
+          "InfiniteGrowth.finite_of_restricted",
+          "InfiniteGrowth.every_space",
+          "InfiniteGrowth.binary_growth"
+        ],
+        "InfiniteGrowth.binary_split": [
+          "InfiniteGrowth.characterization",
+          "InfiniteGrowth.finite_of_restricted",
+          "InfiniteGrowth.every_space",
+          "InfiniteGrowth.binary_split"
+        ]
+      }
+    },
+    "InfiniteGrowth.every_space": {
+      "declarations": 107,
+      "required": {
+        "InfiniteGrowth.binary_local": [
+          "InfiniteGrowth.every_space",
+          "InfiniteGrowth.binary_local"
+        ],
+        "InfiniteGrowth.binary_fourth_ne": [
+          "InfiniteGrowth.every_space",
+          "InfiniteGrowth.binary_fourth_ne"
+        ],
+        "InfiniteGrowth.extend_ball": [
+          "InfiniteGrowth.every_space",
+          "InfiniteGrowth.extend_ball"
+        ]
+      }
+    },
+    "ShortLaw.shortest": {
+      "declarations": 1889,
+      "required": {
+        "ShortLaw.common": [
+          "ShortLaw.shortest",
+          "ShortLaw.common"
+        ],
+        "ShortLaw.length_upper": [
+          "ShortLaw.shortest",
+          "ShortLaw.length_upper"
+        ],
+        "ShortLaw.Qupper_sharp": [
+          "ShortLaw.shortest",
+          "ShortLaw.length_upper",
+          "ShortLaw.Qupper_sharp"
+        ],
+        "LawBound.charZero_length": [
+          "ShortLaw.shortest",
+          "LawBound.charZero_length"
+        ],
+        "LawBound.quartic_dimension": [
+          "ShortLaw.shortest",
+          "LawBound.quartic_dimension"
+        ],
+        "ShortLaw.rationalLaw": [
+          "ShortLaw.shortest",
+          "ShortLaw.common",
+          "ShortLaw.fixed_iff",
+          "ShortLaw.rationalLaw"
+        ]
+      }
+    },
+    "ShortLaw.theoremC": {
+      "declarations": 1679,
+      "required": {
+        "ShortLaw.rationalLaw": [
+          "ShortLaw.theoremC",
+          "ShortLaw.fixed_iff",
+          "ShortLaw.rationalLaw"
+        ],
+        "ShortLaw.testGrowth": [
+          "ShortLaw.theoremC",
+          "ShortLaw.testGrowth"
+        ],
+        "WG.Public.matrix": [
+          "ShortLaw.theoremC",
+          "ShortLaw.testGrowth",
+          "WG.Public.matrix"
+        ]
+      }
+    },
+    "ShortLaw.unbounded": {
+      "declarations": 1589,
+      "required": {
+        "ShortLaw.path_bound": [
+          "ShortLaw.unbounded",
+          "ShortLaw.path_bound"
+        ],
+        "ShortLaw.Path.read": [
+          "ShortLaw.unbounded",
+          "ShortLaw.path_bound",
+          "ShortLaw.short_unique",
+          "ShortLaw.Path.unique",
+          "ShortLaw.Path.read"
+        ]
+      }
+    },
+    "ShortLaw.local_matrix": {
+      "declarations": 1559,
+      "required": {
+        "WG.Public.matrix": [
+          "ShortLaw.local_matrix",
+          "WG.Public.matrix"
+        ]
+      }
+    },
+    "ShortLaw.local_rational": {
+      "declarations": 1622,
+      "required": {
+        "ShortLaw.common": [
+          "ShortLaw.local_rational",
+          "ShortLaw.common"
+        ],
+        "ShortLaw.local_matrix": [
+          "ShortLaw.local_rational",
+          "ShortLaw.local_matrix"
+        ]
+      }
+    },
+    "InfiniteGrowth.binary_counterexample": {
+      "declarations": 93,
+      "required": {
+        "InfiniteGrowth.many": [
+          "InfiniteGrowth.binary_counterexample",
+          "InfiniteGrowth.binary_growth",
+          "InfiniteGrowth.binary_many",
+          "InfiniteGrowth.many"
+        ],
+        "InfiniteGrowth.binary_local": [
+          "InfiniteGrowth.binary_counterexample",
+          "InfiniteGrowth.binary_local"
+        ],
+        "InfiniteGrowth.binary_fifth": [
+          "InfiniteGrowth.binary_counterexample",
+          "InfiniteGrowth.binary_fifth"
+        ],
+        "InfiniteGrowth.binary_growth": [
+          "InfiniteGrowth.binary_counterexample",
+          "InfiniteGrowth.binary_growth"
+        ]
+      }
+    },
+    "InfiniteGrowth.counterexample": {
+      "declarations": 67,
+      "required": {
+        "InfiniteGrowth.many": [
+          "InfiniteGrowth.counterexample",
+          "InfiniteGrowth.local_growth",
+          "InfiniteGrowth.many"
+        ],
+        "InfiniteGrowth.locally_zero": [
+          "InfiniteGrowth.counterexample",
+          "InfiniteGrowth.locally_zero"
+        ],
+        "InfiniteGrowth.local_growth": [
+          "InfiniteGrowth.counterexample",
+          "InfiniteGrowth.local_growth"
+        ]
+      }
+    },
+    "FCGrowth.large_of_generated": {
+      "declarations": 458,
+      "required": {
+        "FCGrowth.collect": [
+          "FCGrowth.large_of_generated",
+          "FCGrowth.equality",
+          "FCGrowth.upper",
+          "FCGrowth.collect"
+        ],
+        "FCGrowth.finite_part": [
+          "FCGrowth.large_of_generated",
+          "FCGrowth.equality",
+          "FCGrowth.upper",
+          "FCGrowth.finite_part"
+        ],
+        "WG.Rate.expensive": [
+          "FCGrowth.large_of_generated",
+          "FCGrowth.equality",
+          "FCGrowth.upper",
+          "WG.Rate.expensive"
+        ],
+        "WG.Rate.compare": [
+          "FCGrowth.large_of_generated",
+          "FCGrowth.equality",
+          "FCGrowth.upper",
+          "WG.Rate.compare"
+        ]
+      }
+    },
+    "Lamp.boundary": {
+      "declarations": 82,
+      "required": {
+        "Lamp.local_finite": [
+          "Lamp.boundary",
+          "Lamp.local_finite"
+        ],
+        "Lamp.fast": [
+          "Lamp.boundary",
+          "Lamp.fast"
+        ],
+        "Lamp.products_lower": [
+          "Lamp.boundary",
+          "Lamp.log_rate",
+          "Lamp.products_lower"
+        ]
+      }
+    },
+    "Lamp.products_all": {
+      "declarations": 80,
+      "required": {
+        "Lamp.prefix_table": [
+          "Lamp.products_all",
+          "Lamp.prefix_table"
+        ],
+        "Lamp.partial_cross": [
+          "Lamp.products_all",
+          "Lamp.prefix_table",
+          "Lamp.partial_cross"
+        ]
+      }
+    },
+    "Lamp.exponent_four": {
+      "declarations": 30,
+      "required": {
+        "Lamp.order_four": [
+          "Lamp.exponent_four",
+          "Lamp.order_four"
+        ]
+      }
+    },
+    "Lamp.generated_not_fc": {
+      "declarations": 28,
+      "required": {}
+    },
+    "WG.Public.matrix": {
+      "declarations": 1516,
+      "required": {}
+    },
+    "WG.Uniform.theoremC": {
+      "declarations": 1687,
+      "required": {}
+    },
+    "WG.Rate.rateEquality": {
+      "declarations": 439,
+      "required": {}
+    }
+  },
+  "absent": [
+    "WG.Short.certificate",
+    "WG.Short.lower",
+    "WG.Eight.optimal",
+    "LawBound.tower2",
+    "LawBound.tower3",
+    "LawBound.tower4",
+    "LawBound.tower5",
+    "LawBound.tower6",
+    "LawBound.tower10"
+  ],
+  "absent_from_machine": [
+    "WG.EndToEnd.full_time",
+    "WG.Valid.allStrings",
+    "FastLaw.Hom.total_bound",
+    "FastLaw.budgets"
+  ],
+  "edge_count": 54446
+}

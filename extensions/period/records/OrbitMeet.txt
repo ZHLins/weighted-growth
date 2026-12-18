@@ -1,0 +1,9 @@
+FastLaw.meet_bound {q : ℕ} [NeZero q] {E : Type} [Field E] [Algebra ℚ E] {x y : E} (hz : IsPrimitiveRoot (x / y) q)
+  (f : (orb y).Finite) :
+  have χ := IsPrimitiveRoot.autToPow ℚ hz;
+  Nat.card ↥(fixImage χ x ⊓ fixImage χ y) ≤ (fiber χ y).ncard
+FastLaw.fiber_equal {q : ℕ} [NeZero q] {E : Type} [Field E] [Algebra ℚ E] {x y : E} (hz : IsPrimitiveRoot (x / y) q) :
+  have χ := IsPrimitiveRoot.autToPow ℚ hz;
+  (fiber χ x).ncard = (fiber χ y).ncard
+'FastLaw.meet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.fiber_equal' depends on axioms: [propext, Classical.choice, Quot.sound]

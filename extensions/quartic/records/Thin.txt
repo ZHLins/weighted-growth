@@ -1,0 +1,4 @@
+'FastLaw.TM.Case.thin_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.frame_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.big_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.stack_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'FastLaw.TM.Add.scanPass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Add.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Add.length' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.Add.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Add.value_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Add.value_mod' depends on axioms: [propext, Classical.choice, Quot.sound]

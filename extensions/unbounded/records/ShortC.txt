@@ -1,0 +1,13 @@
+ShortLaw.TheoremC : Prop
+ShortLaw.common (d : ℕ) (hd : 0 < d) : Constants.Common ℚ d (pair d).1 (pair d).2
+'ShortLaw.pairInfo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.verdict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.testGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.testFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.bothChecks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.basisBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]

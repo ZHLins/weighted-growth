@@ -1,0 +1,5 @@
+InfiniteGrowth.Good.factor {a x b : List (Fin 4)} (h : Good (a ++ x ++ b)) : Good x
+'InfiniteGrowth.good_nil' depends on axioms: [propext]
+'InfiniteGrowth.Good.left' depends on axioms: [propext]
+'InfiniteGrowth.Good.right' depends on axioms: [propext]
+'InfiniteGrowth.Good.factor' depends on axioms: [propext]

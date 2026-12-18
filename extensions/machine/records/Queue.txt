@@ -1,0 +1,4 @@
+'FastLaw.TM.track_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.track_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Good.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.fit_track' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+ShortLaw.Qupper_sharp (d : ℕ) : Q d ≤ 2 ^ (4 * (d * (d - 1)))
+ShortLaw.Qupper (d : ℕ) : Q d ≤ 2 ^ (4 * (2 * (d * (d - 1))))
+'ShortLaw.choose_half_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.carry_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.extend_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.small_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.Qupper_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.Qupper' depends on axioms: [propext, Classical.choice, Quot.sound]

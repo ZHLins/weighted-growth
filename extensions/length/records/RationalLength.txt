@@ -1,0 +1,14 @@
+LawBound.rational_length.{u_1} {ι : Type u_1} {d : ℕ} {u v : List ι} (hd : 2 ≤ d) (law : Common ℚ d u v) (hne : u ≠ v) :
+  2 * ∑ t ∈ orders d, t.totient + 4 * (d - 1) ≤ u.length ∧ u.length = v.length
+LawBound.length10.{u_1} {ι : Type u_1} {u v : List ι} (law : Common ℚ 10 u v) (hne : u ≠ v) :
+  740 ≤ u.length ∧ u.length = v.length
+'LawBound.selected_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.rational_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.from_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.certificate2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.length2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.length3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.length4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.length5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.length6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.length10' depends on axioms: [propext, Classical.choice, Quot.sound]

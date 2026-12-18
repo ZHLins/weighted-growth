@@ -1,0 +1,12 @@
+FastLaw.primeOrbit_bound {E : Type} [Field E] [Algebra ℚ E] {p k d n : ℕ} [Fact (Nat.Prime p)]
+  (A : Matrix (Fin d) (Fin d) ℚ) {x y : E} (hx : (aeval x) A.charpoly = 0) (hy : (aeval y) A.charpoly = 0)
+  (hz : IsPrimitiveRoot ((x / y) ^ n) (p ^ (k + 1))) (σ : Gal(E/ℚ))
+  (period : ∀ (j : ℕ), (σ ^ j) ((x / y) ^ n) = (x / y) ^ n → (p ^ (k + 1)).totient ∣ j) : (p ^ (k + 1)).totient ≤ d
+'FastLaw.fixed_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.prime_dvd_lcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.common_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.lift_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.climb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.primitive_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.prime_catch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.primeOrbit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

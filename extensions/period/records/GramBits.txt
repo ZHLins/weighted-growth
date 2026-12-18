@@ -1,0 +1,5 @@
+'FastLaw.reword_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.reword_size_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.reword_gram_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.reword_gram_minor_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.reword_bareiss_numerator_height' depends on axioms: [propext, Classical.choice, Quot.sound]

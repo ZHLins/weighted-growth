@@ -1,0 +1,4 @@
+InfiniteGrowth.finite_alternative {K : Type} [Field K] {V : Type} [AddCommGroup V] [Module K V]
+  (h : FiniteDimensional K V) : Alternative K V
+'InfiniteGrowth.by_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.finite_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]

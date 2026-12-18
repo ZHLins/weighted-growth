@@ -1,0 +1,2 @@
+'FastLaw.Residue.step_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Residue.step_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]

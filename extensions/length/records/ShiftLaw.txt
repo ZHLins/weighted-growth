@@ -1,0 +1,6 @@
+LawBound.initial_equal {d : ℕ} (hd : 2 ≤ d) {u v : List Bool} (law : Common ℚ d u v) (j : ℕ) (hj : j < d - 1) :
+  (runs u).coeff j = (runs v).coeff j
+'LawBound.Shift.positive_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.Shift.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.Shift.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.initial_equal' depends on axioms: [propext, Classical.choice, Quot.sound]

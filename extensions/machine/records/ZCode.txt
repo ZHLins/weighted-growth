@@ -1,0 +1,5 @@
+'FastLaw.TM.zcode_length' depends on axioms: [propext]
+'FastLaw.TM.zcode_zero' depends on axioms: [propext]
+'FastLaw.TM.zcode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.zsign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.zabs' depends on axioms: [propext, Classical.choice, Quot.sound]

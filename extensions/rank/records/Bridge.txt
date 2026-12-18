@@ -1,0 +1,5 @@
+'FastLaw.TM.Bridge.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Bridge.restrict_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Bridge.combine_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Bridge.rank_from_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Bridge.Covered.rank' depends on axioms: [propext, Classical.choice, Quot.sound]

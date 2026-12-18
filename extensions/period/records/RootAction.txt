@@ -1,0 +1,6 @@
+'FastLaw.val_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.val_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.val_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.val_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.map_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.surjective_chi' depends on axioms: [propext, Classical.choice, Quot.sound]

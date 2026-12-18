@@ -1,0 +1,15 @@
+LawBound.certificate3 :
+  ∃ T, (∀ t ∈ T, ∃ m n, 0 < m ∧ 0 < n ∧ m.Coprime n ∧ m * n = t ∧ m.totient + n.totient ≤ 3) ∧ 8 ≤ ∑ t ∈ T, t.totient
+'LawBound.certificate3' depends on axioms: [propext, Classical.choice, Quot.sound]
+LawBound.certificate4 :
+  ∃ T, (∀ t ∈ T, ∃ m n, 0 < m ∧ 0 < n ∧ m.Coprime n ∧ m * n = t ∧ m.totient + n.totient ≤ 4) ∧ 12 ≤ ∑ t ∈ T, t.totient
+'LawBound.certificate4' depends on axioms: [propext, Classical.choice, Quot.sound]
+LawBound.certificate5 :
+  ∃ T, (∀ t ∈ T, ∃ m n, 0 < m ∧ 0 < n ∧ m.Coprime n ∧ m * n = t ∧ m.totient + n.totient ≤ 5) ∧ 24 ≤ ∑ t ∈ T, t.totient
+'LawBound.certificate5' depends on axioms: [propext, Classical.choice, Quot.sound]
+LawBound.certificate6 :
+  ∃ T, (∀ t ∈ T, ∃ m n, 0 < m ∧ 0 < n ∧ m.Coprime n ∧ m * n = t ∧ m.totient + n.totient ≤ 6) ∧ 56 ≤ ∑ t ∈ T, t.totient
+'LawBound.certificate6' depends on axioms: [propext, Classical.choice, Quot.sound]
+LawBound.certificate10 :
+  ∃ T, (∀ t ∈ T, ∃ m n, 0 < m ∧ 0 < n ∧ m.Coprime n ∧ m * n = t ∧ m.totient + n.totient ≤ 10) ∧ 352 ≤ ∑ t ∈ T, t.totient
+'LawBound.certificate10' depends on axioms: [propext, Classical.choice, Quot.sound]

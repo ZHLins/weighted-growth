@@ -1,0 +1,118 @@
+"""From a Lake environment run
+python -B extensions/length/verify.py . native-results extended-results
+after verification/native.py native-results --keep-olean.
+Use an unused output directory. The optional --source is the same as for
+verification/secondary/recheck.py.
+"""
+from pathlib import Path
+import argparse,os,re,sys,shutil,subprocess,json
+a=argparse.ArgumentParser()
+for arg in ['repo','native','out']: a.add_argument(arg,type=Path)
+a.add_argument('--source',type=Path)
+args=a.parse_args()
+repo,main,out=[p.resolve() for p in (args.repo,args.native,args.out)]
+here=Path(__file__).resolve().parent
+sys.path.insert(0,str(repo/'verification/secondary'))
+from recheck import need,read,write,sha,load_sources,build,rows
+out.mkdir(parents=True,exist_ok=False)
+lean=shutil.which('lean')
+need(lean,'run under lake env')
+env=dict(os.environ)
+for v in ('LEAN_PATH','LEAN_SRC_PATH'):
+    env[v]=os.pathsep.join(str(Path(x).resolve()) for x in env.get(v,'').split(os.pathsep) if x)
+env['LEAN_PATH']=str(out)+os.pathsep+env['LEAN_PATH']
+c=[lean,'-t0','-s65536']
+version=subprocess.check_output([lean,'--version'],env=env).decode().strip()
+need(version==read(main/'version.txt').strip() and '4.36.0,' in version,'compiler')
+mods=['WeightedGrowth','Further','LocalEquivalence','FieldBoundary','ConstantBounds',
+      'InfiniteConstants','LocalCriterion','RestrictScalars','TorsionObstruction',
+      'FieldCriterion','AffineReal','AffineSeparation','FiniteBalls','RealBoundary',
+      'RealTwo','FreeReal','Threshold','EqualityQueries','PrimeWindow','PrimeExample'] + ['RunPolynomial', 'BlockLaw', 'CyclotomicCount', 'FieldBlock', 'RunPolynomialLength', 'RunPolynomialCertificates', 'CyclotomicExact', 'RecoverValue', 'AllOrders', 'ShiftLaw', 'RunPolynomialTail', 'RationalLength','PrimeProducts','JordanMoves','JordanRead','MultipleRoots','JordanSlow','FullLength']
+orig=repo/'audit'
+expected={}
+for ln in read(main/'inputs.sha256').splitlines():
+    h,name=ln.split('  ')
+    need(sha((repo/name).read_bytes())==h,'native input '+name)
+for ln in read(main/'objects.sha256').splitlines():
+    h,name=ln.split('  ')
+    if '/joint/' in name:
+        f=Path(name).name
+        shutil.copyfile(main/name,out/f)
+        expected[f]=h
+def check():
+    for f,h in expected.items():need(sha((out/f).read_bytes())==h,'hash '+f)
+check()
+def run(m,compile=False):
+    print(m,flush=True)
+    with (out/(m+'.txt')).open('wb') as log:
+        subprocess.run(c+(['-o',m+'.olean'] if compile else [])+[m+'.lean'],
+          cwd=out,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
+    t=read(out/(m+'.txt'))
+    need(not re.search(r'(sorryAx|error:|warning:|PANIC)',t),m)
+    return t
+imports=set()
+ax=[]
+for i,m in enumerate(mods[2:],2):
+    file=m+'.lean'
+    shutil.copyfile((orig if i<4 else repo/'extensions' if i<20 else here)/file,out/file)
+    s=read(out/file)
+    expected[file]=sha((out/file).read_bytes())
+    for module in re.findall(r'^import ([\w.]+)',s,re.M):
+        if module.startswith('Mathlib.'):imports.add(module)
+        else:need(module in mods[:i],module)
+    t=run(m,True)
+    expected[m+'.olean']=sha((out/(m+'.olean')).read_bytes())
+    reports=[l for l in t.splitlines() if l.startswith("'") and 'axioms' in l]
+    need(len(reports)==s.count('#print axioms ')>0 and
+      all(x.endswith('[propext, Classical.choice, Quot.sound]') or
+          x.endswith('does not depend on any axioms') for x in reports),'axioms '+m)
+    ax.extend(reports)
+write(out/'axioms.txt','\n'.join(ax)+'\n')
+write(out/'objects-and-sources.sha256',''.join(h+'  '+n+'\n' for n,h in sorted(expected.items())))
+check()
+for mode in ['CheckNative','CheckSecond']:
+    p=read(orig/'extra'/(mode+'.lean'))
+    second=mode=='CheckSecond'
+    if not second:
+        p=''.join('import '+s+'\n' for s in sorted(imports) if 'import '+s+'\n' not in p)+p
+    names=['data','more' if second else 'added','loc','edge']+['ext'+str(i) for i in range(4,len(mods))]
+    additions=''.join('  let ('+names[i]+', _regionExt'+str(i)+') ← readModuleData "'+m+'.olean"\n'
+       for i,m in enumerate(mods) if i>=4)
+    a=p.index('  let (edge,')
+    i=p.index('\n',a)+1
+    p=p[:i]+additions+p[i:]
+    if second:
+        clause=' && '.join('i.module != \x60'+m for m in mods)
+        libs='  let libs := data.imports ++ (('+' ++ '.join(n+'.imports' for n in names[1:])+').filter fun i => '+clause+')'
+        p=re.sub('^  let libs := .*$',lambda _:libs,p,flags=re.M)
+    p=re.sub('^  let both := .*$',lambda _:'  let both := '+' ++ '.join(n+'.constants' for n in names),p,flags=re.M)
+    p=re.sub('^  logInfo m!"modules: .*$',lambda _:'  logInfo m!"modules: '+' + '.join('{'+n+'.constants.size}' for n in names)+' constants"',p,flags=re.M)
+    need(not set(mods).intersection(re.findall(r'^import ([\w.]+)',p,re.M)),'preload')
+    need(all(p.count('readModuleData "'+m+'.olean"')==1 for m in mods),'load')
+    write(out/(mode+'.lean'),p)
+raw=run('CheckNative')
+one=rows(raw)
+old=rows(read(repo/'extensions/records/CheckNative.txt'))
+need(set(old).issubset(one),'missing baseline')
+refs=[s[2:].split('\t') for s in raw.splitlines() if s.startswith('E|')]
+ok={name for k,name in one if k in 'DT'}
+need(all(a in ok and b in ok for a,b in refs),'dependency on excluded entry')
+checker=out/'checker'
+files=load_sources(args.source,checker)
+env['LEAN_PATH']=str(checker)+os.pathsep+env['LEAN_PATH']
+build(c,env,checker,files,out)
+two=rows(run('CheckSecond'))
+check()
+need(one==two,'different ledgers')
+extra=sorted(set(one)-set(old))
+need(all(k in 'TD' for k,n in extra),'new exclusions')
+for n in ['rational_length','rational_lower','initial_equal','length_bound_sharp','test_iff',
+          'value_product','cyclotomic_count','block_law','length10','rational_length_full','prime_products','jordan_law','jordan_dvd','length_bound_multiple','full10']:
+    need(('T','LawBound.'+n) in extra,n)
+write(out/'new-declarations.tsv','kind\tname\n'+''.join(k+'\t'+n+'\n' for k,n in extra))
+results=dict(compiler=version,modules=mods,match=True,total=len(one),replayed=len(ok),
+    skipped=len(one)-len(ok),theorems=sum(k=='T' for k,n in one),
+    new=len(extra),new_theorems=sum(k=='T' for k,n in extra),supplement_queries=len(ax),
+    distinct_references=len({tuple(v) for v in refs}))
+print(results)
+write(out/'summary.json',json.dumps(results,indent=2)+'\n')

@@ -1,0 +1,23 @@
+FastLaw.quad_stabilize {M : Type} {m : M → M → M} {d : ℕ} {e : M} {R : RankData m d} (S : Stable m e R) (n : ℕ)
+  {x y : M} (rx : R.rank x ≤ n) (ry : R.rank y ≤ n) :
+  ∃ p, m p p = p ∧ UnitAt m p (prepare m n x y).1 ∧ UnitAt m p (prepare m n x y).2
+FastLaw.general {d s : ℕ} (A : Fin s → Mat ℚ d) (_hd : 0 < d) (_nf : NoFreePair (mm (mathField ℚ)) A) (k : ℕ)
+  (localSwap :
+    ∀ (p : Mat ℚ d),
+      mm (mathField ℚ) p p = p →
+        ∀ {a b : Mat ℚ d},
+          member (mm (mathField ℚ)) A a →
+            member (mm (mathField ℚ)) A b →
+              UnitAt (mm (mathField ℚ)) p a →
+                UnitAt (mm (mathField ℚ)) p b →
+                  have op := mm (mathField ℚ);
+                  (swaps op d (pow op a k) (pow op b k)).1 = (swaps op d (pow op a k) (pow op b k)).2)
+  (x y : Mat ℚ d) :
+  member (mm (mathField ℚ)) A x →
+    member (mm (mathField ℚ)) A y → (pairLaw (mm (mathField ℚ)) d k x y).1 = (pairLaw (mm (mathField ℚ)) d k x y).2
+'FastLaw.prepare_next' does not depend on any axioms
+'FastLaw.keep_quad' does not depend on any axioms
+'FastLaw.quad_stabilize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.quad_from_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.rationalQuad' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,26 @@
+LawBound.charZero_length.{u_1} {K : Type} [Field K] [CharZero K] {d : ℕ} {ι : Type u_1} {u v : List ι} (hd : 2 ≤ d)
+  (law : Common K d u v) (hne : u ≠ v) :
+  2 * ∑ i ∈ orders d, i.totient * depth d i + 4 * (d - 1) ≤ u.length ∧ u.length = v.length
+LawBound.gain.{u_1} {K : Type} [Field K] [CharZero K] {d : ℕ} {ι : Type u_1} {u v : List ι} (hd : 2 ≤ d)
+  (law : Common K d u v) (hne : u ≠ v) :
+  2 * ∑ i ∈ orders d, i.totient + 4 * (d - 1) + 4 * (d - 2) + 12 * (d - 3) ≤ u.length
+LawBound.tower2.{u_1} {K : Type} [Field K] [CharZero K] {ι : Type u_1} {u v : List ι} (law : Common K 2 u v)
+  (hne : u ≠ v) : 8 ≤ u.length ∧ u.length = v.length
+LawBound.tower3.{u_1} {K : Type} [Field K] [CharZero K] {ι : Type u_1} {u v : List ι} (law : Common K 3 u v)
+  (hne : u ≠ v) : 28 ≤ u.length ∧ u.length = v.length
+LawBound.tower4.{u_1} {K : Type} [Field K] [CharZero K] {ι : Type u_1} {u v : List ι} (law : Common K 4 u v)
+  (hne : u ≠ v) : 56 ≤ u.length ∧ u.length = v.length
+LawBound.tower5.{u_1} {K : Type} [Field K] [CharZero K] {ι : Type u_1} {u v : List ι} (law : Common K 5 u v)
+  (hne : u ≠ v) : 100 ≤ u.length ∧ u.length = v.length
+LawBound.tower6.{u_1} {K : Type} [Field K] [CharZero K] {ι : Type u_1} {u v : List ι} (law : Common K 6 u v)
+  (hne : u ≠ v) : 216 ≤ u.length ∧ u.length = v.length
+LawBound.tower10.{u_1} {K : Type} [Field K] [CharZero K] {ι : Type u_1} {u v : List ι} (law : Common K 10 u v)
+  (hne : u ≠ v) : 1400 ≤ u.length ∧ u.length = v.length
+'LawBound.charZero_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.tower2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.tower3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.tower4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.tower5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.tower6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.tower10' depends on axioms: [propext, Classical.choice, Quot.sound]

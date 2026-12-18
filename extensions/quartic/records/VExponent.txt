@@ -1,0 +1,8 @@
+'FastLaw.TM.V.countFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.fitsField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.fieldUnary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.andBool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.gcdNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.coprimeTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.binaryLCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.binaryPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]

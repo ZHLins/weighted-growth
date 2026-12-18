@@ -1,0 +1,8 @@
+'FastLaw.TM.Product.advanceV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Product.small_stateV' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.V.mulLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.mulFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.binaryProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.binaryDivMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.binaryDiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.binaryMod' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'FastLaw.TM.Search.on_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.on_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.on_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.on_final' depends on axioms: [propext, Classical.choice, Quot.sound]

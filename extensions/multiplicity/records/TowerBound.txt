@@ -1,0 +1,9 @@
+LawBound.order_dvd {d t r : ℕ} (hd : 0 < d) {u v : List Bool} (law : Common ℚ d u v) (hf : fits d t r) (z : ℂ)
+  (hz : IsPrimitiveRoot z t) : (X - C z) ^ r ∣ runs u - runs v
+LawBound.tower_length.{u_1} {ι : Type u_1} {d : ℕ} {u v : List ι} (hd : 2 ≤ d) (law : Common ℚ d u v) (hne : u ≠ v) :
+  2 * ∑ i ∈ orders d, i.totient * depth d i + 4 * (d - 1) ≤ u.length ∧ u.length = v.length
+'LawBound.tower_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.order_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.weighted_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.tower_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.by_orders' depends on axioms: [propext, Classical.choice, Quot.sound]

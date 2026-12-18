@@ -1,0 +1,135 @@
+{
+  "root": "LawBound.charZero_length",
+  "reachable_including_root": 1745,
+  "paths": {
+    "WG.Public.matrix": [
+      "LawBound.charZero_length",
+      "LawBound.tower_length",
+      "LawBound.weighted_test",
+      "LawBound.length_by_order",
+      "LawBound.counts_equal",
+      "WG.Public.matrix"
+    ],
+    "Constants.Common": [
+      "LawBound.charZero_length",
+      "Constants.Common"
+    ],
+    "LawBound.common_rat": [
+      "LawBound.charZero_length",
+      "LawBound.common_rat"
+    ],
+    "LawBound.tower_length": [
+      "LawBound.charZero_length",
+      "LawBound.tower_length"
+    ],
+    "LawBound.weighted_test": [
+      "LawBound.charZero_length",
+      "LawBound.tower_length",
+      "LawBound.weighted_test"
+    ],
+    "LawBound.distinct_binary": [
+      "LawBound.charZero_length",
+      "LawBound.tower_length",
+      "LawBound.weighted_test",
+      "LawBound.distinct_binary"
+    ],
+    "LawBound.tower_value": [
+      "LawBound.charZero_length",
+      "LawBound.tower_length",
+      "LawBound.weighted_test",
+      "LawBound.order_dvd",
+      "LawBound.tower_value"
+    ],
+    "LawBound.tower_law": [
+      "LawBound.charZero_length",
+      "LawBound.tower_length",
+      "LawBound.weighted_test",
+      "LawBound.order_dvd",
+      "LawBound.tower_value",
+      "LawBound.tower_law"
+    ],
+    "LawBound.budget_iff": [
+      "LawBound.charZero_length",
+      "LawBound.tower_length",
+      "LawBound.weighted_test",
+      "LawBound.order_dvd",
+      "LawBound.budget_iff"
+    ],
+    "LawBound.initial_equal": [
+      "LawBound.charZero_length",
+      "LawBound.tower_length",
+      "LawBound.weighted_test",
+      "LawBound.length_by_order",
+      "LawBound.count_by_order",
+      "LawBound.initial_equal"
+    ],
+    "LawBound.tower_dvd": [
+      "LawBound.charZero_length",
+      "LawBound.tower_length",
+      "LawBound.weighted_test",
+      "LawBound.order_dvd",
+      "LawBound.tower_value",
+      "LawBound.tower_dvd"
+    ],
+    "LawBound.length_by_order": [
+      "LawBound.charZero_length",
+      "LawBound.tower_length",
+      "LawBound.weighted_test",
+      "LawBound.length_by_order"
+    ],
+    "LawBound.common_reverse": [
+      "LawBound.charZero_length",
+      "LawBound.tower_length",
+      "LawBound.weighted_test",
+      "LawBound.length_by_order",
+      "LawBound.count_by_order",
+      "LawBound.common_reverse"
+    ]
+  },
+  "example_sizes": {
+    "2": 1740,
+    "3": 1740,
+    "4": 1740,
+    "5": 1740,
+    "6": 1740,
+    "10": 1740
+  },
+  "dimension_dependencies": 1804,
+  "dimension_paths": {
+    "LawBound.charZero_length": [
+      "LawBound.quartic_dimension",
+      "LawBound.near_quartic",
+      "LawBound.charZero_length"
+    ],
+    "LawBound.distinct_quartic": [
+      "LawBound.quartic_dimension",
+      "LawBound.near_quartic",
+      "LawBound.distinct_quartic"
+    ],
+    "LawBound.collision": [
+      "LawBound.quartic_dimension",
+      "LawBound.near_quartic",
+      "LawBound.distinct_quartic",
+      "LawBound.collision"
+    ],
+    "LawBound.pair_moment": [
+      "LawBound.quartic_dimension",
+      "LawBound.near_quartic",
+      "LawBound.distinct_quartic",
+      "LawBound.pair_moment"
+    ],
+    "LawBound.heavy_pairs": [
+      "LawBound.quartic_dimension",
+      "LawBound.near_quartic",
+      "LawBound.distinct_quartic",
+      "LawBound.heavy_pairs"
+    ],
+    "LawBound.dyadic_sum": [
+      "LawBound.quartic_dimension",
+      "LawBound.near_quartic",
+      "LawBound.distinct_quartic",
+      "LawBound.dyadic_sum"
+    ]
+  },
+  "excluded_reachable": []
+}

@@ -1,0 +1,4 @@
+'FastLaw.Residue.Eval.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Residue.Eval.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Residue.Eval.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Residue.eval_space' depends on axioms: [propext, Classical.choice, Quot.sound]

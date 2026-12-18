@@ -1,0 +1,2 @@
+'FastLaw.TM.F.dst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.const' depends on axioms: [propext, Classical.choice, Quot.sound]

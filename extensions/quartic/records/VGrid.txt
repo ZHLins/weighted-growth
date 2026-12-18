@@ -1,0 +1,3 @@
+'FastLaw.TM.V.get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.ofFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.gridBuild' depends on axioms: [propext, Classical.choice, Quot.sound]

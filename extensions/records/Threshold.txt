@@ -1,0 +1,6 @@
+def Constants.HasCommonLaw : (K : Type) → [Field K] → ℕ → Prop :=
+fun K [Field K] d => ∃ u v, u ≠ [] ∧ v ≠ [] ∧ u ≠ v ∧ Common K d u v
+Constants.real_dimension {d : ℕ} (hd : 0 < d) :
+  (Local ℝ d ↔ d ≤ 2) ∧ (Positive ℝ d ↔ d ≤ 2) ∧ (HasCommonLaw ℝ d ↔ d ≤ 2)
+'Constants.real_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.subreal_positive_two' depends on axioms: [propext, Classical.choice, Quot.sound]

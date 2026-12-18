@@ -1,0 +1,6 @@
+'FastLaw.TM.eat_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.eat_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.hop_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.eat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.singleTrue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.singleFalse' depends on axioms: [propext, Classical.choice, Quot.sound]

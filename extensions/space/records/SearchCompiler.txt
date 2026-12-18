@@ -1,0 +1,4 @@
+'FastLaw.TM.Search.empty_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.compiler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.all_strings' depends on axioms: [propext, Classical.choice, Quot.sound]

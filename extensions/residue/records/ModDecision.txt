@@ -1,0 +1,5 @@
+'FastLaw.Residue.scan_iff' depends on axioms: [propext, Quot.sound]
+'FastLaw.Residue.arrived_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Residue.testMod_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Residue.verdict_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Residue.decision' depends on axioms: [propext, Classical.choice, Quot.sound]

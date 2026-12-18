@@ -1,0 +1,5 @@
+'FastLaw.Hom.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.multiply' depends on axioms: [propext, Quot.sound]
+'FastLaw.Hom.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.coverByExtension' depends on axioms: [propext, Classical.choice, Quot.sound]

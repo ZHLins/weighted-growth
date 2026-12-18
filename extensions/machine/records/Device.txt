@@ -1,0 +1,40 @@
+def FastLaw.TM.Hardware : Op → Prop :=
+fun p =>
+  Finite (WG.Multi.Table (WG.Multi.size p) (WG.Multi.width p)) ∧
+    Finite (WG.Single.Control (WG.Multi.size p) (WG.Multi.width p)) ∧
+      Finite (Option (WG.Single.Cell (WG.Multi.width p))) ∧ Function.Injective (WG.Single.letter (WG.Multi.width p))
+def FastLaw.TM.Observed : Op → Bits → Bool → ℕ → ℕ → Prop :=
+fun p u b M S =>
+  (∃ t ≤ M, WG.Multi.run (WG.Multi.machine p) t (WG.Multi.boot p (init u)) = WG.Multi.stopped p (init [b])) ∧
+    ∃ t ≤ S, (WG.Single.run (WG.Multi.machine p) t (WG.Single.start p u)).q = WG.Single.Control.done b
+def FastLaw.TM.budget : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun c k d s => 2 ^ (c * d ^ 3) * (s + 1) ^ k
+def FastLaw.TM.MatrixRuns : Op → ℕ → ℕ → Prop :=
+fun p c k =>
+  ∀ (d a : ℕ) (A : Fin a → Matrix (Fin d) (Fin d) ℚ),
+    0 < d →
+      0 < a →
+        have u := inputBits d (input A);
+        ∃ n ≤ budget c k d u.length, Runs p (init u) (init [Hom.answer A]) n
+def FastLaw.TM.MatrixDevices : Op → ℕ → ℕ → Prop :=
+fun p c k =>
+  Hardware p ∧
+    ∀ (d a : ℕ) (A : Fin a → Matrix (Fin d) (Fin d) ℚ),
+      0 < d →
+        0 < a →
+          have u := inputBits d (input A);
+          Observed p u (Hom.answer A) (budget (c + 1) k d u.length) (budget (2 * c + 6) (2 * k) d u.length) ∧
+            (Hom.answer A = true ↔ Slow A) ∧
+              (Hom.answer A = false ↔ WG.Public.Free A) ∧ (Hom.answer A = true ↔ Holds A (pair d).1 (pair d).2)
+'FastLaw.TM.hardware' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.simulation_time' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.observe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.devices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.arbitrary_devices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.pass_devices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.budget_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.multi_budget' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.single_budget' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.parameter_observe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.parameter_devices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.matrix_devices' depends on axioms: [propext, Classical.choice, Quot.sound]

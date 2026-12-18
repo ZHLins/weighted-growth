@@ -1,0 +1,513 @@
+[
+  {
+    "d": 2,
+    "weighted_sum": 2,
+    "length_bound": 8,
+    "splits": [
+      {
+        "order": 1,
+        "m": 1,
+        "n": 1,
+        "weight": 1,
+        "totient": 1
+      },
+      {
+        "order": 2,
+        "m": 1,
+        "n": 2,
+        "weight": 1,
+        "totient": 1
+      }
+    ]
+  },
+  {
+    "d": 3,
+    "weighted_sum": 10,
+    "length_bound": 28,
+    "splits": [
+      {
+        "order": 1,
+        "m": 1,
+        "n": 1,
+        "weight": 2,
+        "totient": 1
+      },
+      {
+        "order": 2,
+        "m": 1,
+        "n": 2,
+        "weight": 2,
+        "totient": 1
+      },
+      {
+        "order": 3,
+        "m": 1,
+        "n": 3,
+        "weight": 1,
+        "totient": 2
+      },
+      {
+        "order": 4,
+        "m": 1,
+        "n": 4,
+        "weight": 1,
+        "totient": 2
+      },
+      {
+        "order": 6,
+        "m": 1,
+        "n": 6,
+        "weight": 1,
+        "totient": 2
+      }
+    ]
+  },
+  {
+    "d": 4,
+    "weighted_sum": 22,
+    "length_bound": 56,
+    "splits": [
+      {
+        "order": 1,
+        "m": 1,
+        "n": 1,
+        "weight": 3,
+        "totient": 1
+      },
+      {
+        "order": 2,
+        "m": 1,
+        "n": 2,
+        "weight": 3,
+        "totient": 1
+      },
+      {
+        "order": 3,
+        "m": 1,
+        "n": 3,
+        "weight": 2,
+        "totient": 2
+      },
+      {
+        "order": 4,
+        "m": 1,
+        "n": 4,
+        "weight": 2,
+        "totient": 2
+      },
+      {
+        "order": 6,
+        "m": 1,
+        "n": 6,
+        "weight": 2,
+        "totient": 2
+      },
+      {
+        "order": 12,
+        "m": 3,
+        "n": 4,
+        "weight": 1,
+        "totient": 4
+      }
+    ]
+  },
+  {
+    "d": 5,
+    "weighted_sum": 42,
+    "length_bound": 100,
+    "splits": [
+      {
+        "order": 1,
+        "m": 1,
+        "n": 1,
+        "weight": 4,
+        "totient": 1
+      },
+      {
+        "order": 2,
+        "m": 1,
+        "n": 2,
+        "weight": 4,
+        "totient": 1
+      },
+      {
+        "order": 3,
+        "m": 1,
+        "n": 3,
+        "weight": 3,
+        "totient": 2
+      },
+      {
+        "order": 4,
+        "m": 1,
+        "n": 4,
+        "weight": 3,
+        "totient": 2
+      },
+      {
+        "order": 5,
+        "m": 1,
+        "n": 5,
+        "weight": 1,
+        "totient": 4
+      },
+      {
+        "order": 6,
+        "m": 1,
+        "n": 6,
+        "weight": 3,
+        "totient": 2
+      },
+      {
+        "order": 8,
+        "m": 1,
+        "n": 8,
+        "weight": 1,
+        "totient": 4
+      },
+      {
+        "order": 10,
+        "m": 1,
+        "n": 10,
+        "weight": 1,
+        "totient": 4
+      },
+      {
+        "order": 12,
+        "m": 1,
+        "n": 12,
+        "weight": 1,
+        "totient": 4
+      }
+    ]
+  },
+  {
+    "d": 6,
+    "weighted_sum": 98,
+    "length_bound": 216,
+    "splits": [
+      {
+        "order": 1,
+        "m": 1,
+        "n": 1,
+        "weight": 5,
+        "totient": 1
+      },
+      {
+        "order": 2,
+        "m": 1,
+        "n": 2,
+        "weight": 5,
+        "totient": 1
+      },
+      {
+        "order": 3,
+        "m": 1,
+        "n": 3,
+        "weight": 4,
+        "totient": 2
+      },
+      {
+        "order": 4,
+        "m": 1,
+        "n": 4,
+        "weight": 4,
+        "totient": 2
+      },
+      {
+        "order": 5,
+        "m": 1,
+        "n": 5,
+        "weight": 2,
+        "totient": 4
+      },
+      {
+        "order": 6,
+        "m": 1,
+        "n": 6,
+        "weight": 4,
+        "totient": 2
+      },
+      {
+        "order": 8,
+        "m": 1,
+        "n": 8,
+        "weight": 2,
+        "totient": 4
+      },
+      {
+        "order": 10,
+        "m": 1,
+        "n": 10,
+        "weight": 2,
+        "totient": 4
+      },
+      {
+        "order": 12,
+        "m": 1,
+        "n": 12,
+        "weight": 2,
+        "totient": 4
+      },
+      {
+        "order": 15,
+        "m": 3,
+        "n": 5,
+        "weight": 1,
+        "totient": 8
+      },
+      {
+        "order": 20,
+        "m": 4,
+        "n": 5,
+        "weight": 1,
+        "totient": 8
+      },
+      {
+        "order": 24,
+        "m": 3,
+        "n": 8,
+        "weight": 1,
+        "totient": 8
+      },
+      {
+        "order": 30,
+        "m": 3,
+        "n": 10,
+        "weight": 1,
+        "totient": 8
+      }
+    ]
+  },
+  {
+    "d": 10,
+    "weighted_sum": 682,
+    "length_bound": 1400,
+    "splits": [
+      {
+        "order": 1,
+        "m": 1,
+        "n": 1,
+        "weight": 9,
+        "totient": 1
+      },
+      {
+        "order": 2,
+        "m": 1,
+        "n": 2,
+        "weight": 9,
+        "totient": 1
+      },
+      {
+        "order": 3,
+        "m": 1,
+        "n": 3,
+        "weight": 8,
+        "totient": 2
+      },
+      {
+        "order": 4,
+        "m": 1,
+        "n": 4,
+        "weight": 8,
+        "totient": 2
+      },
+      {
+        "order": 5,
+        "m": 1,
+        "n": 5,
+        "weight": 6,
+        "totient": 4
+      },
+      {
+        "order": 6,
+        "m": 1,
+        "n": 6,
+        "weight": 8,
+        "totient": 2
+      },
+      {
+        "order": 7,
+        "m": 1,
+        "n": 7,
+        "weight": 4,
+        "totient": 6
+      },
+      {
+        "order": 8,
+        "m": 1,
+        "n": 8,
+        "weight": 6,
+        "totient": 4
+      },
+      {
+        "order": 9,
+        "m": 1,
+        "n": 9,
+        "weight": 4,
+        "totient": 6
+      },
+      {
+        "order": 10,
+        "m": 1,
+        "n": 10,
+        "weight": 6,
+        "totient": 4
+      },
+      {
+        "order": 12,
+        "m": 1,
+        "n": 12,
+        "weight": 6,
+        "totient": 4
+      },
+      {
+        "order": 14,
+        "m": 1,
+        "n": 14,
+        "weight": 4,
+        "totient": 6
+      },
+      {
+        "order": 15,
+        "m": 3,
+        "n": 5,
+        "weight": 3,
+        "totient": 8
+      },
+      {
+        "order": 16,
+        "m": 1,
+        "n": 16,
+        "weight": 2,
+        "totient": 8
+      },
+      {
+        "order": 18,
+        "m": 1,
+        "n": 18,
+        "weight": 4,
+        "totient": 6
+      },
+      {
+        "order": 20,
+        "m": 4,
+        "n": 5,
+        "weight": 3,
+        "totient": 8
+      },
+      {
+        "order": 21,
+        "m": 3,
+        "n": 7,
+        "weight": 2,
+        "totient": 12
+      },
+      {
+        "order": 24,
+        "m": 3,
+        "n": 8,
+        "weight": 3,
+        "totient": 8
+      },
+      {
+        "order": 28,
+        "m": 4,
+        "n": 7,
+        "weight": 2,
+        "totient": 12
+      },
+      {
+        "order": 30,
+        "m": 3,
+        "n": 10,
+        "weight": 3,
+        "totient": 8
+      },
+      {
+        "order": 35,
+        "m": 5,
+        "n": 7,
+        "weight": 1,
+        "totient": 24
+      },
+      {
+        "order": 36,
+        "m": 4,
+        "n": 9,
+        "weight": 2,
+        "totient": 12
+      },
+      {
+        "order": 40,
+        "m": 5,
+        "n": 8,
+        "weight": 1,
+        "totient": 16
+      },
+      {
+        "order": 42,
+        "m": 3,
+        "n": 14,
+        "weight": 2,
+        "totient": 12
+      },
+      {
+        "order": 45,
+        "m": 5,
+        "n": 9,
+        "weight": 1,
+        "totient": 24
+      },
+      {
+        "order": 48,
+        "m": 3,
+        "n": 16,
+        "weight": 1,
+        "totient": 16
+      },
+      {
+        "order": 56,
+        "m": 7,
+        "n": 8,
+        "weight": 1,
+        "totient": 24
+      },
+      {
+        "order": 60,
+        "m": 3,
+        "n": 20,
+        "weight": 1,
+        "totient": 16
+      },
+      {
+        "order": 70,
+        "m": 5,
+        "n": 14,
+        "weight": 1,
+        "totient": 24
+      },
+      {
+        "order": 72,
+        "m": 8,
+        "n": 9,
+        "weight": 1,
+        "totient": 24
+      },
+      {
+        "order": 84,
+        "m": 7,
+        "n": 12,
+        "weight": 1,
+        "totient": 24
+      },
+      {
+        "order": 90,
+        "m": 5,
+        "n": 18,
+        "weight": 1,
+        "totient": 24
+      }
+    ]
+  }
+]

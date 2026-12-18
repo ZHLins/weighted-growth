@@ -1,0 +1,6 @@
+'FastLaw.Hom.vecSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.sampleFromLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.poolGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.done' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.runComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.selected' depends on axioms: [propext, Classical.choice, Quot.sound]

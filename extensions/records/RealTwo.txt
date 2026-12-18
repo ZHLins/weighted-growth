@@ -1,0 +1,7 @@
+'Constants.subreal_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.nilpotent_central_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.unipotent_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.involution_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.virtual_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.real_rep_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.real_two' depends on axioms: [propext, Classical.choice, Quot.sound]

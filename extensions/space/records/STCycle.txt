@@ -1,0 +1,4 @@
+'FastLaw.TM.ST.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.fit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]

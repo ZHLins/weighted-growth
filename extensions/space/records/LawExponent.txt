@@ -1,0 +1,4 @@
+'FastLaw.TM.F.binaryLCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.B_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.acc_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.binaryPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]

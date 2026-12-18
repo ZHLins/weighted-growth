@@ -1,0 +1,8 @@
+'FastLaw.Box.triangular_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.triangular_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.triangular_rth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.triangular_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.power_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.powers_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.shear_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.slow' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,10 @@
+LawBound.length_bound_multiple {d : ℕ} (hd : 2 ≤ d) {u v : List Bool} (law : Common ℚ d u v) (hne : u ≠ v)
+  (S : Finset ℂ) (hS : ∀ z ∈ S, z ≠ 0)
+  (he : ∀ (x y : List Bool), Common ℚ d x y → ∀ z ∈ S, eval z (runs x) = eval z (runs y))
+  (hi : ∀ (x y : List Bool), Common ℚ d x y → ∀ j < d - 1, (runs x).coeff j = (runs y).coeff j) (hone : 1 ∈ S)
+  (hneg : -1 ∈ S)
+  (hm : ∀ (x y : List Bool), Common ℚ d x y → ∀ (c : ℂ), c = 1 ∨ c = -1 → (X - C c) ^ (d - 1) ∣ runs x - runs y) :
+  2 * S.card + 4 * (d - 1) + 4 * (d - 2) ≤ u.length ∧ u.length = v.length
+'LawBound.signed_multiplicity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.multiple_roots_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.length_bound_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]

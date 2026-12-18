@@ -1,0 +1,15 @@
+@[reducible] def Constants.Step.{u} : Type u → Type (max u 0) :=
+fun σ => σ → Bool ⊕ List Bool × List Bool × (Bool → σ)
+def Constants.agrees : {d : ℕ} → Pair d → Pair d → Set (List Bool) → Prop :=
+fun {d} p q S => ∀ u ∈ S, ∀ v ∈ S, (List.map p u).prod = (List.map p v).prod ↔ (List.map q u).prod = (List.map q v).prod
+Constants.indistinguishable {d : ℕ} (hd : 3 ≤ d) {p : Pair d} (free : isFree p) {S : Set (List Bool)} (hs : S.Finite) :
+  ∃ q, (∀ (i : Bool), IsUnit (q i)) ∧ WG.Journal.Subexp (two q) ∧ agrees p q S
+Constants.no_fast_certificate.{u} {d : ℕ} {σ : Type u} (hd : 3 ≤ d) (step : Step σ) (start : σ)
+  (sound : ∀ (q : Pair d), (∀ (i : Bool), IsUnit (q i)) → Returns step q start false → ¬WG.Journal.Subexp (two q))
+  {p : Pair d} (free : isFree p) : ¬Returns step p start false
+Constants.no_equality_decider.{u} {d : ℕ} {σ : Type u} (hd : 3 ≤ d) (step : Step σ) (start : σ) :
+  ¬∀ (p : Pair d), (∀ (i : Bool), IsUnit (p i)) → (Returns step p start false ↔ ¬WG.Journal.Subexp (two p))
+'Constants.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.no_fast_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.no_equality_decider' depends on axioms: [propext, Classical.choice, Quot.sound]

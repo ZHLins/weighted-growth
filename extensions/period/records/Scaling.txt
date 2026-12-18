@@ -1,0 +1,9 @@
+FastLaw.orbit_eq_roots {E : Type} [Field E] [Algebra ℚ E] [Normal ℚ E] {P : ℚ[X]} {y : E} (hp : Irreducible P)
+  (hy : (aeval y) P = 0) : orb y = P.rootSet E
+FastLaw.scaling_support {E : Type} [Field E] [Algebra ℚ E] [Normal ℚ E] {P : ℚ[X]} {y r : E} {n : ℕ} [IsAlgClosed E]
+  (hp : Irreducible P) (hy : (aeval y) P = 0) (yn : y ≠ 0) (hn : 0 < n) (hr : IsPrimitiveRoot r n) (g : Gal(E/ℚ))
+  (gy : g y = r * y) (gr : g r = r) (i : ℕ) : i ∈ P.support → n ∣ i
+'FastLaw.orbit_eq_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.scale_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.scaling_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.scaling_support' depends on axioms: [propext, Classical.choice, Quot.sound]

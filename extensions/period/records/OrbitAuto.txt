@@ -1,0 +1,10 @@
+'FastLaw.principal_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.odd_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.binary_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+FastLaw.oddOrbit (p k : ℕ) [hp : Fact (Nat.Prime p)] (odd : p ≠ 2) {E : Type} [Field E] [Algebra ℚ E] [Normal ℚ E]
+  {z : E} (hz : IsPrimitiveRoot z (p ^ (k + 1))) : ∃ σ, ∀ (j : ℕ), (σ ^ j) z = z → (p ^ (k + 1)).totient ∣ j
+FastLaw.twoOrbit (k : ℕ) {E : Type} [Field E] [Algebra ℚ E] [Normal ℚ E] {z : E}
+  (hz : IsPrimitiveRoot z (2 ^ (k + 1))) : ∃ σ, ∀ (j : ℕ), (σ ^ j) z = z → 2 ^ (k - 1) ∣ j
+'FastLaw.unit_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.oddOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.twoOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,13 @@
+LawBound.distinct_quartic {d n : ℕ} (h : 2 * n ≤ d) :
+  n ^ 4 ≤ (2 * 10 ^ 18 * ∑ t ∈ orders d, t.totient) * (Nat.log 2 n + 1)
+LawBound.quartic_gain {d n : ℕ} (h : 4 * n ≤ d) :
+  (2 * 10 ^ 18 * ∑ t ∈ orders d, t.totient) * (Nat.log 2 n + 1) + n ^ 4 ≤
+    (2 * 10 ^ 18 * ∑ t ∈ orders d, t.totient * depth d t) * (Nat.log 2 n + 1)
+LawBound.near_quartic.{u_1} {d n : ℕ} {K : Type} [Field K] [CharZero K] {ι : Type u_1} {u v : List ι} (hd : 2 ≤ d)
+  (law : Common K d u v) (hne : u ≠ v) (h : 2 * n ≤ d) : n ^ 4 ≤ 10 ^ 18 * u.length * (Nat.log 2 n + 1)
+LawBound.quartic_dimension.{u_1} {d : ℕ} {K : Type} [Field K] [CharZero K] {ι : Type u_1} {u v : List ι} (hd : 2 ≤ d)
+  (law : Common K d u v) (hne : u ≠ v) : d ^ 4 ≤ 10 ^ 20 * u.length * (Nat.log 2 d + 1)
+'LawBound.distinct_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.quartic_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.near_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.quartic_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]

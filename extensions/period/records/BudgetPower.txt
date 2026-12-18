@@ -1,0 +1,7 @@
+'FastLaw.B_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.least_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.B_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Rpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.R_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.R_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.R_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

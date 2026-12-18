@@ -1,0 +1,15 @@
+LawBound.trimmed_roots_bound {u v : List Bool} (h : List.count true u = List.count true v) (hne : u ≠ v) (S : Finset ℂ)
+  (hS : ∀ z ∈ S, z ≠ 0) (he : ∀ z ∈ S, eval z (runs u) = eval z (runs v)) (k : ℕ)
+  (hl : ∀ j < k, (runs u).coeff j = (runs v).coeff j)
+  (hr : ∀ j < k, (runs u.reverse).coeff j = (runs v.reverse).coeff j) : S.card + 2 * k ≤ List.count true u
+LawBound.length_bound_sharp {d : ℕ} (hd : 2 ≤ d) {u v : List Bool} (law : Common ℚ d u v) (hne : u ≠ v) (S : Finset ℂ)
+  (hS : ∀ z ∈ S, z ≠ 0) (he : ∀ (x y : List Bool), Common ℚ d x y → ∀ z ∈ S, eval z (runs x) = eval z (runs y))
+  (hi : ∀ (x y : List Bool), Common ℚ d x y → ∀ j < d - 1, (runs x).coeff j = (runs y).coeff j) :
+  2 * S.card + 4 * (d - 1) ≤ u.length ∧ u.length = v.length
+'LawBound.trimmed_roots_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.length_bound_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+LawBound.common_reverse {d : ℕ} (hd : 0 < d) {u v : List Bool} (law : Common ℚ d u v) : Common ℚ d u.reverse v.reverse
+LawBound.runs_reverse (w : List Bool) (i j : ℕ) (h : i + j = List.count true w) :
+  (runs w).coeff i = (runs w.reverse).coeff j
+'LawBound.common_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.runs_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]

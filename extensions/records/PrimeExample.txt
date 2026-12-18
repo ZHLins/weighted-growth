@@ -1,0 +1,8 @@
+Constants.real_prime_window {p : ℕ} (hp : Nat.Prime p) :
+  ∃ a,
+    (∀ (i : Bool), IsUnit (a i)) ∧
+      WG.Journal.Subexp (two a) ∧
+        (∀ (u v : List Bool), u.length < p → v.length < p → (List.map a u).prod = (List.map a v).prod → u = v) ∧
+          List.replicate p false ≠ List.replicate p true ∧
+            (List.map a (List.replicate p false)).prod = (List.map a (List.replicate p true)).prod
+'Constants.real_prime_window' depends on axioms: [propext, Classical.choice, Quot.sound]

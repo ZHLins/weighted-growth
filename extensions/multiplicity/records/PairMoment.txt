@@ -1,0 +1,6 @@
+LawBound.pair_moment {n d : ℕ} (hd : 2 * n ≤ d) :
+  (∑ a ∈ boxPairs n, a.1.totient * a.2.totient) ^ 2 ≤
+    (∑ t ∈ orders d, t.totient) * (n ^ 2 * ∑ t ∈ orders d, repCount n t ^ 2)
+'LawBound.pair_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.repCount_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.pair_moment' depends on axioms: [propext, Classical.choice, Quot.sound]

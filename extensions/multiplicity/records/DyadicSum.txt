@@ -1,0 +1,2 @@
+LawBound.dyadic_sum (n : ℕ) : ∑ j ∈ Icc 1 n, n / j ≤ n * (Nat.log 2 n + 1)
+'LawBound.dyadic_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

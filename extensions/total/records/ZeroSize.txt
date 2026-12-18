@@ -1,0 +1,8 @@
+'FastLaw.TM.zero_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.zero_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.zero_no_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.zero_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.zero_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.zero_precision_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.zero_precision_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.zero_precision_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'FastLaw.price_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.pair_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.factor_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.amplitude_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

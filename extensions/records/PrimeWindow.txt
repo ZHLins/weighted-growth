@@ -1,0 +1,8 @@
+Constants.prime_window {K : Type} [Field K] [CharZero K] {p : ℕ} (hp : Nat.Prime p) {z : K} (prim : IsPrimitiveRoot z p)
+  (hz : IsOfFinOrder z) : Set.InjOn (fun w => (List.map (letter z hz) w).prod) {w | w.length < p}
+Constants.endpoint_collision {K : Type} [Field K] {p : ℕ} (hp : 1 < p) {z : K} (prim : IsPrimitiveRoot z p)
+  (hz : IsOfFinOrder z) :
+  List.replicate p false ≠ List.replicate p true ∧
+    (List.map (letter z hz) (List.replicate p false)).prod = (List.map (letter z hz) (List.replicate p true)).prod
+'Constants.prime_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.endpoint_collision' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+LawBound.depth_spec {d t : ℕ} (h : t ∈ orders d) : 1 ≤ depth d t ∧ fits d t (depth d t)
+LawBound.budget_iff {d r : ℕ} {z : ℂ} (hr : 0 < r) :
+  r ≤ depth d (orderOf z) ↔
+    ∃ a b, IsOfFinOrder a ∧ IsOfFinOrder b ∧ r * (minpoly ℚ a).natDegree + (minpoly ℚ b).natDegree ≤ d ∧ z = a * b
+'LawBound.depth_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.depth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+LawBound.cubic_gain {n d : ℕ} (h : 2 * n + 1 ≤ d) :
+  12 * ∑ t ∈ orders d, t.totient + n ^ 3 ≤ 12 * ∑ t ∈ orders d, t.totient * depth d t
+'LawBound.totient_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.totient_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.cubic_gain' depends on axioms: [propext, Classical.choice, Quot.sound]

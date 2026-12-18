@@ -1,0 +1,9 @@
+FastLaw.mem_fixImage {E : Type} [Field E] [Algebra ℚ E] {H : Type} [CommGroup H] (χ : Gal(E/ℚ) →* H) (x : E) (a : H) :
+  a ∈ fixImage χ x ↔ ∃ g, g x = x ∧ χ g = a
+FastLaw.same_image {E : Type} [Field E] [Algebra ℚ E] {H : Type} [CommGroup H] (χ : Gal(E/ℚ) →* H) {x y : E}
+  (h : ¬Disjoint (orb x) (orb y)) : fixImage χ x = fixImage χ y
+FastLaw.orbit_card {E : Type} [Field E] [Algebra ℚ E] {H : Type} [CommGroup H] (χ : Gal(E/ℚ) →* H)
+  (sur : Function.Surjective ⇑χ) (x : E) : (orb x).ncard * Nat.card ↥(fixImage χ x) = Nat.card H * (fiber χ x).ncard
+'FastLaw.mem_fixImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.same_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.orbit_card' depends on axioms: [propext, Classical.choice, Quot.sound]

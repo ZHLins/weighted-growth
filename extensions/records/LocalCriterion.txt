@@ -1,0 +1,19 @@
+def Constants.Local : (K : Type) → [Field K] → ℕ → Prop :=
+fun K [Field K] d =>
+  ∀ (H : Subgroup (GL (Fin d) K)),
+    (∀ (l : List ↥H), Group.IsVirtuallyNilpotent ↥(words l)) → Group.IsVirtuallyNilpotent ↥H
+def Constants.Positive : (K : Type) → [Field K] → ℕ → Prop :=
+fun K [Field K] d =>
+  ∀ (Y : Subsemigroup (GL (Fin d) K)), ¬WG.Journal.FreeInside Y ↔ Group.IsVirtuallyNilpotent ↥(Subgroup.closure ↑Y)
+Constants.finite_any {K G : Type} [Field K] [Group G] {d s : ℕ} (hd : 0 < d) (ρ : G →* Matrix (Fin d) (Fin d) K)
+  (inj : Function.Injective ⇑ρ) (a : Fin s → G) (nf : NoFreePair (fun x1 x2 => x1 * x2) a) :
+  Group.IsVirtuallyNilpotent ↥(Subgroup.closure (Set.range a))
+Constants.local_of_no_pair {K G : Type} [Field K] [Group G] {d : ℕ} (hd : 0 < d) (ρ : G →* Matrix (Fin d) (Fin d) K)
+  (inj : Function.Injective ⇑ρ) (Y : Subsemigroup G) (nf : ¬WG.Journal.FreeInside Y) (l : List ↥(Subgroup.closure ↑Y)) :
+  Group.IsVirtuallyNilpotent ↥(words l)
+Constants.fixed_dimension (K : Type) [Field K] {d : ℕ} (hd : 0 < d) : Local K d ↔ Positive K d
+'Constants.finite_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.local_of_no_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.fixed_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.local_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.positive_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

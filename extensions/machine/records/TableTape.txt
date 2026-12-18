@@ -1,0 +1,26 @@
+FastLaw.TM.F.tableAnswer {ι : Type} {b k w : ι → ℕ} {x : ι → Bits} {d s m a : ι → ℕ}
+  {A : (i : ι) → Fin (a i) → Hom.Mat ℚ (d i)} {f : (i : ι) → Fin (k i) → Hom.Mat ℚ (d i)}
+  {X : (i : ι) → Hom.Mat ℚ (d i)} (hw : F b x fun i => un (w i)) (hk : F b x fun i => un (k i))
+  (initial : F b x fun i => gridCode (w i) (initialGram (m i) (f i) (X i)))
+  (safe : ∀ (i : ι), SafeTable (A i) (s i) (m i) (f i) (X i)) (hd : ∀ (i : ι), 0 < d i)
+  (large : ∀ (i : ι), Hom.width (d i) (s i) ≤ w i) :
+  F b x fun i => zcode (w i) (table (fun u v => gramEntry u v (m i)) (numerator ∘ f i) (numerator (X i))).answer
+FastLaw.TM.F.tableReject {ι : Type} {b w : ι → ℕ} {x : ι → Bits} {d s m a : ι → ℕ}
+  {A : (i : ι) → Fin (a i) → Hom.Mat ℚ (d i)} {X : (i : ι) → Hom.Mat ℚ (d i)} {B : (i : ι) → List (Hom.Mat ℚ (d i))}
+  (hw : F b x fun i => un (w i)) (hk : F b x fun i => un (B i).length)
+  (initial : F b x fun i => gridCode (w i) (initialGram (m i) (B i).get (X i)))
+  (safe : ∀ (i : ι), SafeTable (A i) (s i) (m i) (B i).get (X i)) (hd : ∀ (i : ι), 0 < d i)
+  (large : ∀ (i : ι), Hom.width (d i) (s i) ≤ w i) : F b x fun i => [Hom.reject (m i) (B i) (X i)]
+'FastLaw.TM.positions_eq' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.phase_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.phase_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.phase_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.bit_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.phase_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.phase_answer_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Fits.state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.nextCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.tableStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.tableState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.tableAnswer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.tableReject' depends on axioms: [propext, Classical.choice, Quot.sound]

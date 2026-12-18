@@ -1,0 +1,4 @@
+Constants.binaryCode_injective : Function.Injective binaryCode
+'Constants.doubleLetter_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.char_zero_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.real_free' depends on axioms: [propext, Classical.choice, Quot.sound]

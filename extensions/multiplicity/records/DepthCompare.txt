@@ -1,0 +1,12 @@
+LawBound.budget_two_sides {d r s : ℕ} {a b : ℂ} (hr : 0 < r) (hs : 0 < s) (ha : IsOfFinOrder a) (hb : IsOfFinOrder b)
+  (hd : r * (minpoly ℚ a).natDegree + s * (minpoly ℚ b).natDegree ≤ d) : r + s - 1 ≤ depth d (orderOf (a * b))
+'LawBound.budget_two_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+LawBound.depth_extra (d : ℕ) (S : Finset ℕ) (pos : ∀ t ∈ S, 0 < t) :
+  ∑ t ∈ orders d, t.totient + ∑ t ∈ S, t.totient * (d - t.totient - 1) ≤ ∑ t ∈ orders d, t.totient * depth d t
+LawBound.depth_compare (d : ℕ) :
+  ∑ t ∈ orders d, t.totient + 2 * (d - 2) + 6 * (d - 3) ≤ ∑ t ∈ orders d, t.totient * depth d t
+LawBound.depth_strict {d : ℕ} (hd : 4 ≤ d) :
+  ∑ t ∈ orders d, t.totient + 2 * (d - 2) < ∑ t ∈ orders d, t.totient * depth d t
+'LawBound.depth_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.depth_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.depth_strict' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'FastLaw.TM.F.fixedProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.readDenominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.field_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.readMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.input_matrices_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.input_matrices' depends on axioms: [propext, Classical.choice, Quot.sound]

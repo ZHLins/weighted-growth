@@ -1,0 +1,6 @@
+'FastLaw.Hom.atZero' depends on axioms: [propext, Quot.sound]
+'FastLaw.Hom.dual_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.lower_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.word_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.one_variable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]

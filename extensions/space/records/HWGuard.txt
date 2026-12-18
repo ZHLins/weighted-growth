@@ -1,0 +1,11 @@
+def FastLaw.TM.Motion.Safe : (p : Op) → 1 < width p → Bits → Bool → ℕ → Prop :=
+fun p hw z b L =>
+  List.length z ≤ L ∧
+    (∃ n, run (guarded p hw) n (first p z) = last p b) ∧
+      ∀ (j : Fin (width p)) (n : ℕ),
+        -↑L ≤ Motion.head (guarded p hw) (first p z) j n ∧ Motion.head (guarded p hw) (first p z) j n ≤ ↑L
+'FastLaw.TM.Motion.graft_head' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.Motion.halt_head' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.Motion.track' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Motion.guard_track' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.BRun.hardware' depends on axioms: [propext, Classical.choice, Quot.sound]

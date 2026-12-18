@@ -1,0 +1,10 @@
+LawBound.tower_dvd {U V : IntermediateField ℚ ℂ} {ι : Type} [Fintype ι] {n : ℕ} {u v : List Bool}
+  (h : List.count true u = List.count true v) (a : ↥U) (b : ↥V) (hb : b ≠ 0) (e : Module.Basis ι ℚ ↥V)
+  (eq : ∀ (i : ι), (List.map (tower n a b (bridge U e i)) u).prod = (List.map (tower n a b (bridge U e i)) v).prod) :
+  (X - C (↑a * ↑b)) ^ n ∣ runs u - runs v
+'LawBound.Tower.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.Tower.observation_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.Tower.observation_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.Tower.successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.Tower.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.tower_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]

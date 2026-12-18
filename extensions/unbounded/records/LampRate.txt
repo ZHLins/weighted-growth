@@ -1,0 +1,26 @@
+Lamp.boundary :
+  (∀ (x : G), x ^ 4 = 1) ∧
+    (∀ (S : Set G), S.Finite → Finite ↥(Subgroup.closure S) ∧ ∃ k, Nat.card ↥(Subgroup.closure S) = 2 ^ k) ∧
+      (∀ (n : ℕ), (letters wt n).Finite ∧ (letters wt n).ncard = n) ∧
+        (omegaRate fun n => (letters wt n).ncard) = 0 ∧
+          (ENNReal.ofReal (Real.log 2 / 4) ≤ omegaRate fun n => (products f wt n).ncard) ∧
+            ¬WG.Journal.Weak fun n => (products f wt n).ncard
+'Lamp.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.log_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lamp.exponent_four : Monoid.exponent G = 4
+Lamp.generated_not_fc : ¬FC ↥(Subgroup.closure (Set.range f))
+'Lamp.order_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.exponent_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.orbit_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.not_fc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.generated_not_fc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lamp.products_all (n : ℕ) (hn : 0 < n) : 2 ^ (n / 4) ≤ (products f wt n).ncard
+'Lamp.full_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.translate_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.translate_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.partial_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.prefix_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.products_all' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,28 @@
+LawBound.rational_length_full.{u_1} {ι : Type u_1} {d : ℕ} {u v : List ι} (hd : 2 ≤ d) (law : Common ℚ d u v)
+  (hne : u ≠ v) : 2 * ∑ t ∈ orders d, t.totient + 4 * (d - 1) + 4 * (d - 2) ≤ u.length ∧ u.length = v.length
+LawBound.prime_length.{u_1} {ι : Type u_1} {d : ℕ} {u v : List ι} (hd : 2 ≤ d) (law : Common ℚ d u v) (hne : u ≠ v)
+  {k : ℕ} (hk : 3 * k ≤ d) (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p ∧ k < p ∧ p ≤ 2 * k) :
+  2 * ((∑ p ∈ P, (p - 1)) * ∑ m ∈ Finset.Icc 1 k, m.totient) + 4 * (d - 1) + 4 * (d - 2) ≤ u.length
+LawBound.full2.{u_1} {ι : Type u_1} {u v : List ι} (law : Common ℚ 2 u v) (hne : u ≠ v) :
+  8 ≤ u.length ∧ u.length = v.length
+LawBound.full3.{u_1} {ι : Type u_1} {u v : List ι} (law : Common ℚ 3 u v) (hne : u ≠ v) :
+  28 ≤ u.length ∧ u.length = v.length
+LawBound.full4.{u_1} {ι : Type u_1} {u v : List ι} (law : Common ℚ 4 u v) (hne : u ≠ v) :
+  44 ≤ u.length ∧ u.length = v.length
+LawBound.full5.{u_1} {ι : Type u_1} {u v : List ι} (law : Common ℚ 5 u v) (hne : u ≠ v) :
+  76 ≤ u.length ∧ u.length = v.length
+LawBound.full6.{u_1} {ι : Type u_1} {u v : List ι} (law : Common ℚ 6 u v) (hne : u ≠ v) :
+  148 ≤ u.length ∧ u.length = v.length
+LawBound.full10.{u_1} {ι : Type u_1} {u v : List ι} (law : Common ℚ 10 u v) (hne : u ≠ v) :
+  772 ≤ u.length ∧ u.length = v.length
+'LawBound.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.selected_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.rational_length_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.prime_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.certified_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.full2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.full3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.full4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.full5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.full6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.full10' depends on axioms: [propext, Classical.choice, Quot.sound]

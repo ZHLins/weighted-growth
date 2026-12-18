@@ -1,0 +1,20 @@
+'FastLaw.TM.count_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.matching_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+FastLaw.TM.quartic_sharp :
+  ∃ q,
+    ∃ (hw : 1 < width q),
+      ∃ C D,
+        0 < C ∧
+          0 < D ∧
+            FiniteGuard q ∧
+              ST.Hardware q ∧
+                (∀ (z : Bits), ∃ b, Quartic q hw z b C ∧ (b = true ↔ Accepts z)) ∧
+                  ∀ (d : ℕ) (hd : 2 ≤ d),
+                    have z := (zeroCase d ⋯).bits;
+                    Quartic q hw z true C ∧
+                      Lower q hw z (2 ^ (fourth z / 676)) ∧
+                        fourth z < D * (Motion.used q hw z).ncard ∧ fourth z < D * (ST.used q hw z).ncard
+'FastLaw.TM.quartic_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Motion.in_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.packed_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.in_count' depends on axioms: [propext, Classical.choice, Quot.sound]

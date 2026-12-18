@@ -1,0 +1,4 @@
+'FastLaw.TM.Case.Jbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.Janswer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.Jshort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.Jwide' depends on axioms: [propext, Classical.choice, Quot.sound]

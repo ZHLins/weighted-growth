@@ -1,0 +1,15 @@
+InfiniteGrowth.counterexample (K : Type) [Field K] :
+  ¬FiniteDimensional K (Space K) ∧
+    (∀ (x : Space K), ∃ N, ∀ (w : List (Fin 4)), N ≤ w.length → (List.map (localFamily K) w).prod x = 0) ∧
+      (∀ (w : List (Fin 4)), w ≠ [] → (List.map (localFamily K) w).prod ^ 2 = 0) ∧
+        Law (localFamily K) ∧
+          ¬Free (localFamily K) ∧
+            (∀ (n : ℕ), 0 < n → 2 ^ n ≤ (ball (localFamily K) n).ncard) ∧
+              (¬Weak fun n => (ball (localFamily K) n).ncard) ∧ ¬Roots fun n => (ball (localFamily K) n).ncard
+'InfiniteGrowth.word_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.law_excludes_free' depends on axioms: [propext, Quot.sound]
+'InfiniteGrowth.power_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.not_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.infinite_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.local_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]

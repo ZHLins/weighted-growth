@@ -1,0 +1,8 @@
+LawBound.tower_law {U V : IntermediateField ℚ ℂ} {d n : ℕ} {u v : List Bool} [FiniteDimensional ℚ ↥U]
+  [FiniteDimensional ℚ ↥V] (hd : 0 < d) (law : Common ℚ d u v) (a : ↥U) (b : ↥V) (W : ↥V →ₗ[ℚ] ↥U) (ha : IsOfFinOrder a)
+  (hb : IsOfFinOrder b) (dim : n * Module.finrank ℚ ↥U + Module.finrank ℚ ↥V ≤ d) :
+  (List.map (tower n a b W) u).prod = (List.map (tower n a b W) v).prod
+'LawBound.Tower.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.Tower.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.Tower.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.tower_law' depends on axioms: [propext, Classical.choice, Quot.sound]

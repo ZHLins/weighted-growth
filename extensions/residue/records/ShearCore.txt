@@ -1,0 +1,3 @@
+'FastLaw.Box.rotate_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.rotate_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.rotate_pow' depends on axioms: [propext, Classical.choice, Quot.sound]

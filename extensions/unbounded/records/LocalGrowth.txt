@@ -1,0 +1,12 @@
+ShortLaw.local_matrix.{u} {K : Type u} [Field K] {d : ℕ} (hd : 0 < d) (S : Subsemigroup (Matrix (Fin d) (Fin d) K)) :
+  LocallySlow S ↔ ¬WG.Journal.FreeInside S
+ShortLaw.local_rational {d : ℕ} (hd : 0 < d) (S : Subsemigroup (Matrix (Fin d) (Fin d) ℚ)) :
+  LocallySlow S ↔
+    ∀ (p : Bool → Matrix (Fin d) (Fin d) ℚ),
+      (∀ (i : Bool), p i ∈ S) → (List.map p (pair d).1).prod = (List.map p (pair d).2).prod
+ShortLaw.unbounded.{v} {F : ℕ → Type} [(n : ℕ) → Field (F n)] {ι : Type v} {x y : List ι}
+  (large : ∀ (n : ℕ), ∃ d, n ≤ d ∧ Constants.Common (F d) d x y) : x = y
+'ShortLaw.on_pair' depends on axioms: [propext, Quot.sound]
+'ShortLaw.local_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.local_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]

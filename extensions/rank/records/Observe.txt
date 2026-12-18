@@ -1,0 +1,4 @@
+'FastLaw.TM.Observe.word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Observe.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Observe.small_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Observe.growth' depends on axioms: [propext, Classical.choice, Quot.sound]

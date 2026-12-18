@@ -1,0 +1,4 @@
+'FastLaw.TM.Residual.linear_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Residual.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Residual.test_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Residual.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]

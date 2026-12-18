@@ -1,0 +1,4 @@
+LawBound.collision (n : ℕ) (T : Finset ℕ) : ∑ t ∈ T, repCount n t ^ 2 ≤ 2 * n * ∑ j ∈ Icc 1 n, n / j
+'LawBound.Collision.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.Collision.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.collision' depends on axioms: [propext, Classical.choice, Quot.sound]

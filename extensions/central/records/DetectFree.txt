@@ -1,0 +1,4 @@
+'FastLaw.TM.Detect.delimiter' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.Detect.pull_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Detect.push_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Detect.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]

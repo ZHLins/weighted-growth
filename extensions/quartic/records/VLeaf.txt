@@ -1,0 +1,4 @@
+'FastLaw.TM.V.fixedProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.localDim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.localMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.localLeaf' depends on axioms: [propext, Classical.choice, Quot.sound]

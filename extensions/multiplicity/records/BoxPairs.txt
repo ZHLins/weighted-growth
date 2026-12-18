@@ -1,0 +1,4 @@
+LawBound.boxPairs (n : ℕ) : Finset (ℕ × ℕ)
+LawBound.repCount (n t : ℕ) : ℕ
+'LawBound.boxPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.repCount' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'FastLaw.TM.Case.amount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.readEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.readRational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.toFixed' depends on axioms: [propext, Classical.choice, Quot.sound]

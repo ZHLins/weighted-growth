@@ -1,0 +1,9 @@
+def FastLaw.TM.Slim.Devices : Op → Op → Op → Prop :=
+fun c s p =>
+  (∀ (z : List Bool), ∃ n, Runs c (init (digits z)) (init (WG.Valid.valid z :: digits z)) n) ∧
+    (∀ (i : Case), ∃ n, Runs s (init (digits i.bits)) (init (digits (game.root (Sum.inl i)) ++ [false])) n) ∧
+      ∀ (i : Case), ∃ W P, Search.Serves p W P (game.counterEdges i.budget (count i))
+def FastLaw.TM.Slim.device : Op → Op → Op → Op :=
+fun c s p => (Op.pop 1).seq (Dispatch.route c (Search.Game.setupOp s p))
+'FastLaw.TM.Slim.Devices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.device' does not depend on any axioms

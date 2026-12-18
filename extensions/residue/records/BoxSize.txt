@@ -1,0 +1,4 @@
+'FastLaw.Box.short_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]

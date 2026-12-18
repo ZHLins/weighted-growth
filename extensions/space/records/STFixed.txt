@@ -1,0 +1,6 @@
+'FastLaw.TM.ST.finite_ctrl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.run_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.head_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.head_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.Path.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.right' depends on axioms: [propext, Classical.choice, Quot.sound]

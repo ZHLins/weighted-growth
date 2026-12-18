@@ -1,0 +1,6 @@
+InfiniteGrowth.many (n : ℕ) : ∃ S, 2 ^ n ≤ #S ∧ ∀ w ∈ S, w.length = n ∧ Good w
+'InfiniteGrowth.mem_goodWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.many' depends on axioms: [propext, Classical.choice, Quot.sound]

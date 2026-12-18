@@ -1,0 +1,3 @@
+LawBound.prime_products {d X : ℕ} (hX : 3 * X ≤ d) (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p ∧ X < p ∧ p ≤ 2 * X) :
+  (∑ p ∈ P, (p - 1)) * ∑ m ∈ Icc 1 X, m.totient ≤ ∑ t ∈ orders d, t.totient
+'LawBound.prime_products' depends on axioms: [propext, Classical.choice, Quot.sound]

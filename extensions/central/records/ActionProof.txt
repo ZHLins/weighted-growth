@@ -1,0 +1,4 @@
+'FastLaw.TM.Detect.factors_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Detect.reads_commuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Detect.reads_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Detect.growth' depends on axioms: [propext, Classical.choice, Quot.sound]

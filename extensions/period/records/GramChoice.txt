@@ -1,0 +1,9 @@
+FastLaw.Hom.homogeneous {d s : ℕ} (A : Fin s → Mat ℚ d) (hd : 0 < d) (hs : 0 < s) :
+  (answer A = true ↔ Slow A) ∧
+    (answer A = false ↔ WG.Public.Free A) ∧ (basis A).length ≤ capacity d ∧ capacity d ≤ 2 ^ (6 * d ^ 3)
+'FastLaw.Hom.cap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.reject_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.answer_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]

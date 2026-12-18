@@ -1,0 +1,3 @@
+'FastLaw.TM.Search.Game.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.Game.handlers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.Game.compile' depends on axioms: [propext, Classical.choice, Quot.sound]

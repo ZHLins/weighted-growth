@@ -1,0 +1,1 @@
+'FastLaw.TM.quartic_of_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]

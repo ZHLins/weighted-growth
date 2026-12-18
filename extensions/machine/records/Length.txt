@@ -1,0 +1,5 @@
+'FastLaw.TM.F.bitScan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.modAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.replicateBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.zeroBits' depends on axioms: [propext, Classical.choice, Quot.sound]

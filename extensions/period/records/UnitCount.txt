@@ -1,0 +1,6 @@
+FastLaw.abstract_card (k t X Y D : ℕ) (A B : Subgroup (ZMod (2 ^ (k + 1)))ˣ) (ab : Nat.card ↥(A ⊓ B) ≤ t) (pt : 0 < t)
+  (a : X * Nat.card ↥A = (2 ^ (k + 1)).totient * t) (b : Y * Nat.card ↥B = (2 ^ (k + 1)).totient * t) (xd : X ≤ D)
+  (yd : Y ≤ D) (union : A = B ∨ X + Y ≤ D) (left : ∀ b ∈ B, (Set.range fun a => (↑↑a - 1) * (↑b - 1)).ncard ≤ t)
+  (right : ∀ a ∈ A, (Set.range fun b => (↑↑b - 1) * (↑a - 1)).ncard ≤ t) : (2 ^ (k + 1)).totient ≤ D
+'FastLaw.gap_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.abstract_card' depends on axioms: [propext, Classical.choice, Quot.sound]

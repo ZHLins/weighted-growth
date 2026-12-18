@@ -1,0 +1,3 @@
+FastLaw.primitiveAuto (p : ℕ) [hp : Fact (Nat.Prime p)] {E : Type} [Field E] [a : Algebra ℚ E] [norm : Normal ℚ E]
+  {z : E} (hz : IsPrimitiveRoot z p) : ∃ σ, ∀ (k : ℕ), (σ ^ k) z = z → p - 1 ∣ k
+'FastLaw.primitiveAuto' depends on axioms: [propext, Classical.choice, Quot.sound]

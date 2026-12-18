@@ -1,0 +1,4 @@
+'FastLaw.Bareiss.reword_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Bareiss.reword_border' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Bareiss.reword_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Bareiss.reword_step' depends on axioms: [propext, Classical.choice, Quot.sound]

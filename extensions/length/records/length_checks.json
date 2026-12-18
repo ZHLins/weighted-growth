@@ -1,0 +1,77 @@
+{
+  "jordan_comparisons": 15345,
+  "table": [
+    {
+      "d": 2,
+      "distinct_orders": 2,
+      "R": 2,
+      "distinct_roots_bound": 4,
+      "including_ends": 8,
+      "full_bound": 8
+    },
+    {
+      "d": 3,
+      "distinct_orders": 5,
+      "R": 8,
+      "distinct_roots_bound": 16,
+      "including_ends": 24,
+      "full_bound": 28
+    },
+    {
+      "d": 4,
+      "distinct_orders": 6,
+      "R": 12,
+      "distinct_roots_bound": 24,
+      "including_ends": 36,
+      "full_bound": 44
+    },
+    {
+      "d": 5,
+      "distinct_orders": 9,
+      "R": 24,
+      "distinct_roots_bound": 48,
+      "including_ends": 64,
+      "full_bound": 76
+    },
+    {
+      "d": 6,
+      "distinct_orders": 13,
+      "R": 56,
+      "distinct_roots_bound": 112,
+      "including_ends": 132,
+      "full_bound": 148
+    },
+    {
+      "d": 10,
+      "distinct_orders": 32,
+      "R": 352,
+      "distinct_roots_bound": 704,
+      "including_ends": 740,
+      "full_bound": 772
+    },
+    {
+      "d": 20,
+      "distinct_orders": 103,
+      "R": 3800,
+      "distinct_roots_bound": 7600,
+      "including_ends": 7676,
+      "full_bound": 7748
+    },
+    {
+      "d": 50,
+      "distinct_orders": 559,
+      "R": 129216,
+      "distinct_roots_bound": 258432,
+      "including_ends": 258628,
+      "full_bound": 258820
+    },
+    {
+      "d": 100,
+      "distinct_orders": 2045,
+      "R": 1956576,
+      "distinct_roots_bound": 3913152,
+      "including_ends": 3913548,
+      "full_bound": 3913940
+    }
+  ]
+}

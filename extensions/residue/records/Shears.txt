@@ -1,0 +1,6 @@
+'FastLaw.Box.pack_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.diag_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.diag_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.shear_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.rich' depends on axioms: [propext, Classical.choice, Quot.sound]

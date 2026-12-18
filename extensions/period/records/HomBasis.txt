@@ -1,0 +1,5 @@
+'FastLaw.Hom.lift_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.clear_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.pool_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.push_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.cons_num' depends on axioms: [propext, Classical.choice, Quot.sound]

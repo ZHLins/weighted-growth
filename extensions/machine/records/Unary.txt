@@ -1,0 +1,8 @@
+'FastLaw.TM.F.minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.natLt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.natEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.euclid_size' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.F.gcdNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.lcmNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.coprimeTotal' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'FastLaw.TM.V.minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.natLt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.natEq' depends on axioms: [propext, Classical.choice, Quot.sound]

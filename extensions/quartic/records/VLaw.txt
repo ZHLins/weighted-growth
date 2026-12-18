@@ -1,0 +1,6 @@
+'FastLaw.TM.V.zmPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Sized.zmPair' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.V.zmPrepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.zmSwaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.zmCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.zmlaw' depends on axioms: [propext, Classical.choice, Quot.sound]

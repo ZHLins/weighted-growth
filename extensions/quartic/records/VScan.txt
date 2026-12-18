@@ -1,0 +1,6 @@
+'FastLaw.TM.BRun.cycle_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Space.run_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.pow' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+LawBound.runs_injective {u v : List Bool} (h : List.count true u = List.count true v) (e : runs u = runs v) : u = v
+LawBound.roots_bound {u v : List Bool} (h : List.count true u = List.count true v) (hne : u ≠ v) (S : Finset ℂ)
+  (he : ∀ z ∈ S, eval z (runs u) = eval z (runs v)) : S.card ≤ List.count true u
+LawBound.counts_equal {d : ℕ} (hd : 0 < d) {u v : List Bool} (law : Common ℚ d u v) :
+  List.count true u = List.count true v
+'LawBound.runs_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.roots_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.common_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.counts_equal' depends on axioms: [propext, Classical.choice, Quot.sound]

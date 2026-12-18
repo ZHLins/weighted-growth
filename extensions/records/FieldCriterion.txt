@@ -1,0 +1,18 @@
+Constants.exact_field {K F : Type} [Field K] [Field F] [Finite F] [Algebra F K] :
+  ({x | IsAlgebraic F x}.Finite ↔ Local K 2) ∧
+    (Local K 2 ↔ ∀ (d : ℕ), 0 < d → Local K d) ∧
+      (Local K 2 ↔ Positive K 2) ∧ (Positive K 2 ↔ ∀ (d : ℕ), 0 < d → Positive K d)
+Constants.both_fail {K F : Type} [Field K] [Field F] [Finite F] [Algebra F K] (h : {x | IsAlgebraic F x}.Infinite) :
+  ∃ H, (∀ (l : List ↥H), Finite ↥(words l)) ∧ ¬WG.Journal.FreeInside H.toSubsemigroup ∧ ¬Group.IsVirtuallyNilpotent ↥H
+Constants.extension_roots {K : Type} [Field K] (h : ∀ (d : ℕ), 0 < d → Local K d) (L : Type) [Field L] [Algebra K L]
+  [FiniteDimensional K L] : {x | IsOfFinOrder x}.Finite
+Constants.positive_characteristic (K : Type) [Field K] (p : ℕ) [CharP K p] [Fact (Nat.Prime p)] :
+  ({x | IsOfFinOrder x}.Finite ↔ Local K 2) ∧ ({x | IsOfFinOrder x}.Finite ↔ ∀ (d : ℕ), 0 < d → Positive K d)
+Constants.characteristic_zero {K : Type} [Field K] [CharZero K] [FiniteDimensional ℚ ↥(algebraicClosure ℚ K)] (d : ℕ) :
+  0 < d → Local K d ∧ Positive K d
+'Constants.exact_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.both_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.extension_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.extension_roots_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.positive_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.characteristic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

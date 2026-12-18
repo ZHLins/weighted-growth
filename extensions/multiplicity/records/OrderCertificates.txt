@@ -1,0 +1,13 @@
+def LawBound.OrderCertificate : ℕ → ℕ → Prop :=
+fun d N =>
+  ∃ T w,
+    (∀ t ∈ T, ∃ m n, 0 < m ∧ 0 < n ∧ m.Coprime n ∧ m * n = t ∧ w t * m.totient + n.totient ≤ d) ∧
+      N ≤ ∑ t ∈ T, t.totient * w t
+LawBound.orderCertificate10 : OrderCertificate 10 682
+'LawBound.certifySplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.orderCertificate2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.orderCertificate3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.orderCertificate4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.orderCertificate5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.orderCertificate6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.orderCertificate10' depends on axioms: [propext, Classical.choice, Quot.sound]

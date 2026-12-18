@@ -1,0 +1,4 @@
+'LawBound.multBy_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.lift_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.rational_degree' depends on axioms: [propext, Classical.choice, Quot.sound]

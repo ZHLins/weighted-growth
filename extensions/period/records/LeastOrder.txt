@@ -1,0 +1,18 @@
+FastLaw.minimal_split {E : Type} [Field E] [Algebra ℚ E] {x y : E} {n : ℕ} (hn : 0 < n) (hz : IsPrimitiveRoot (x / y) n)
+  (minimal : ∀ (σ : Gal(E/ℚ)), σ x = x → ∀ (j : ℕ), 1 < j → j ∣ n → IsPrimitiveRoot (σ y / y) j → j = n) :
+  (∀ (σ : Gal(E/ℚ)), σ x = x → σ y = y) ∨ ∃ σ, σ x = x ∧ IsPrimitiveRoot (σ y / y) n
+FastLaw.minimal_orbit {E : Type} [Field E] [Algebra ℚ E] [Normal ℚ E] {x y : E} {n : ℕ} (hn : 0 < n)
+  (hz : IsPrimitiveRoot (x / y) n) (fy : (orb y).Finite)
+  (minimal : ∀ (σ : Gal(E/ℚ)), σ x = x → ∀ (j : ℕ), 1 < j → j ∣ n → IsPrimitiveRoot (σ y / y) j → j = n) :
+  n.totient ≤ (orb x).ncard ∨ n.totient ≤ (orb y).ncard
+FastLaw.least_order_degree {E : Type} [Field E] [Algebra ℚ E] [Normal ℚ E] {x y : E} {n : ℕ} {P : ℚ[X]} (hP : P ≠ 0)
+  (hx : (aeval x) P = 0) (hy : (aeval y) P = 0) (hn : 0 < n) (hz : IsPrimitiveRoot (x / y) n)
+  (hmin :
+    ∀ (a b : E),
+      (aeval a) P = 0 →
+        (aeval b) P = 0 → a ≠ 0 → b ≠ 0 → ∀ (j : ℕ), 1 < j → j ∣ n → IsPrimitiveRoot (a / b) j → j = n) :
+  n.totient ≤ P.natDegree
+'FastLaw.nested_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.minimal_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.minimal_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.least_order_degree' depends on axioms: [propext, Classical.choice, Quot.sound]

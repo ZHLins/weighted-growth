@@ -1,0 +1,3 @@
+'Constants.finite_words_over_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.finite_words_of_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.infinite_constants' depends on axioms: [propext, Classical.choice, Quot.sound]

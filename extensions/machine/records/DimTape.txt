@@ -1,0 +1,8 @@
+'FastLaw.TM.Dim.twice_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Dim.addBit_runs' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.Dim.body_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Dim.scan_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Dim.decode_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Dim.decode_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Dim.decode_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Dim.decode_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

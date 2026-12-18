@@ -1,0 +1,2 @@
+'FastLaw.TM.Case.tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.selection' depends on axioms: [propext, Classical.choice, Quot.sound]

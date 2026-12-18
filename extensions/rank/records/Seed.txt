@@ -1,0 +1,3 @@
+'FastLaw.TM.Seed.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Seed.Cap.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Seed.Cap.start' depends on axioms: [propext, Classical.choice, Quot.sound]

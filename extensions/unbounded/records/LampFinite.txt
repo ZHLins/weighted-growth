@@ -1,0 +1,8 @@
+Lamp.fourth (g : G) : g ^ 4 = 1
+Lamp.two_group : IsPGroup 2 G
+Lamp.local_finite (S : Set G) (hs : S.Finite) : Finite ↥(Subgroup.closure S)
+Lamp.local_two (S : Set G) (hs : S.Finite) : ∃ k, Nat.card ↥(Subgroup.closure S) = 2 ^ k
+'Lamp.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.two_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.local_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.local_two' depends on axioms: [propext, Classical.choice, Quot.sound]

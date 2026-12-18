@@ -1,0 +1,7 @@
+'FastLaw.price_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.pair_width_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.amplitude_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.no_amplitude_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.L_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.N_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.amplitude_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

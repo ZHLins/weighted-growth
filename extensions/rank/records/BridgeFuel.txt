@@ -1,0 +1,4 @@
+'FastLaw.TM.Bridge.run_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Bridge.run_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Bridge.Cap.reduced_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Bridge.quick_correct' depends on axioms: [propext, Classical.choice, Quot.sound]

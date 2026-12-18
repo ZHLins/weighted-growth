@@ -1,0 +1,4 @@
+LawBound.length_bound {d : ℕ} (hd : 0 < d) {u v : List Bool} (law : Common ℚ d u v) (hne : u ≠ v) (S : Finset ℂ)
+  (he : ∀ (x y : List Bool), Common ℚ d x y → ∀ z ∈ S, Polynomial.eval z (runs x) = Polynomial.eval z (runs y)) :
+  2 * S.card ≤ u.length ∧ u.length = v.length
+'LawBound.length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

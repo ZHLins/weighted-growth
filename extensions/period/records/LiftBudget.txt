@@ -1,0 +1,13 @@
+FastLaw.L_tight (d : ℕ) (hd : 0 < d) : L d ≤ 2 ^ (6 * d - 1)
+FastLaw.N_tight (d : ℕ) (hd : 0 < d) : N d ≤ 2 ^ (6 * d ^ 3)
+'FastLaw.L_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.small_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.cover_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.B_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.L_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.N_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.N_sq_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.N_cube_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.N_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.N_sq_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.N_cube_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

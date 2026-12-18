@@ -1,0 +1,4 @@
+'FastLaw.TM.F.countFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.fitsField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.fieldUnary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.validateSmall' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+'FastLaw.TM.ST.Path.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.stopped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.hardware' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.boot_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.ST.convert' depends on axioms: [propext, Classical.choice, Quot.sound]

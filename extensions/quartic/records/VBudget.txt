@@ -1,0 +1,4 @@
+'FastLaw.TM.Slim.key_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.stack_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.grid_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.grid_thin' depends on axioms: [propext, Classical.choice, Quot.sound]

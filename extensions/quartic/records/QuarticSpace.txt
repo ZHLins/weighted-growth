@@ -1,0 +1,99 @@
+def FastLaw.TM.fourth : Bits → ℕ :=
+fun z => (List.length z + 1) ^ 4
+def FastLaw.TM.Quartic : (p : Op) → 1 < width p → Bits → Bool → ℕ → Prop :=
+fun p hw z b C => Motion.Facts p hw z b (C * fourth z) ∧ ST.Facts p hw z b (C * fourth z) ∧ Accounted p hw z
+def FastLaw.TM.Slim.game : Search.Game Slim.Idx :=
+{ cost := fun a => (Slim.data a).budget, key := Slim.key, size := fun a => Slim.count (Slim.data a), rank := Slim.rank,
+  answer := Slim.accept, check := Slim.check, finish := Slim.finishNode }
+def FastLaw.TM.Slim.key : Slim.Idx → Bits :=
+fun x =>
+  match x with
+  | Sum.inl i => WG.Gen.duo i.bits []
+  | Sum.inr r => WG.Gen.duo r.data.bits (Slim.code r)
+def FastLaw.TM.Slim.finishNode : Slim.Idx → Bits → Bits :=
+fun x x_1 =>
+  match x, x_1 with
+  | Sum.inl i, v =>
+    Slim.join (Slim.test i v) (Slim.startChild i v (Slim.first i (Slim.chosen i v) v))
+      (Slim.startChild i v (Slim.second i (Slim.chosen i v) v))
+  | Sum.inr r, v =>
+    if r.k = 0 then Search.tip (Slim.accept (Sum.inr r))
+    else Slim.join (Slim.factor r v) (Slim.child r (Slim.first r.data r.q v)) (Slim.child r (Slim.second r.data r.q v))
+def FastLaw.TM.Search.Game.Linear : {I : Type} → Search.Game I → Prop :=
+fun {I} G =>
+  (V G.cost G.key fun i => WG.Gen.un (G.size i)) ∧
+    V (fun a => G.cost (↑a).1) (fun a => G.addr (↑a).1 (↑a).2) fun a => G.finish (↑a).1 (↑a).2
+def FastLaw.TM.Search.Game.nextCounter : {I : Type} → Search.Game I → I → Bits → Bits :=
+fun {I} G i s =>
+  if List.isEmpty s = true then G.splitAtWord i (WG.Gen.un (G.size i))
+  else if List.headD s false = true then G.smallerWords i (List.tail s) else G.finish i (List.tail s)
+structure FastLaw.TM.Motion.Facts (p : Op) (hw : 1 < width p) (z : Bits) (b : Bool) (L : ℕ) : Prop
+number of parameters: 5
+fields:
+  FastLaw.TM.Motion.Facts.guard : FiniteGuard p
+  FastLaw.TM.Motion.Facts.cells : Motion.Cells p hw z b L
+  FastLaw.TM.Motion.Facts.support : ∀ (j : Fin (width p)) (n : ℕ),
+      Motion.Supported L (Motion.head (guarded p hw) (first p z) j n) ((run (guarded p hw) n (first p z)).tapes j)
+  FastLaw.TM.Motion.Facts.occupied : ∀ (j : Fin (width p)) (n : ℕ) (x : ℤ),
+      Motion.atPosition ((run (guarded p hw) n (first p z)).tapes j) x ≠ none →
+        (j, Motion.head (guarded p hw) (first p z) j n + x) ∈ Motion.used p hw z
+  FastLaw.TM.Motion.Facts.halt : ∃ n ≤ 2 ^ L,
+      run (guarded p hw) n (first p z) = last p b ∧
+        ↑(run (guarded p hw) n (first p z)).pc = cap p ∧ ∀ i < n, ↑(run (guarded p hw) i (first p z)).pc ≠ cap p
+constructor:
+  FastLaw.TM.Motion.Facts.mk {p : Op} {hw : 1 < width p} {z : Bits} {b : Bool} {L : ℕ} (guard : FiniteGuard p)
+    (cells : Motion.Cells p hw z b L)
+    (support :
+      ∀ (j : Fin (width p)) (n : ℕ),
+        Motion.Supported L (Motion.head (guarded p hw) (first p z) j n) ((run (guarded p hw) n (first p z)).tapes j))
+    (occupied :
+      ∀ (j : Fin (width p)) (n : ℕ) (x : ℤ),
+        Motion.atPosition ((run (guarded p hw) n (first p z)).tapes j) x ≠ none →
+          (j, Motion.head (guarded p hw) (first p z) j n + x) ∈ Motion.used p hw z)
+    (halt :
+      ∃ n ≤ 2 ^ L,
+        run (guarded p hw) n (first p z) = last p b ∧
+          ↑(run (guarded p hw) n (first p z)).pc = cap p ∧ ∀ i < n, ↑(run (guarded p hw) i (first p z)).pc ≠ cap p) :
+    Motion.Facts p hw z b L
+structure FastLaw.TM.ST.Facts (p : Op) (hw : 1 < width p) (z : Bits) (b : Bool) (L : ℕ) : Prop
+number of parameters: 5
+fields:
+  FastLaw.TM.ST.Facts.finite : ST.Hardware p
+  FastLaw.TM.ST.Facts.safe : ST.Safe p hw z b L
+  FastLaw.TM.ST.Facts.cells : (ST.used p hw z).Finite ∧ (ST.used p hw z).ncard ≤ L
+  FastLaw.TM.ST.Facts.halt : ∃ n < 2 ^ L,
+      ST.result p hw z n = WG.Single.Control.done b ∧
+        ∀ i < n, ∀ (c : Bool), ST.result p hw z i ≠ WG.Single.Control.done c
+constructor:
+  FastLaw.TM.ST.Facts.mk {p : Op} {hw : 1 < width p} {z : Bits} {b : Bool} {L : ℕ} (finite : ST.Hardware p)
+    (safe : ST.Safe p hw z b L) (cells : (ST.used p hw z).Finite ∧ (ST.used p hw z).ncard ≤ L)
+    (halt :
+      ∃ n < 2 ^ L,
+        ST.result p hw z n = WG.Single.Control.done b ∧
+          ∀ i < n, ∀ (c : Bool), ST.result p hw z i ≠ WG.Single.Control.done c) :
+    ST.Facts p hw z b L
+def FastLaw.TM.Accepts : Bits → Prop :=
+fun z =>
+  ∃ d, ∃ (_ : 0 < d), ∃ a, ∃ (_ : 0 < a), ∃ A, z = WG.EndToEnd.inputBits d (WG.MachineC.input A) ∧ WG.Journal.Subexp A
+FastLaw.TM.quartic_space :
+  ∃ p,
+    ∃ (hw : 1 < width p),
+      ∃ C, 0 < C ∧ FiniteGuard p ∧ ST.Hardware p ∧ ∀ (z : Bits), ∃ b, Quartic p hw z b C ∧ (b = true ↔ Accepts z)
+FastLaw.TM.rational_quartic :
+  ∃ p,
+    ∃ (hw : 1 < width p),
+      ∃ C,
+        0 < C ∧
+          FiniteGuard p ∧
+            ST.Hardware p ∧
+              (∀ (z : Bits), ¬Legal z → Quartic p hw z false C) ∧
+                ∀ (d a : ℕ) (A : Fin a → Hom.Mat ℚ d),
+                  0 < d →
+                    0 < a →
+                      Quartic p hw (WG.EndToEnd.inputBits d (WG.MachineC.input A)) (Hom.answer A) C ∧
+                        (Hom.answer A = true ↔ WG.Journal.Subexp A) ∧ (Hom.answer A = false ↔ WG.Public.Free A)
+'WG.Rate.rateEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Public.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WG.Uniform.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.quartic_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.rational_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+LawBound.depth_cap (d : ℕ) : 4 * ∑ t ∈ orders d, t.totient * depth d t ≤ #(orders d) * d ^ 2
+LawBound.extra_half {d h : ℕ} (le : 2 * h ≤ d) :
+  ∑ t ∈ orders d, t.totient + ∑ t ∈ orders h, t.totient ≤ ∑ t ∈ orders d, t.totient * depth d t
+'LawBound.depth_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.extra_half' depends on axioms: [propext, Classical.choice, Quot.sound]

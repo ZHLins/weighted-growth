@@ -1,0 +1,12 @@
+FastLaw.binary_degree {d : ℕ} (A : Matrix (Fin d) (Fin d) ℚ) (x y : AlgebraicClosure ℚ) (hx : (aeval x) A.charpoly = 0)
+  (hy : (aeval y) A.charpoly = 0) (k n : ℕ) (hz : IsPrimitiveRoot ((x / y) ^ n) (2 ^ (k + 1))) :
+  (2 ^ (k + 1)).totient ≤ d
+FastLaw.period_exact {d : ℕ} (hd : 2 ≤ d) (N : ℕ) : RationalPeriod d N ↔ B d ∣ N
+FastLaw.period_B (d : ℕ) : RationalPeriod d (B d)
+FastLaw.period_lower {d N : ℕ} (hd : 2 ≤ d) (hN : 0 < N) (per : RationalPeriod d N) : 2 ^ d ≤ N
+'FastLaw.powered_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.binary_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.binary_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.period_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.period_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.period_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

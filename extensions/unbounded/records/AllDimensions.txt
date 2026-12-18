@@ -1,0 +1,7 @@
+ShortLaw.shortest {d : ℕ} (hd : 2 ≤ d) :
+  ∃ n,
+    IsLeast (lengths d) n ∧
+      2 * ∑ i ∈ LawBound.orders d, i.totient * LawBound.depth d i + 4 * (d - 1) ≤ n ∧
+        d ^ 4 ≤ 10 ^ 20 * n * (Nat.log 2 d + 1) ∧ n ≤ L d ∧ L d ≤ 2 ^ (4 * d ^ 3)
+'ShortLaw.length_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortLaw.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,11 @@
+FastLaw.pairInfo (d k : ℕ) :
+  have b := pairLaw (fun x1 x2 => x1 ++ x2) d k [false] [true];
+  b.1 ≠ [] ∧ b.2 ≠ [] ∧ b.1 ≠ b.2 ∧ b.1.length = 4 ^ d * (k + 1) * 2 ^ d ∧ b.2.length = 4 ^ d * (k + 1) * 2 ^ d
+FastLaw.evalPairLaw.{u_1} {M : Type u_1} {m : M → M → M} (ev : List Bool → M)
+  (hm : ∀ (x y : List Bool), ev (x ++ y) = m (ev x) (ev y)) (d k : ℕ) (x y : List Bool) :
+  Prod.map ev ev (pairLaw (fun x1 x2 => x1 ++ x2) d k x y) = pairLaw m d k (ev x) (ev y)
+'FastLaw.prepare_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.prepare_length' depends on axioms: [propext]
+'FastLaw.pairInfo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.evalPrepare' depends on axioms: [propext]
+'FastLaw.evalPairLaw' depends on axioms: [propext]

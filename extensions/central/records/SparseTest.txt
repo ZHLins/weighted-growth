@@ -1,0 +1,3 @@
+'FastLaw.TM.MonoRows.quad_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.MonoRows.sparse_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.MonoRows.prune' depends on axioms: [propext, Classical.choice, Quot.sound]

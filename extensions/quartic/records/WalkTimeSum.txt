@@ -1,0 +1,4 @@
+'FastLaw.TM.Search.Game.charge_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.Game.charge_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.Game.charge_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.Game.charge_and' depends on axioms: [propext, Classical.choice, Quot.sound]

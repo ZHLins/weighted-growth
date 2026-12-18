@@ -1,0 +1,7 @@
+FastLaw.RationalPeriod (d N : ℕ) : Prop
+FastLaw.necessary {d N : ℕ} (hd : 2 ≤ d) (h : RationalPeriod d N) (j : ℕ) (hj : 0 < j) (le : j.totient ≤ d) : j ∣ N
+'FastLaw.realize_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.period_on_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.ratio_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.shifted_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]

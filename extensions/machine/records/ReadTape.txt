@@ -1,0 +1,6 @@
+'FastLaw.TM.F.walkRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.numRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.matrixFields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.skipFields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.readCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.readNext' depends on axioms: [propext, Classical.choice, Quot.sound]

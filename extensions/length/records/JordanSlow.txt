@@ -1,0 +1,6 @@
+LawBound.jordan_law {n : ℕ} {u v : List Bool} (hd : 0 < n) (law : Common ℚ (n + 1) u v) (c : ℚ) (hc : c = 1 ∨ c = -1) :
+  (List.map (jordan n c) u).prod = (List.map (jordan n c) v).prod
+'LawBound.Jordan.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.Jordan.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.Jordan.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.jordan_law' depends on axioms: [propext, Classical.choice, Quot.sound]

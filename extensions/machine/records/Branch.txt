@@ -1,0 +1,6 @@
+'FastLaw.TM.F.isEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.ite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]

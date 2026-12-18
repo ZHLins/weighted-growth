@@ -1,0 +1,6 @@
+Constants.locally_abelian {K : Type} [Field K] (l : List ↥(affineTorsion K)) : ∃ A, IsMulCommutative ↥A ∧ A.FiniteIndex
+Constants.torsion_obstruction {K : Type} [Field K] (h : {x | IsOfFinOrder x}.Infinite) :
+  ∃ H, (∀ (l : List ↥H), Group.IsVirtuallyNilpotent ↥(WG.Hull.words l)) ∧ ¬Group.IsVirtuallyNilpotent ↥H
+'Constants.locally_abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.affine_nonvirtual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.torsion_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

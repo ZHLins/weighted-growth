@@ -1,0 +1,12 @@
+Constants.finite_degree {F K : Type} [Field F] [Field K] [Algebra F K] [FiniteDimensional F ↥(algebraicClosure F K)]
+  (h : Bounds F) : Bounds K
+Constants.char_zero {K : Type} [Field K] [CharZero K] [FiniteDimensional ℚ ↥(algebraicClosure ℚ K)] : Bounds K
+Constants.finite_constants_iff {F K : Type} [Field F] [Field K] [Algebra F K] [Finite F] :
+  {x | IsAlgebraic F x}.Finite ↔ Bounds K
+Constants.torsion_iff (K : Type) [Field K] (p : ℕ) [CharP K p] [Fact (Nat.Prime p)] :
+  {x | IsOfFinOrder x}.Finite ↔ Bounds K
+'Constants.finite_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.char_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.finite_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.finite_constants_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.torsion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

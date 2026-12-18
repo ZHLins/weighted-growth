@@ -1,0 +1,6 @@
+Lamp.lamps_add (f g : F) : lamps f * lamps g = lamps (f + g)
+Lamp.move_add (s t : H) : move s * move t = move (s + t)
+Lamp.shift (t : H) (f : F) : move t * lamps f * move t = lamps fun x => f (x + t)
+'Lamp.lamps_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.lamps_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lamp.shift' depends on axioms: [propext, Classical.choice, Quot.sound]

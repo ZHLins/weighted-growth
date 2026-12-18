@@ -1,0 +1,10 @@
+InfiniteGrowth.binary_fifth (K : Type) [Field K] (w : List (Fin 2)) (hw : w ≠ []) : (List.map (binary K) w).prod ^ 5 = 0
+InfiniteGrowth.binary_local (K : Type) [Field K] (x : BinarySpace K) :
+  ∃ n, ∀ (w : List (Fin 2)), n ≤ w.length → (List.map (binary K) w).prod x = 0
+InfiniteGrowth.binary_many (K : Type) [Field K] (n : ℕ) (hn : 2 ≤ n) :
+  ∃ S,
+    2 ^ (n / 2) ≤ S.card ∧
+      (∀ w ∈ S, w ≠ [] ∧ w.length ≤ n) ∧
+        ∀ u ∈ S, ∀ v ∈ S, (List.map (binary K) u).prod = (List.map (binary K) v).prod → u = v
+'InfiniteGrowth.binary_code_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.binary_many' depends on axioms: [propext, Classical.choice, Quot.sound]

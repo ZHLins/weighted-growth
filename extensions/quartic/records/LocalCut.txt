@@ -1,0 +1,6 @@
+'FastLaw.TM.LocalCut.interleave_injective' depends on axioms: [propext]
+'FastLaw.TM.LocalCut.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.LocalCut.word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.LocalCut.retained' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.LocalCut.cut_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.LocalCut.cut' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,10 @@
+LawBound.moves_false {U V : Type} [AddCommGroup U] [Module ℚ U] [AddCommGroup V] [Module ℚ V] (A : U ≃ₗ[ℚ] U)
+  (B : V ≃ₗ[ℚ] V) (W : V →ₗ[ℚ] U) (x : U × V) : (moves A B W false) x = (x.1 + W x.2, x.2)
+LawBound.moves_true {U V : Type} [AddCommGroup U] [Module ℚ U] [AddCommGroup V] [Module ℚ V] (A : U ≃ₗ[ℚ] U)
+  (B : V ≃ₗ[ℚ] V) (W : V →ₗ[ℚ] U) (x : U × V) : (moves A B W true) x = (A x.1, B x.2)
+LawBound.block_law {U V : Type} [AddCommGroup U] [Module ℚ U] [AddCommGroup V] [Module ℚ V] [FiniteDimensional ℚ U]
+  [FiniteDimensional ℚ V] {d : ℕ} {u v : List Bool} (hd : 0 < d) (law : Common ℚ d u v) (A : U ≃ₗ[ℚ] U) (B : V ≃ₗ[ℚ] V)
+  (W : V →ₗ[ℚ] U) (ha : IsOfFinOrder A) (hb : IsOfFinOrder B) (dim : Module.finrank ℚ U + Module.finrank ℚ V ≤ d) :
+  (List.map (moves A B W) u).prod = (List.map (moves A B W) v).prod
+'LawBound.block_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.block_law' depends on axioms: [propext, Classical.choice, Quot.sound]

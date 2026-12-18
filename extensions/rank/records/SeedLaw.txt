@@ -1,0 +1,3 @@
+'FastLaw.TM.Seed.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Seed.vary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Seed.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

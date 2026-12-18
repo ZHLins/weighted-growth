@@ -1,0 +1,10 @@
+'FastLaw.TM.Visit.runs' does not depend on any axioms
+'FastLaw.TM.Visit.cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.runs_output_unique' depends on axioms: [propext]
+'FastLaw.TM.Visit.transfer' depends on axioms: [propext]
+'FastLaw.TM.all_runs_width_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.visit_width_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.runs_width_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.fixed_stage_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.prec_pass_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.prec_witness_not_poly' depends on axioms: [propext, Classical.choice, Quot.sound]

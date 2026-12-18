@@ -1,0 +1,7 @@
+Constants.affine_separates {K : Type} [Field K] (h : {x | IsOfFinOrder x}.Infinite) {u v : List Bool} (hne : u ≠ v) :
+  ∃ p, (List.map p u).prod ≠ (List.map p v).prod
+Constants.finite_separation {K : Type} [Field K] (h : {x | IsOfFinOrder x}.Infinite) {S : Set (List Bool)}
+  (hs : S.Finite) : ∃ p, Set.InjOn (fun w => (List.map p w).prod) S
+'Constants.collisions_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.affine_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.finite_separation' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'FastLaw.Bareiss.gram_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Bareiss.gram_verdict_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Bareiss.gram_verdict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Bareiss.gram_step' depends on axioms: [propext, Classical.choice, Quot.sound]

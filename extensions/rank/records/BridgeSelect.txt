@@ -1,0 +1,6 @@
+'FastLaw.TM.Bridge.Cap.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Bridge.Cap.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Bridge.Covered.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Bridge.Covered.reduced_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Bridge.all_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Bridge.probe_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

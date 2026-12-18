@@ -1,0 +1,92 @@
+"""Check the project edges in the native log against both declaration ledgers."""
+import json,sys
+from pathlib import Path
+from collections import defaultdict,deque
+base=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parent/'records'
+def lines(n):return (base/(n+'.txt')).read_text(encoding='utf8').splitlines()
+def ledger(s):return {l[2:]:l[0] for l in s if l.startswith(('T|','D|','U|','P|'))}
+native=lines('CheckNative')
+index=ledger(native)
+assert index==ledger(lines('CheckSecond'))
+graph=defaultdict(set)
+for line in native:
+    if line.startswith('E|'):
+        a,b=line[2:].split('\t')
+        assert index[a] in 'DT' and index[b] in 'DT'
+        graph[a].add(b)
+def tree(root):
+    assert index[root]=='T'
+    paths={root:[root]}
+    todo=deque([root])
+    while todo:
+        a=todo.popleft()
+        for b in sorted(graph[a]):
+            if b not in paths:
+                paths[b]=paths[a]+[b]
+                todo.append(b)
+    return paths
+machine='FastLaw.TM.Case.full_time'
+tm=lambda names:['FastLaw.TM.'+q for q in names.split()]
+whole='FastLaw.TM.all_inputs'
+validator='FastLaw.TM.polynomial_validator'
+checks={
+    whole:tm('Task.clocks Task.dispatch Task.raw_run Task.uniform Task.accept Task.journal Task.meaning Task.bad_cost Task.padded F.validate F.validateSmall F.fitsField F.countFixed F.fieldUnary F.bodyCheck F.consumeQ F.goodCheck F.trimCheck F.eat F.binaryGcd Case.square_tenth Case.decide_bits Case.selection F.testPair F.ask F.tableReject Case.input_matrices guard_sim_tight guard_clocks compiled')+
+      ['WG.Journal.real_ball_iff','WG.Valid.valid_iff','WG.Valid.answered','WG.Valid.uniqueTop','WG.Valid.singleRun','WG.Multi.simulate','WG.Public.matrix'],
+    validator:tm('compiled validate_all F.validate F.fitsField F.countFixed F.binaryLess F.goodCheck F.bodyCheck F.binaryGcd guard_sim_tight')+['WG.Valid.valid_iff'],
+    'FastLaw.TM.prec_witness_not_poly':tm('prec_pass_lower visit_width_lower zero_precision_threshold zero_size'),
+    'FastLaw.TM.all_runs_width_lower':tm('Visit.transfer Visit.cells runs_output_unique visit_width_lower'),
+    'FastLaw.TM.zero_answer':tm('zero_slow'),
+
+    machine:tm('Case.fast_machine Case.compile_bits Case.raw_of_bits Case.decide_bits Case.construct_basis Case.read_seeds Case.input_matrices Case.selection Case.fit_track Case.tick Case.process Case.offspring Case.mult_ok Case.finish Case.Janswer Case.Jshort Case.Jwide Case.Jbits Case.prec Case.amount Case.law Case.cap F.ask F.tableReject F.tableStep F.nextCell F.gramPower F.testPair F.evalWord F.mmul F.allPairs F.zdiv F.binaryProd F.binaryDiv F.period F.capacity F.scan cycle_pass track_good track_basis matrix_devices simulation_time')+
+      ['WG.Multi.simulate','WG.Single.binary','FastLaw.Hom.homogeneous','FastLaw.Hom.answer_equiv','FastLaw.Bareiss.safe_table','FastLaw.eval_safe','FastLaw.pair_scale_iff','WG.Public.matrix'],
+    'FastLaw.TM.Case.decide_bits':tm('Case.finish Case.selection Case.input_matrices F.testPair F.ask F.scan'),
+
+    'FastLaw.Hom.total_bound':['FastLaw.Hom.homogeneous','FastLaw.canonical_bits','FastLaw.Hom.execute_eq','FastLaw.Hom.every_table','FastLaw.Hom.every_pair','FastLaw.Hom.every_input','FastLaw.Hom.queue_bound','FastLaw.Hom.bit_bound','FastLaw.Hom.table_work','FastLaw.Setup.setup_spec','FastLaw.Setup.rounds','FastLaw.Binary.multiply_correct','FastLaw.Division.gcdBits_spec','FastLaw.Division.divBits_spec','FastLaw.Bareiss.safe_table','FastLaw.gram_det_sym_iff','FastLaw.Bareiss.condensation','FastLaw.Bareiss.table_verdict','FastLaw.Hom.lower_degree','FastLaw.pair_bidegree','WG.Public.matrix'],
+    'FastLaw.Hom.homogeneous':['FastLaw.Hom.selected','FastLaw.Hom.all_pairs','FastLaw.Hom.clear_independent','FastLaw.Hom.push_iff','FastLaw.Bareiss.table_verdict','FastLaw.rationalFinal'],
+    'FastLaw.Bareiss.safe_table':['FastLaw.Bareiss.reword_table','FastLaw.Bareiss.reword_step','FastLaw.reword_gram_minor_height'],
+    'FastLaw.Hom.directions_independent':[],
+    'FastLaw.pair_scale_iff':[],
+    'FastLaw.Bareiss.exact_division':['FastLaw.Bareiss.condensation'],
+    'FastLaw.theoremC':['FastLaw.rationalFinal','FastLaw.quad_stabilize','FastLaw.period_B','FastLaw.testGrowth','WG.Public.matrix','FastLaw.pair_spec','FastLaw.verdict_iff'],
+    'FastLaw.period_exact':['FastLaw.primeOrbit_bound','FastLaw.binary_degree','FastLaw.necessary','FastLaw.realize_monic','FastLaw.commute_hit'],
+    'FastLaw.shortest':['FastLaw.L_tight','FastLaw.B_tight','LawBound.charZero_length','LawBound.quartic_dimension','FastLaw.rationalFinal'],
+    'FastLaw.budgets':['FastLaw.price_upper','FastLaw.N_tight','FastLaw.counts','FastLaw.testGrowth'],
+    'FastLaw.N_lower':['FastLaw.B_lower'],
+    'FastLaw.least_order_degree':['FastLaw.nested_orbits','FastLaw.minimal_split'],
+    'FastLaw.reduced_degree':['FastLaw.cyclotomic_shift','FastLaw.scaling_support','FastLaw.period_dvd_orbit'],
+    'FastLaw.gram_minor_height':['FastLaw.gram_entry_height','FastLaw.minor_height','FastLaw.gram_width','WG.Height.word'],
+    'FastLaw.bareiss_numerator_height':[],
+    'InfiniteGrowth.characterization':['InfiniteGrowth.every_space','WG.Public.matrix','InfiniteGrowth.finite_alternative','InfiniteGrowth.binary_growth','InfiniteGrowth.binary_split'],
+    'InfiniteGrowth.every_space':['InfiniteGrowth.binary_local','InfiniteGrowth.binary_fourth_ne','InfiniteGrowth.extend_ball'],
+    'ShortLaw.shortest':['ShortLaw.common','ShortLaw.length_upper','ShortLaw.Qupper_sharp',
+        'LawBound.charZero_length','LawBound.quartic_dimension','ShortLaw.rationalLaw'],
+    'ShortLaw.theoremC':['ShortLaw.rationalLaw','ShortLaw.testGrowth','WG.Public.matrix'],
+    'ShortLaw.unbounded':['ShortLaw.path_bound','ShortLaw.Path.read'],
+    'ShortLaw.local_matrix':['WG.Public.matrix'],
+    'ShortLaw.local_rational':['ShortLaw.common','ShortLaw.local_matrix'],
+    'InfiniteGrowth.binary_counterexample':['InfiniteGrowth.many','InfiniteGrowth.binary_local','InfiniteGrowth.binary_fifth','InfiniteGrowth.binary_growth'],
+    'InfiniteGrowth.counterexample':['InfiniteGrowth.many','InfiniteGrowth.locally_zero','InfiniteGrowth.local_growth'],
+    'FCGrowth.large_of_generated':['FCGrowth.collect','FCGrowth.finite_part','WG.Rate.expensive','WG.Rate.compare'],
+    'Lamp.boundary':['Lamp.local_finite','Lamp.fast','Lamp.products_lower'],
+    'Lamp.products_all':['Lamp.prefix_table','Lamp.partial_cross'],
+    'Lamp.exponent_four':['Lamp.order_four'],
+    'Lamp.generated_not_fc':[],
+    'WG.Public.matrix':[],
+    'WG.Uniform.theoremC':[],
+    'WG.Rate.rateEquality':[]
+}
+skip=['WG.Short.certificate','WG.Short.lower','WG.Eight.optimal']+['LawBound.tower'+str(d) for d in [2,3,4,5,6,10]]
+excluded_from_time=['WG.EndToEnd.full_time','WG.Valid.allStrings','FastLaw.Hom.total_bound','FastLaw.budgets']
+results={}
+for name,targets in checks.items():
+    reach=tree(name)
+    assert all(t in reach for t in targets),(name,[t for t in targets if t not in reach])
+    if name==validator:
+        assert not set(tm('Case.decide_bits Case.selection F.testPair')).intersection(reach)
+    if name in (machine,whole,validator):
+        assert set(excluded_from_time).isdisjoint(reach),sorted(set(excluded_from_time).intersection(reach))
+    if name in (whole,validator,machine,'FastLaw.theoremC','FastLaw.shortest','FastLaw.budgets','FastLaw.Hom.total_bound','FastLaw.Hom.homogeneous'):
+        assert not {'FastLaw.reduced_degree','FastLaw.least_order_degree','FastLaw.exhaustive','WG.Short.certificate'}.intersection(reach)
+    assert set(skip).isdisjoint(reach),(name,sorted(set(skip).intersection(reach)))
+    results[name]=dict(declarations=len(reach),required={t:reach[t] for t in targets})
+print(json.dumps(dict(roots=results,absent=skip,absent_from_machine=excluded_from_time,checked_exclusions_on=[machine,whole,validator],edge_count=sum(map(len,graph.values()))),indent=2))

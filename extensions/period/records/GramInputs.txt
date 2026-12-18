@@ -1,0 +1,3 @@
+'FastLaw.gram_reword_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.gram_partial_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.gram_input_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

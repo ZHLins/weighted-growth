@@ -1,0 +1,12 @@
+InfiniteGrowth.family (K : Type) [Field K] (i : Fin 4) : Module.End K (Space K)
+InfiniteGrowth.word_square (K : Type) [Field K] (w : List (Fin 4)) (hw : w ≠ []) : (List.map (family K) w).prod ^ 2 = 0
+InfiniteGrowth.word_inj (K : Type) [Field K] {u v : List (Fin 4)} (hu : Good u) (hv : Good v)
+  (eq : (List.map (family K) u).prod = (List.map (family K) v).prod) : u = v
+'InfiniteGrowth.prepend_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.prepend_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.word_prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.word_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.word_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.word_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.word_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.word_inj' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+LawBound.jordan_false (n : ℕ) (c : ℚ) (z : Shift.Space n) :
+  (jordan n c false) z = (fun j => (if ↑j = 0 then z.2 else 0) + z.1 j, z.2)
+LawBound.jordan_true (n : ℕ) (c : ℚ) (z : Shift.Space n) :
+  (jordan n c true) z = (fun j => c * z.1 j + if ↑j = 0 then 0 else z.1 ⟨↑j - 1, ⋯⟩, z.2)
+'LawBound.jordan_true' depends on axioms: [propext, Classical.choice, Quot.sound]

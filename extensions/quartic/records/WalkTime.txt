@@ -1,0 +1,4 @@
+'FastLaw.TM.Search.Game.check_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.Game.failed_guess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.Game.failed_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.Game.failed_search' depends on axioms: [propext, Classical.choice, Quot.sound]

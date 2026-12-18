@@ -1,0 +1,8 @@
+'FastLaw.TM.Search.single_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.Delay.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.Trail.return_pc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.Trail.solve_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.Delay.first' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.Search.Delay.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.Delay.yes' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.Search.Delay.multi' depends on axioms: [propext, Classical.choice, Quot.sound]

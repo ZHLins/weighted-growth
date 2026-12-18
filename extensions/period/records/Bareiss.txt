@@ -1,0 +1,6 @@
+'FastLaw.Bareiss.condensation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Bareiss.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Bareiss.exact_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Bareiss.exact_division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Bareiss.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Bareiss.last_entry' depends on axioms: [propext, Classical.choice, Quot.sound]

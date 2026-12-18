@@ -1,0 +1,4 @@
+'FastLaw.TM.Case.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.mag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.prec' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'FastLaw.Box.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.large_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.explicit_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.no_poly_list' depends on axioms: [propext, Classical.choice, Quot.sound]

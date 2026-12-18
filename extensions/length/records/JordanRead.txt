@@ -1,0 +1,4 @@
+LawBound.jordan_dvd {n : ℕ} {u v : List Bool} {c : ℚ}
+  (e : (List.map (jordan n c) u).prod = (List.map (jordan n c) v).prod) : (X - C ↑c) ^ n ∣ runs u - runs v
+'LawBound.jordan_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.jordan_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]

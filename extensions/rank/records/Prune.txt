@@ -1,0 +1,3 @@
+'FastLaw.TM.Seed.linear_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Seed.commute_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Seed.prune' depends on axioms: [propext, Classical.choice, Quot.sound]

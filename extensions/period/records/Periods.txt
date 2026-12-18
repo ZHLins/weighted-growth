@@ -1,0 +1,6 @@
+FastLaw.period_bound {E : Type} [Field E] [Algebra ℚ E] {d p n : ℕ} [Fact (Nat.Prime p)] (A : Matrix (Fin d) (Fin d) ℚ)
+  {x y : E} (hx : (aeval x) A.charpoly = 0) (hy : (aeval y) A.charpoly = 0) (hz : IsPrimitiveRoot ((x / y) ^ n) p)
+  (σ : Gal(E/ℚ)) (period : ∀ (k : ℕ), (σ ^ k) ((x / y) ^ n) = (x / y) ^ n → p - 1 ∣ k) : p - 1 ≤ d
+'FastLaw.eigen_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.ratio_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.period_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

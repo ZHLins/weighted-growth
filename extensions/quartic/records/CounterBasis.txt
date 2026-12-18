@@ -1,0 +1,3 @@
+'FastLaw.TM.Search.Game.counter_handlers' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.Search.Game.run_counter_shown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.Game.run_counter' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'FastLaw.TM.Dispatch.keep_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Dispatch.negate_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Dispatch.reject_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Dispatch.all_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Dispatch.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.space_dispatch' depends on axioms: [propext, Classical.choice, Quot.sound]

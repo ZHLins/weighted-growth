@@ -1,0 +1,81 @@
+{
+  "root": "LawBound.rational_length_full",
+  "reachable_including_root": 1748,
+  "paths": {
+    "WG.Public.matrix": [
+      "LawBound.rational_length_full",
+      "LawBound.selected_full",
+      "LawBound.initial_equal",
+      "LawBound.Shift.slow",
+      "WG.Public.matrix"
+    ],
+    "Constants.Common": [
+      "LawBound.rational_length_full",
+      "Constants.Common"
+    ],
+    "LawBound.selected_full": [
+      "LawBound.rational_length_full",
+      "LawBound.selected_full"
+    ],
+    "LawBound.distinct_binary": [
+      "LawBound.rational_length_full",
+      "LawBound.selected_full",
+      "LawBound.distinct_binary"
+    ],
+    "LawBound.value_product": [
+      "LawBound.rational_length_full",
+      "LawBound.selected_full",
+      "LawBound.all_values",
+      "LawBound.value_product"
+    ],
+    "LawBound.block_law": [
+      "LawBound.rational_length_full",
+      "LawBound.selected_full",
+      "LawBound.all_values",
+      "LawBound.value_product",
+      "LawBound.block_law"
+    ],
+    "LawBound.cyclotomic_count": [
+      "LawBound.rational_length_full",
+      "LawBound.selected_full",
+      "LawBound.cyclotomic_count"
+    ],
+    "LawBound.initial_equal": [
+      "LawBound.rational_length_full",
+      "LawBound.selected_full",
+      "LawBound.initial_equal"
+    ],
+    "LawBound.jordan_law": [
+      "LawBound.rational_length_full",
+      "LawBound.selected_full",
+      "LawBound.signs",
+      "LawBound.jordan_law"
+    ],
+    "LawBound.jordan_dvd": [
+      "LawBound.rational_length_full",
+      "LawBound.selected_full",
+      "LawBound.signs",
+      "LawBound.jordan_dvd"
+    ],
+    "LawBound.length_bound_multiple": [
+      "LawBound.rational_length_full",
+      "LawBound.selected_full",
+      "LawBound.length_bound_multiple"
+    ],
+    "LawBound.common_reverse": [
+      "LawBound.rational_length_full",
+      "LawBound.selected_full",
+      "LawBound.length_bound_multiple",
+      "LawBound.common_reverse"
+    ]
+  },
+  "example_sizes": {
+    "2": 1747,
+    "3": 1750,
+    "4": 1751,
+    "5": 1754,
+    "6": 1758,
+    "10": 1777
+  },
+  "excluded_reachable": []
+}

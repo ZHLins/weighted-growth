@@ -2,11 +2,15 @@
 
 Helin Zhao · Beijing Starixs Technology Co., Ltd. · [ORCID iD 0009-0009-9979-1722](https://orcid.org/0009-0009-9979-1722)
 
-[Manuscript](WeightedGrowth.pdf) · [LaTeX](paper/main.tex) · [Statement map](Statements.md) · [Reproduction notes](verification/README.md)
+[Reading edition](Core.pdf) · [Full paper with appendices](WeightedGrowth.pdf) · [LaTeX](paper/main.tex) · [Reading edition source](paper/reading.tex) · [Statement map](Statements.md) · [Reproduction notes](#reproduce-the-checks) · [Algorithms and supplementary checks](Guide.md)
 
 We give a candidate argument for the growth alternative for finitely generated matrix semigroups over arbitrary fields. Its counting step compares the growth of weighted products in a virtually nilpotent group with that of the distinct letter values. The manuscript has not undergone independent expert review. We make no priority claim.
 
-The numbering follows the [published article by Cedó and Okniński](https://doi.org/10.1016/j.aim.2006.11.004). Conjectures 4.4, 4.5 and 4.6 in the journal correspond to 4.1, 4.2 and 4.3 in the preprint.
+Conjecture numbers follow the [published article by Cedó and Okniński](https://doi.org/10.1016/j.aim.2006.11.004). Conjectures 4.4, 4.5 and 4.6 in the journal correspond to 4.1, 4.2 and 4.3 in the preprint.
+
+[Combined replay](extensions/structured/records/summary.json) · [Dimension criterion](extensions/unbounded/records/Characterization.txt) · [Dependency audit](extensions/structured/records/paths.json)
+
+The main argument passes from the weighted counting estimate in Section 2 through the local group reduction in Section 3 to rank induction in Section 4. Theorem C states the two machine bounds. Section 5.4 explains their constants and Section D.2 accounts for compilation and execution. Section 6 shows why the growth alternative requires finite dimension. The appendices contain supporting proofs, refinements and implementation details.
 
 ## Inspect the statements
 
@@ -18,16 +22,31 @@ The numbering follows the [published article by Cedó and Okniński](https://doi
 | B | `WG.Public.matrix` | Arbitrary field, positive dimension, finite nonempty family. The free pair and the identity range over the generated semigroup. |
 | Journal 4.4 | `WG.Journal.conjecture44` | An explicit subsemigroup with a finite generating family. The growth predicate excludes an eventual exponential lower bound. |
 | C | `WG.Uniform.theoremC` | Exact rational matrices. A common word pair depends only on dimension. |
-| Time bounds | `WG.EndToEnd.full_time` and `WG.Valid.allStrings` | The polynomial bounds for fixed dimension cover canonical legal inputs. The separate all-string bound is computable. |
-| Dimension two | `WG.Eight.optimal` and `WG.Scan.threeScans` | The optimal maximum side length is eight over a field admitting a real embedding. The scan bound counts list visits. |
+| C, machine bounds | `WG.EndToEnd.full_time` and [`BodyCheck.rational_pipeline`](checks/ManuscriptCheck.lean) | On each canonical rational input, the two timed machines and the finite test agree. |
+| Finite dimension, Corollary 6.3 | [Dimension criterion](extensions/unbounded/Characterization.lean) and [two operators](extensions/unbounded/BinaryBound.lean) | On every infinite-dimensional space there exist two operators generating exponential growth. Each positive product has fifth power zero. For each vector all sufficiently long words annihilate it. |
 
-The [statement map](Statements.md) links the results to their proofs. Section 4 follows the spectral and linear argument of the formal development. The interpretation of the published statements remains a separate mathematical question.
+## Checking the paper against Lean
+
+[ManuscriptCheck.lean](checks/ManuscriptCheck.lean) · [Statements and definitions](checks/ManuscriptCheck.txt) · [35 axiom reports](checks/ManuscriptAxioms.txt)
+
+The [combined check](extensions/structured/records/summary.json) covers 314 modules. The native Lean kernel and Lean4Lean accepted the same 13,262 declarations, including 9,132 theorems. They share imported libraries and the object loader. A [dependency check](extensions/structured/records/paths.json) covers the extensions. The historical module has its own records.
+
+The manuscript check queries 31 of those theorems and adds four proofs checked separately by native Lean. These four are outside the replay totals.
+
+| Paper | What the additional proof checks |
+|---|---|
+| Theorem B | `BodyCheck.matrix_on_S` quantifies both the free pair and all substitutions for an identity over the specified semigroup. |
+| Theorem C | `BodyCheck.rational_pipeline` relates both machine outputs to the journal growth predicate, the specified identity and the finite verdict on the same input. It includes the two step bounds and the bound on retained products. |
+| Proposition 6.1 | `BodyCheck.local_theoremC_word` uses the exact words of Theorem C for an arbitrary rational matrix semigroup. |
+| Theorem 6.2 | `BodyCheck.countable_bases` gives bases indexed by the natural numbers for the two spaces in the construction. |
+
+All 35 reports list only `propext`, `Classical.choice` and `Quot.sound`. The correspondence between the formal predicates and the published questions remains a matter for mathematical review. The two-generator construction proves fifth-power vanishing. The separate observation about cube-free words uses a literature result outside this check.
+
+Theorem C uses a computable factor depending on the dimension. A uniform polynomial bound in total input length for variable dimension remains open in this work. Separate algorithms have different time and space guarantees. See the [algorithm guide](Guide.md) for their hypotheses and the limits of the Python implementations.
 
 ## Reproduce the checks
 
-The sources were compiled with Lean and Mathlib 4.36.0 on native Windows x64 and under WebAssembly. The two builds agree on the 5,098 joint theorems, declaration names and kinds, project references and 3,024 requested axiom reports. A native [Lean4Lean replay](verification/secondary/README.md) checked the same 8,072 declarations in one pass. The historical module runs separately and has overlapping definitions.
-
-These commands inspect saved records using Python 3.11 or later.
+The [pinned environment](lake-manifest.json) uses Lean 4.36.0 and Mathlib. Run the following from the repository root with Python 3.11 or later. On Windows, use `python` if appropriate. The first three commands inspect the archived evidence without rebuilding the proof terms.
 
 ~~~console
 python3 -B verification/lockcheck.py
@@ -35,35 +54,17 @@ python3 -B verification/ledger.py
 python3 -B verification/native/audit_records.py
 ~~~
 
-For a fresh native run, keep the supplied [Lake lock](lake-manifest.json). Replace python3 with python on Windows when appropriate. Start with unused output directories.
+For a source rebuild, start with unused output directories. The combined check obtains the pinned secondary checker sources unless supplied locally. The last command compiles the additional proofs, compares the transcript, checks the axiom reports and looks up the 31 earlier results in both replay ledgers.
 
 ~~~console
 lake exe cache get
 python3 -B verification/lockcheck.py --installed
 lake env python3 -B verification/native.py native-results --keep-olean
-lake env python3 -B verification/secondary/recheck.py native-results --output secondary-results
+lake env python3 -B extensions/structured/verify.py . native-results combined-results
+lake env python3 -B checks/check_manuscript.py combined-results
 ~~~
 
-The first command obtains the dependencies and cache artifacts. The last fetches hash-locked checker sources unless a local source directory is supplied. See the [environment and trust boundaries](verification/README.md), [native guide](verification/native/README.md) and [secondary checker](verification/secondary/README.md). The manuscript builds from the self-contained LaTeX source in paper/main.tex.
-
-## Supplementary checks for Section 4
-
-The [local-to-global statement](https://www.sciencedirect.com/science/article/pii/0022404995001045) appears in Okniński and Salwa (1995), Corollary 2, p. 217. Their Theorem 1 and assertion (*) on p. 212 cover the invertible semigroup criterion. We include a proof following the Lean development.
-
-* [LocalEquivalence.lean](audit/LocalEquivalence.lean) states the two directions of Proposition 4.13 for any multiplicatively closed family in the general linear group over a finitely generated field. [Statements and axioms](audit/extra/LocalEquivalence.txt).
-* [FieldBoundary.lean](audit/FieldBoundary.lean) checks the counterexample over the algebraic closure of the field of two elements. [Statements and axioms](audit/extra/FieldBoundary.txt).
-
-After the native build above, use a fresh output directory for the combined replay.
-
-~~~console
-lake env python3 -B audit/check_extra.py . native-results extra-results
-~~~
-
-This command uses the same pinned secondary checker as the main replay. Supply its sources with --source if working offline. The two supplementary files were checked natively. The [four-module replay](audit/extra/summary.json) includes the two main files and gives 8,099 checked declarations, including 5,120 theorem declarations. Only the [additional 27 declarations](audit/extra/extra-declarations.tsv) are new to that count. Some are generated by Lean. The historical module remains separate. For the raw logs see [Lean](audit/extra/CheckNative.txt) and [Lean4Lean](audit/extra/CheckSecond.txt).
-
-## Finite checks
-
-Run python3 checks/law8.py to partition the nonempty binary words of length at most eight by their signatures on the specified matrix pairs. Run python3 checks/short_test.py for the finite comparison between the dimension-two test and a lift. The Lean examples in [ScanExamples.lean](checks/ScanExamples.lean) call WG.Scan.run over the rationals. The [recorded pairs](checks/ScanExamples.txt) give acceptance and list visits. The examples and Python runs are diagnostic only.
+See the [verification notes](verification/README.md), [native guide](verification/native/README.md), [secondary checker](verification/secondary/README.md) and [further checks](Guide.md). The PDFs are built from the standalone files in [paper](paper/).
 
 ## Authorship and use
 

@@ -1,0 +1,19 @@
+def Constants.Common.{v} : (K : Type) → [Field K] → ℕ → {ι : Type v} → List ι → List ι → Prop :=
+fun K [Field K] d {ι} u v =>
+  ∀ (s : ℕ),
+    0 < s →
+      ∀ (A : Fin s → Square K d),
+        WG.Journal.Subexp A →
+          ∀ (p : ι → Square K d),
+            (∀ (i : ι), p i ∈ Subsemigroup.closure (Set.range A)) → (List.map p u).prod = (List.map p v).prod
+def Constants.FreeOn : (K : Type) → [Field K] → ℕ → Set (List Bool) → Prop :=
+fun K [Field K] d S =>
+  ∃ p, (∀ (i : Bool), IsUnit (p i)) ∧ WG.Journal.Subexp (two p) ∧ Set.InjOn (fun w => (List.map p w).prod) S
+Constants.finite_balls {K L : Type} [Field K] [Field L] {d n : ℕ} (hd : 0 < d) (le : n ≤ d)
+  (h : {x | IsOfFinOrder x}.Infinite) (f : ↥(affineTorsion L) →* Square K n) (hf : Function.Injective ⇑f)
+  {S : Set (List Bool)} (hs : S.Finite) : FreeOn K d S
+'Constants.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.image_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.finite_balls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.trivial_of_free_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.infinite_roots_no_law' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,13 @@
+InfiniteGrowth.binary_counterexample (K : Type) [Field K] :
+  ¬FiniteDimensional K (BinarySpace K) ∧
+    (∀ (x : BinarySpace K), ∃ N, ∀ (w : List (Fin 2)), N ≤ w.length → (List.map (binary K) w).prod x = 0) ∧
+      (∀ (w : List (Fin 2)), w ≠ [] → (List.map (binary K) w).prod ^ 5 = 0) ∧
+        Law (binary K) ∧
+          ¬Free (binary K) ∧
+            (∀ (n : ℕ), 2 ≤ n → 2 ^ (n / 2) ≤ (ball (binary K) n).ncard) ∧
+              (¬Weak fun n => (ball (binary K) n).ncard) ∧ ¬Roots fun n => (ball (binary K) n).ncard
+'InfiniteGrowth.good_two' depends on axioms: [propext, Quot.sound]
+'InfiniteGrowth.binary_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.binary_fourth_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.binary_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.binary_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]

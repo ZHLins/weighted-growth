@@ -1,0 +1,95 @@
+FastLaw.canonical_bits {d a : ℕ} (A : Fin a → Matrix (Fin d) (Fin d) ℚ) :
+  have s := (inputBits d (input A)).length;
+  a ≤ s ∧ ∀ (i : Fin a), InputBits (A i) s
+'FastLaw.canonical_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Binary.full_adder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Binary.sum_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Binary.sum_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Binary.split_product' depends on axioms: [propext, Quot.sound]
+'FastLaw.Binary.partial_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Binary.multiply_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Binary.intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Binary.multiply_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Binary.signed_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Division.euclid_half' depends on axioms: [propext, Quot.sound]
+'FastLaw.Division.euclid_decay' depends on axioms: [propext, Quot.sound]
+'FastLaw.Division.euclid_bound' depends on axioms: [propext]
+'FastLaw.Division.euclid_gcd' depends on axioms: [propext, Quot.sound]
+'FastLaw.Division.longDiv_prefix' depends on axioms: [propext, Quot.sound]
+'FastLaw.Division.longDiv_spec' depends on axioms: [propext, Quot.sound]
+'FastLaw.Division.longDiv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Division.longDiv_temporary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Division.binaryEuclid_prefix' depends on axioms: [propext, Quot.sound]
+'FastLaw.Division.binaryEuclid_spec' depends on axioms: [propext, Quot.sound]
+'FastLaw.Division.binaryEuclid_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Division.difference_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Division.divBits_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Division.gcdBits_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FastLaw.Hom.CheckedQueue : {a d : ℕ} → (Fin a → Mat ℚ d) → ℕ → Prop :=
+fun {a d} A s =>
+  ∀ X ∈ short A (N d + 1),
+    InputBits X (queueBits d s) ∧
+      (∀ (T : Finset (Slot d)), (∏ t ∈ T, (X t.1 t.2).den).size + 1 ≤ queueBits d s) ∧
+        (∀ (i j : Fin d),
+            (denominator X / (X i j).den).size + 1 ≤ queueBits d s ∧
+              (numerator X i j).natAbs.size + 1 ≤ queueBits d s) ∧
+          ∀ (r : Fin a),
+            InputBits (X * A r) (queueBits d s) ∧
+              (∀ (i j : Fin d) (T : Finset (Fin d)), RatBudget (queueBits d s) (dotSum X (A r) i j T)) ∧
+                (∀ (i j k : Fin d), TempBudget (temporaryBits d s) (X i k) (A r k j)) ∧
+                  ∀ (i j k : Fin d) (T : Finset (Fin d)),
+                    TempBudget (temporaryBits d s) (dotSum X (A r) i j T) (X i k * A r k j)
+def FastLaw.Hom.CheckedTables : {a d : ℕ} → (Fin a → Mat ℚ d) → ℕ → Prop :=
+fun {a d} A s =>
+  ∀ q ∈ requests A,
+    Bareiss.SafeTable A s (degree d) q.1.get q.2 ∧
+      ∀ (i j : Fin (q.1.length + 1)) (T : Finset (Slot d)),
+        ∀ e ≤ degree d,
+          have X := Bareiss.extend q.1.get q.2 i;
+          have Y := Bareiss.extend q.1.get q.2 j;
+          ((∑ t ∈ T, numerator X t.1 t.2 * numerator Y t.1 t.2) ^ e).natAbs ≤ 2 ^ (2 ^ (33 * d ^ 3) * (s + 1))
+def FastLaw.Hom.CheckedPairs : {a d : ℕ} → (Fin a → Mat ℚ d) → ℕ → Prop :=
+fun {a d} A s =>
+  ∀ x ∈ basis A,
+    ∀ y ∈ basis A,
+      ∃ u v,
+        u ≠ [] ∧
+          v ≠ [] ∧
+            u.length ≤ N d ∧
+              v.length ≤ N d ∧
+                (List.map A u).prod = x ∧
+                  (List.map A v).prod = y ∧
+                    (integerPairTest A u v = true ↔ wordValue (pair d).1 x y = wordValue (pair d).2 x y) ∧
+                      evalSafe A u v (2 ^ (24 * d ^ 3) * (s + 1))
+def FastLaw.Hom.instructions : {a d : ℕ} → (Fin a → Mat ℚ d) → ℕ → ℕ :=
+fun {a d} A s =>
+  16 *
+    (s + 1 + (d + 1) ^ 5 + (L d + 1) + (requests A).length * ((d + 1) ^ 3 + 1) +
+          total A initialization * ((d + 1) ^ 2 + (degree d + 1)) +
+        total A work +
+      (basis A).length ^ 2 * (N d + 1 + (L d + 1)) * (d + 1) ^ 3)
+def FastLaw.Hom.bitCharge : {a d : ℕ} → (Fin a → Mat ℚ d) → ℕ → ℕ :=
+fun {a d} A s => instructions A s * width d s ^ 3
+FastLaw.Hom.total_bound {a d : ℕ} (A : Fin a → Mat ℚ d) (hd : 0 < d) (ha : 0 < a) :
+  have s := lengthBits A;
+  (answer A = true ↔ Slow A) ∧
+    (answer A = false ↔ WG.Public.Free A) ∧
+      (Setup.setup d).value = B d ∧
+        (Setup.setup d).gcdCalls + (Setup.setup d).lcmCalls ≤ 2 * d ^ 2 + 3 * d ∧
+          (Setup.setup d).remainderRounds ≤ 4 * d ^ 3 + 6 * d ^ 2 ∧
+            execute A ((capacity d + 1) * a) [] (List.ofFn A) = (basis A, requests A) ∧
+              (basis A).length ≤ capacity d ∧
+                capacity d ≤ 2 ^ (6 * d ^ 3) ∧
+                  (requests A).length ≤ (capacity d + 1) * a ∧
+                    total A initialization ≤ (N d + 1) ^ 3 * a ∧
+                      total A work ≤ (N d + 1) ^ 4 * a ∧
+                        CheckedQueue A s ∧
+                          CheckedTables A s ∧
+                            CheckedPairs A s ∧
+                              Arithmetic (width d s) ∧
+                                instructions A s ≤ 2 ^ (50 * d ^ 3) * (s + 1) ∧
+                                  bitCharge A s ≤ 2 ^ (170 * d ^ 3) * (s + 1) ^ 4
+'FastLaw.Hom.execute_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.queue_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

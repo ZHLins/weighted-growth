@@ -1,0 +1,32 @@
+def FastLaw.TheoremC : Prop :=
+∀ (d : ℕ),
+  0 < d →
+    ∃ u v,
+      u ≠ [] ∧
+        v ≠ [] ∧
+          u ≠ v ∧
+            u.length = L d ∧
+              v.length = L d ∧
+                ∀ (s : ℕ),
+                  0 < s →
+                    ∀ (A : Fin s → Matrix (Fin d) (Fin d) ℚ),
+                      (Holds A u v ↔ Slow A) ∧
+                        (Holds A u v ↔ ¬Free A) ∧
+                          (verdict A = true ↔ Holds A u v) ∧ (verdict A = false ↔ Free A) ∧ (basisList A).length ≤ N d
+FastLaw.shortest {d : ℕ} (hd : 2 ≤ d) :
+  ∃ n,
+    IsLeast (ShortLaw.lengths d) n ∧
+      2 * ∑ i ∈ LawBound.orders d, i.totient * LawBound.depth d i + 4 * (d - 1) ≤ n ∧
+        d ^ 4 ≤ 10 ^ 20 * n * (Nat.log 2 d + 1) ∧ n ≤ L d ∧ L d ≤ 2 ^ (6 * d - 1)
+'FastLaw.pair_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.verdict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.testGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.testFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.bothChecks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.basisBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.power_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,281 @@
+{
+  "roots": {
+    "InfiniteGrowth.characterization": {
+      "declarations": 1644,
+      "required": {
+        "InfiniteGrowth.every_space": [
+          "InfiniteGrowth.characterization",
+          "InfiniteGrowth.finite_of_restricted",
+          "InfiniteGrowth.every_space"
+        ],
+        "WG.Public.matrix": [
+          "InfiniteGrowth.characterization",
+          "InfiniteGrowth.finite_alternative",
+          "InfiniteGrowth.by_embedding",
+          "WG.Public.matrix"
+        ],
+        "InfiniteGrowth.finite_alternative": [
+          "InfiniteGrowth.characterization",
+          "InfiniteGrowth.finite_alternative"
+        ],
+        "InfiniteGrowth.binary_growth": [
+          "InfiniteGrowth.characterization",
+          "InfiniteGrowth.finite_of_restricted",
+          "InfiniteGrowth.every_space",
+          "InfiniteGrowth.binary_growth"
+        ],
+        "InfiniteGrowth.binary_split": [
+          "InfiniteGrowth.characterization",
+          "InfiniteGrowth.finite_of_restricted",
+          "InfiniteGrowth.every_space",
+          "InfiniteGrowth.binary_split"
+        ]
+      }
+    },
+    "InfiniteGrowth.every_space": {
+      "declarations": 107,
+      "required": {
+        "InfiniteGrowth.binary_local": [
+          "InfiniteGrowth.every_space",
+          "InfiniteGrowth.binary_local"
+        ],
+        "InfiniteGrowth.binary_fourth_ne": [
+          "InfiniteGrowth.every_space",
+          "InfiniteGrowth.binary_fourth_ne"
+        ],
+        "InfiniteGrowth.extend_ball": [
+          "InfiniteGrowth.every_space",
+          "InfiniteGrowth.extend_ball"
+        ]
+      }
+    },
+    "ShortLaw.shortest": {
+      "declarations": 1889,
+      "required": {
+        "ShortLaw.common": [
+          "ShortLaw.shortest",
+          "ShortLaw.common"
+        ],
+        "ShortLaw.length_upper": [
+          "ShortLaw.shortest",
+          "ShortLaw.length_upper"
+        ],
+        "ShortLaw.Qupper_sharp": [
+          "ShortLaw.shortest",
+          "ShortLaw.length_upper",
+          "ShortLaw.Qupper_sharp"
+        ],
+        "LawBound.charZero_length": [
+          "ShortLaw.shortest",
+          "LawBound.charZero_length"
+        ],
+        "LawBound.quartic_dimension": [
+          "ShortLaw.shortest",
+          "LawBound.quartic_dimension"
+        ],
+        "ShortLaw.rationalLaw": [
+          "ShortLaw.shortest",
+          "ShortLaw.common",
+          "ShortLaw.fixed_iff",
+          "ShortLaw.rationalLaw"
+        ]
+      }
+    },
+    "ShortLaw.theoremC": {
+      "declarations": 1679,
+      "required": {
+        "ShortLaw.rationalLaw": [
+          "ShortLaw.theoremC",
+          "ShortLaw.fixed_iff",
+          "ShortLaw.rationalLaw"
+        ],
+        "ShortLaw.testGrowth": [
+          "ShortLaw.theoremC",
+          "ShortLaw.testGrowth"
+        ],
+        "WG.Public.matrix": [
+          "ShortLaw.theoremC",
+          "ShortLaw.testGrowth",
+          "WG.Public.matrix"
+        ]
+      }
+    },
+    "ShortLaw.unbounded": {
+      "declarations": 1589,
+      "required": {
+        "ShortLaw.path_bound": [
+          "ShortLaw.unbounded",
+          "ShortLaw.path_bound"
+        ],
+        "ShortLaw.Path.read": [
+          "ShortLaw.unbounded",
+          "ShortLaw.path_bound",
+          "ShortLaw.short_unique",
+          "ShortLaw.Path.unique",
+          "ShortLaw.Path.read"
+        ]
+      }
+    },
+    "ShortLaw.local_matrix": {
+      "declarations": 1559,
+      "required": {
+        "WG.Public.matrix": [
+          "ShortLaw.local_matrix",
+          "WG.Public.matrix"
+        ]
+      }
+    },
+    "ShortLaw.local_rational": {
+      "declarations": 1622,
+      "required": {
+        "ShortLaw.common": [
+          "ShortLaw.local_rational",
+          "ShortLaw.common"
+        ],
+        "ShortLaw.local_matrix": [
+          "ShortLaw.local_rational",
+          "ShortLaw.local_matrix"
+        ]
+      }
+    },
+    "InfiniteGrowth.binary_counterexample": {
+      "declarations": 93,
+      "required": {
+        "InfiniteGrowth.many": [
+          "InfiniteGrowth.binary_counterexample",
+          "InfiniteGrowth.binary_growth",
+          "InfiniteGrowth.binary_many",
+          "InfiniteGrowth.many"
+        ],
+        "InfiniteGrowth.binary_local": [
+          "InfiniteGrowth.binary_counterexample",
+          "InfiniteGrowth.binary_local"
+        ],
+        "InfiniteGrowth.binary_fifth": [
+          "InfiniteGrowth.binary_counterexample",
+          "InfiniteGrowth.binary_fifth"
+        ],
+        "InfiniteGrowth.binary_growth": [
+          "InfiniteGrowth.binary_counterexample",
+          "InfiniteGrowth.binary_growth"
+        ]
+      }
+    },
+    "InfiniteGrowth.counterexample": {
+      "declarations": 67,
+      "required": {
+        "InfiniteGrowth.many": [
+          "InfiniteGrowth.counterexample",
+          "InfiniteGrowth.local_growth",
+          "InfiniteGrowth.many"
+        ],
+        "InfiniteGrowth.locally_zero": [
+          "InfiniteGrowth.counterexample",
+          "InfiniteGrowth.locally_zero"
+        ],
+        "InfiniteGrowth.local_growth": [
+          "InfiniteGrowth.counterexample",
+          "InfiniteGrowth.local_growth"
+        ]
+      }
+    },
+    "FCGrowth.large_of_generated": {
+      "declarations": 458,
+      "required": {
+        "FCGrowth.collect": [
+          "FCGrowth.large_of_generated",
+          "FCGrowth.equality",
+          "FCGrowth.upper",
+          "FCGrowth.collect"
+        ],
+        "FCGrowth.finite_part": [
+          "FCGrowth.large_of_generated",
+          "FCGrowth.equality",
+          "FCGrowth.upper",
+          "FCGrowth.finite_part"
+        ],
+        "WG.Rate.expensive": [
+          "FCGrowth.large_of_generated",
+          "FCGrowth.equality",
+          "FCGrowth.upper",
+          "WG.Rate.expensive"
+        ],
+        "WG.Rate.compare": [
+          "FCGrowth.large_of_generated",
+          "FCGrowth.equality",
+          "FCGrowth.upper",
+          "WG.Rate.compare"
+        ]
+      }
+    },
+    "Lamp.boundary": {
+      "declarations": 82,
+      "required": {
+        "Lamp.local_finite": [
+          "Lamp.boundary",
+          "Lamp.local_finite"
+        ],
+        "Lamp.fast": [
+          "Lamp.boundary",
+          "Lamp.fast"
+        ],
+        "Lamp.products_lower": [
+          "Lamp.boundary",
+          "Lamp.log_rate",
+          "Lamp.products_lower"
+        ]
+      }
+    },
+    "Lamp.products_all": {
+      "declarations": 80,
+      "required": {
+        "Lamp.prefix_table": [
+          "Lamp.products_all",
+          "Lamp.prefix_table"
+        ],
+        "Lamp.partial_cross": [
+          "Lamp.products_all",
+          "Lamp.prefix_table",
+          "Lamp.partial_cross"
+        ]
+      }
+    },
+    "Lamp.exponent_four": {
+      "declarations": 30,
+      "required": {
+        "Lamp.order_four": [
+          "Lamp.exponent_four",
+          "Lamp.order_four"
+        ]
+      }
+    },
+    "Lamp.generated_not_fc": {
+      "declarations": 28,
+      "required": {}
+    },
+    "WG.Public.matrix": {
+      "declarations": 1516,
+      "required": {}
+    },
+    "WG.Uniform.theoremC": {
+      "declarations": 1687,
+      "required": {}
+    },
+    "WG.Rate.rateEquality": {
+      "declarations": 439,
+      "required": {}
+    }
+  },
+  "absent": [
+    "WG.Short.certificate",
+    "WG.Short.lower",
+    "WG.Eight.optimal",
+    "LawBound.tower2",
+    "LawBound.tower3",
+    "LawBound.tower4",
+    "LawBound.tower5",
+    "LawBound.tower6",
+    "LawBound.tower10"
+  ],
+  "edge_count": 45520
+}

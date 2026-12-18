@@ -1,0 +1,6 @@
+LawBound.cyclotomic_count {d : ℕ} (T : Finset ℕ)
+  (hT : ∀ t ∈ T, ∃ m n, 0 < m ∧ 0 < n ∧ m.Coprime n ∧ m * n = t ∧ m.totient + n.totient ≤ d) :
+  ∃ S, (∀ z ∈ S, realizable d z) ∧ S.card = ∑ t ∈ T, t.totient
+'LawBound.root_degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.realizable_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.cyclotomic_count' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'FastLaw.TM.Search.Game.guess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.Game.build' depends on axioms: [propext, Classical.choice, Quot.sound]

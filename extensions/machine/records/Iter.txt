@@ -1,0 +1,4 @@
+'FastLaw.TM.F.iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.pow' depends on axioms: [propext, Classical.choice, Quot.sound]

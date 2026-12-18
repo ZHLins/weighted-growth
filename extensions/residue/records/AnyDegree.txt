@@ -1,0 +1,6 @@
+'FastLaw.Box.any_degree_visit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.any_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.degree_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.common_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.common_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Box.any_degree' depends on axioms: [propext, Classical.choice, Quot.sound]

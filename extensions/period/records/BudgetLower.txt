@@ -1,0 +1,4 @@
+FastLaw.B_lower (d : ℕ) : 2 ^ d ≤ B d
+'FastLaw.small_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.choose_dvd_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.B_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'FastLaw.TM.V.dropBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.takeBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.V.drawMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]

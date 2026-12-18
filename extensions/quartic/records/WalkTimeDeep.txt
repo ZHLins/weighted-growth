@@ -1,0 +1,6 @@
+'FastLaw.TM.Slim.factor_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.Devices.request' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.root_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.Devices.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.Devices.eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Slim.Devices.fourth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

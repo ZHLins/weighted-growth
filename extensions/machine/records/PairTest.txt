@@ -1,0 +1,7 @@
+'FastLaw.TM.mcode_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.matrix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.mone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.evalWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.rational_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.pair_decide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.testPair' depends on axioms: [propext, Classical.choice, Quot.sound]

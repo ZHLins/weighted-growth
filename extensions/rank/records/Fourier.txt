@@ -1,0 +1,7 @@
+'FastLaw.TM.Fourier.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Fourier.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Fourier.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Fourier.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Fourier.rank_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Fourier.rank_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Fourier.rank_samples' depends on axioms: [propext, Classical.choice, Quot.sound]

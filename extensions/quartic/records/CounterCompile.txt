@@ -1,0 +1,4 @@
+'FastLaw.TM.Search.Game.split_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.Game.smaller_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.Game.counter_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.Game.linear_compile' depends on axioms: [propext, Classical.choice, Quot.sound]

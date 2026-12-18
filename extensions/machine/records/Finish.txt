@@ -1,0 +1,5 @@
+'FastLaw.TM.F.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.allPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.finishVia' depends on axioms: [propext, Classical.choice, Quot.sound]
+FastLaw.TM.Case.finish (h : F credit bits fun i => vec (rcode i.precision) (Hom.basis i.J)) : F credit bits out
+'FastLaw.TM.Case.finish' depends on axioms: [propext, Classical.choice, Quot.sound]

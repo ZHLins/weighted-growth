@@ -1,0 +1,4 @@
+'FastLaw.Residue.eval_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Residue.outer_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Residue.programme_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Residue.pair_eval_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

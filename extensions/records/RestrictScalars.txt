@@ -1,0 +1,5 @@
+'Constants.descend_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.restrict_gl_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.restrict_gl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.local_virtual_of_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants.transfer_failure' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'FastLaw.TM.Projective.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Projective.certify' depends on axioms: [propext, Classical.choice, Quot.sound]

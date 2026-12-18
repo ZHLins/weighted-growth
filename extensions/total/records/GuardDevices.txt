@@ -1,0 +1,10 @@
+def FastLaw.TM.Guarded : (p : Op) → 1 < WG.Multi.width p → Bits → Bool → ℕ → Prop :=
+fun p hw z y T =>
+  (∃ n ≤ T, WG.Multi.run (WG.Valid.guarded p hw) n (WG.Valid.first p z) = WG.Valid.last p y) ∧
+    ∃ n ≤ T, (WG.Single.run (WG.Valid.guarded p hw) n (WG.Valid.loadRaw p z)).q = WG.Single.Control.done y
+FastLaw.TM.guard_sim {p : Op} {z : Bits} {y : Bool} {n T : ℕ} (r : Runs p (init (digits z)) (init [y]) n) (cost : n ≤ T)
+  (len : List.length z + 1 ≤ T) : Guarded ((Op.pop 1).seq p) ⋯ z y (4096 * T ^ 2)
+'FastLaw.TM.Guarded.mono' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.guard_clocks' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.guard_sim_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.guard_sim' depends on axioms: [propext, Classical.choice, Quot.sound]

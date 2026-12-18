@@ -1,0 +1,5 @@
+'FastLaw.TM.compiled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.polynomial_validator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Task.clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Task.meaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Task.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]

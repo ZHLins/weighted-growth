@@ -1,0 +1,5 @@
+'FastLaw.TM.Motion.initial_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Motion.mem_used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Motion.Safe.cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Motion.Safe.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Motion.uniform_cells' depends on axioms: [propext, Classical.choice, Quot.sound]

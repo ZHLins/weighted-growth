@@ -1,0 +1,6 @@
+LawBound.tower_false {U V : IntermediateField ℚ ℂ} (n : ℕ) (a : ↥U) (b : ↥V) (W : ↥V →ₗ[ℚ] ↥U) (z : (Fin n → ↥U) × ↥V) :
+  (tower n a b W false) z = (fun j => (if ↑j = 0 then W z.2 else 0) + z.1 j, z.2)
+LawBound.tower_true {U V : IntermediateField ℚ ℂ} (n : ℕ) (a : ↥U) (b : ↥V) (W : ↥V →ₗ[ℚ] ↥U) (z : (Fin n → ↥U) × ↥V) :
+  (tower n a b W true) z = (fun j => a * z.1 j + if ↑j = 0 then 0 else z.1 ⟨↑j - 1, ⋯⟩, b⁻¹ * z.2)
+'LawBound.tower_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LawBound.tower_true' depends on axioms: [propext, Classical.choice, Quot.sound]

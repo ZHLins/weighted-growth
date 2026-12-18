@@ -1,0 +1,7 @@
+'FastLaw.TM.Case.width_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.mag_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.mod_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.mod_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.mod_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.paySlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Case.payRoom' depends on axioms: [propext, Classical.choice, Quot.sound]

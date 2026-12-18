@@ -1,0 +1,5 @@
+'FastLaw.Hom.every_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.every_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.every_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.Hom.bit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

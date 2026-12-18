@@ -1,0 +1,5 @@
+'FastLaw.TM.LocalCut.lift_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.LocalCut.lift_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.LocalCut.retained_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.LocalCut.free_iff_positive_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.LocalCut.free_iff_test' depends on axioms: [propext, Classical.choice, Quot.sound]

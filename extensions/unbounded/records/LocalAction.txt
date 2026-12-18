@@ -1,0 +1,16 @@
+InfiniteGrowth.localFamily (K : Type) [Field K] (i : Fin 4) : Module.End K (Space K)
+InfiniteGrowth.locally_zero (K : Type) [Field K] (x : Space K) :
+  ∃ n, ∀ (w : List (Fin 4)), n ≤ w.length → (List.map (localFamily K) w).prod x = 0
+InfiniteGrowth.local_word_inj (K : Type) [Field K] {u v : List (Fin 4)} (hu : Good u) (hv : Good v)
+  (eq : (List.map (localFamily K) u).prod = (List.map (localFamily K) v).prod) : u = v
+'InfiniteGrowth.strip_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.strip_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.strip_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.local_word_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.local_word_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.local_word_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.local_word_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.local_word_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.local_word_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.longer_kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.locally_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

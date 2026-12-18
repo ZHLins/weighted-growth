@@ -1,0 +1,5 @@
+'FastLaw.TM.Motion.capacity_linear' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.Motion.Safe.linear_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.hardware_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.quartic_of_all_shown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.quartic_of_all' depends on axioms: [propext, Classical.choice, Quot.sound]

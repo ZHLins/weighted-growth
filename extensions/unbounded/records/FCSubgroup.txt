@@ -1,0 +1,7 @@
+FCGrowth.FC (G : Type) [Group G] : Prop
+FCGrowth.finite_part {G : Type} [Group G] (fc : FC G) (S : Set G) (hs : S.Finite) :
+  Group.IsVirtuallyNilpotent ↥(Subgroup.closure S)
+'FCGrowth.one_centralizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCGrowth.finite_centralizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCGrowth.finite_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCGrowth.finite_part' depends on axioms: [propext, Classical.choice, Quot.sound]

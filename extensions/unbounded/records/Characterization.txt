@@ -1,0 +1,13 @@
+def InfiniteGrowth.Alternative : (K V : Type) → [inst : Field K] → [inst_1 : AddCommGroup V] → [Module K V] → Prop :=
+fun K V [Field K] [AddCommGroup V] [Module K V] =>
+  ∀ (s : ℕ), 0 < s → ∀ (A : Fin s → Module.End K V), ((Weak fun n => (ball A n).ncard) ↔ ¬Free A) ∧ (¬Free A ↔ Law A)
+def InfiniteGrowth.Restricted : (K V : Type) → [inst : Field K] → [inst_1 : AddCommGroup V] → [Module K V] → Prop :=
+fun K V [Field K] [AddCommGroup V] [Module K V] =>
+  ∀ (A : Fin 2 → Module.End K V),
+    (∀ (x : V), ∃ N, ∀ (w : List (Fin 2)), N ≤ w.length → (List.map A w).prod x = 0) →
+      (∀ (w : List (Fin 2)), w ≠ [] → (List.map A w).prod ^ 5 = 0) → Weak fun n => (ball A n).ncard
+InfiniteGrowth.characterization (K V : Type) [Field K] [AddCommGroup V] [Module K V] :
+  (FiniteDimensional K V ↔ Alternative K V) ∧ (Alternative K V ↔ Restricted K V)
+'InfiniteGrowth.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.finite_of_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'FastLaw.TM.Search.LTree.width' does not depend on any axioms
+'FastLaw.TM.Search.LTree.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Search.LTree.exec' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'FastLaw.TM.dimField_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.validate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.validate_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Task.dispatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Task.raw_run' depends on axioms: [propext, Classical.choice, Quot.sound]

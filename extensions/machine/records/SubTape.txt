@@ -1,0 +1,7 @@
+'FastLaw.TM.Sub.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Sub.diff_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Sub.ok_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Sub.residue_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Sub.subtractPass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Sub.cmpPass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Sub.condPass' depends on axioms: [propext, Classical.choice, Quot.sound]

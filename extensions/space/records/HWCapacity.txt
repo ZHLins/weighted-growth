@@ -1,0 +1,5 @@
+'FastLaw.TM.Motion.recover' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.Motion.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Motion.first_visit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Motion.Safe.first_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.Motion.Safe.first_halt' depends on axioms: [propext, Classical.choice, Quot.sound]

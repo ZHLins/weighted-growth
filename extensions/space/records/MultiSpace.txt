@@ -1,0 +1,50 @@
+def FastLaw.TM.Motion.Safe : (p : Op) → 1 < width p → Bits → Bool → ℕ → Prop :=
+fun p hw z b L =>
+  List.length z ≤ L ∧
+    (∃ n, run (WG.Valid.guarded p hw) n (WG.Valid.first p z) = WG.Valid.last p b) ∧
+      ∀ (j : Fin (width p)) (n : ℕ),
+        -↑L ≤ Motion.head (WG.Valid.guarded p hw) (WG.Valid.first p z) j n ∧
+          Motion.head (WG.Valid.guarded p hw) (WG.Valid.first p z) j n ≤ ↑L
+def FastLaw.TM.Motion.used : (p : Op) → 1 < width p → Bits → Set (Fin (width p) × ℤ) :=
+fun p hw z =>
+  {a |
+    ↑a.1 = 0 ∧ 0 ≤ a.2 ∧ a.2 < ↑(List.length z) ∨
+      ∃ n, Motion.head (WG.Valid.guarded p hw) (WG.Valid.first p z) a.1 n = a.2}
+def FastLaw.TM.Motion.Cells : (p : Op) → 1 < width p → Bits → Bool → ℕ → Prop :=
+fun p hw z b L => Motion.Safe p hw z b L ∧ (Motion.used p hw z).Finite ∧ (Motion.used p hw z).ncard ≤ L
+def FastLaw.TM.Search.game : Search.Game Search.Idx :=
+{ cost := fun a => (Search.data a).pay, key := Search.key, size := fun a => Search.count (Search.data a),
+  rank := Search.rank, answer := Search.accept, check := Search.check, finish := Search.finishNode }
+def FastLaw.TM.Search.key : Search.Idx → Bits :=
+fun x =>
+  match x with
+  | Sum.inl i => WG.Gen.duo i.bits []
+  | Sum.inr r => WG.Gen.duo r.data.bits (Search.code r)
+def FastLaw.TM.Search.finishNode : Search.Idx → Bits → Bits :=
+fun x x_1 =>
+  match x, x_1 with
+  | Sum.inl i, v =>
+    Search.join (Search.test i v) (Search.startChild i v (Search.first i (Search.chosen i v) v))
+      (Search.startChild i v (Search.second i (Search.chosen i v) v))
+  | Sum.inr r, v =>
+    if r.k = 0 then Search.tip (Search.accept (Sum.inr r))
+    else
+      Search.join (Search.factor r v) (Search.child r (Search.first r.data r.q v))
+        (Search.child r (Search.second r.data r.q v))
+def FastLaw.TM.Search.Game.Machine : {I : Type} → Search.Game I → Prop :=
+fun {I} G =>
+  (F G.cost G.key fun i => WG.Gen.un (G.size i)) ∧
+    F (fun a => G.cost (↑a).1) (fun a => G.addr (↑a).1 (↑a).2) fun a => G.finish (↑a).1 (↑a).2
+def FastLaw.TM.Search.Game.expand : {I : Type} → Search.Game I → I → Bits → Bits :=
+fun {I} G i v =>
+  if List.length v = G.size i then G.finish i v else Search.fork true (G.addr i (false :: v)) (G.addr i (true :: v))
+def FastLaw.TM.Accepts : Bits → Prop :=
+fun z => ∃ d, ∃ (_ : 0 < d), ∃ a, ∃ (_ : 0 < a), ∃ A, z = inputBits d (input A) ∧ WG.Journal.Subexp A
+FastLaw.TM.multi_space :
+  ∃ p,
+    ∃ (hw : 1 < width p),
+      ∃ K,
+        0 < K ∧
+          FiniteGuard p ∧ ∀ (z : Bits), ∃ b, Motion.Facts p hw z b ((List.length z + 2) ^ K) ∧ (b = true ↔ Accepts z)
+'FastLaw.TM.Search.all_strings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.multi_space' depends on axioms: [propext, Classical.choice, Quot.sound]

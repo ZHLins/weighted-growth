@@ -1,0 +1,15 @@
+InfiniteGrowth.every_space (K V : Type) [Field K] [AddCommGroup V] [Module K V] (h : ¬FiniteDimensional K V) :
+  ∃ A,
+    (∀ (x : V), ∃ N, ∀ (w : List (Fin 2)), N ≤ w.length → (List.map A w).prod x = 0) ∧
+      (∀ (w : List (Fin 2)), w ≠ [] → (List.map A w).prod ^ 5 = 0) ∧
+        Law A ∧
+          ¬Free A ∧
+            (∀ (n : ℕ), 2 ≤ n → 2 ^ (n / 2) ≤ (ball A n).ncard) ∧
+              (¬Weak fun n => (ball A n).ncard) ∧ (¬Roots fun n => (ball A n).ncard) ∧ A 0 ^ 4 ≠ 0
+'InfiniteGrowth.binary_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.extend_mul' depends on axioms: [propext, Quot.sound]
+'InfiniteGrowth.extend_injective' depends on axioms: [propext, Quot.sound]
+'InfiniteGrowth.extend_word' depends on axioms: [propext, Quot.sound]
+'InfiniteGrowth.extend_pow' depends on axioms: [propext, Quot.sound]
+'InfiniteGrowth.extend_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteGrowth.every_space' depends on axioms: [propext, Classical.choice, Quot.sound]

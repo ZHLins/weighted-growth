@@ -1,0 +1,6 @@
+'FastLaw.TM.fixed_length' does not depend on any axioms
+'FastLaw.TM.fixed_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.fixed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.fixed_self' depends on axioms: [propext, Quot.sound]
+'FastLaw.TM.fixed_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.F.binaryAdd' depends on axioms: [propext, Classical.choice, Quot.sound]

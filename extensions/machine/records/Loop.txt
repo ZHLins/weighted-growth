@@ -1,0 +1,2 @@
+'FastLaw.TM.cycle_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastLaw.TM.run_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
